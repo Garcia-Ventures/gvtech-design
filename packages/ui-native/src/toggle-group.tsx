@@ -1,13 +1,17 @@
 import type { ToggleGroupBaseProps, ToggleGroupItemBaseProps } from '@gv-tech/ui-core';
 import * as ToggleGroupPrimitive from '@rn-primitives/toggle-group';
-import { type VariantProps } from 'class-variance-authority';
 import * as React from 'react';
 
 import { cn } from './lib/utils';
 import { TextClassContext } from './text';
-import { toggleVariants } from './toggle';
+import { toggleVariants, type ToggleVariantProps } from './toggle';
 
-const ToggleGroupContext = React.createContext<VariantProps<typeof toggleVariants>>({
+const ToggleGroupContext = React.createContext<
+  ToggleVariantProps & {
+    type?: 'single' | 'multiple';
+    value?: string | string[];
+  }
+>({
   size: 'default',
   variant: 'default',
 });
@@ -29,7 +33,7 @@ const ToggleGroup = React.forwardRef<React.ComponentRef<typeof ToggleGroupPrimit
       className={cn('flex flex-row items-center justify-center gap-1', className)}
       {...props}
     >
-      <ToggleGroupContext.Provider value={{ variant, size }}>{children}</ToggleGroupContext.Provider>
+      <ToggleGroupContext.Provider value={{ variant, size, type, value }}>{children}</ToggleGroupContext.Provider>
     </ToggleGroupPrimitive.Root>
   ),
 );
@@ -44,14 +48,19 @@ export interface ToggleGroupItemProps
 const ToggleGroupItem = React.forwardRef<React.ComponentRef<typeof ToggleGroupPrimitive.Item>, ToggleGroupItemProps>(
   ({ className, children, variant, size, value, ...props }, ref) => {
     const context = React.useContext(ToggleGroupContext);
+    const pressed =
+      context.type === 'multiple'
+        ? Array.isArray(context.value) && context.value.includes(value)
+        : context.value === value;
+    // The native primitive never sets data-state, so those variants never match.
+    const state = pressed ? 'on' : 'off';
 
     return (
       <TextClassContext.Provider
         value={cn(
           'native:text-base text-foreground text-sm font-medium',
           props.disabled && 'web:cursor-not-allowed opacity-50',
-          value === '' && 'text-accent-foreground',
-          className,
+          pressed && 'text-accent-foreground',
         )}
       >
         <ToggleGroupPrimitive.Item
@@ -62,9 +71,11 @@ const ToggleGroupItem = React.forwardRef<React.ComponentRef<typeof ToggleGroupPr
               variant: context.variant || variant,
               size: context.size || size,
             }),
+            pressed && 'bg-accent',
             className,
           )}
           {...props}
+          dataSet={{ state }}
         >
           {children}
         </ToggleGroupPrimitive.Item>

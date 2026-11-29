@@ -87,4 +87,22 @@ describe('ToggleGroup (Native Implementation)', () => {
     fireEvent.click(screen.getByText('Item 1'));
     expect(onValueChange).toHaveBeenCalledWith('item1');
   });
+
+  it('marks the selected item', () => {
+    render(
+      <ToggleGroup type="single" value="item1">
+        <ToggleGroupItem value="item1">
+          <Text>Item 1</Text>
+        </ToggleGroupItem>
+        <ToggleGroupItem value="item2">
+          <Text>Item 2</Text>
+        </ToggleGroupItem>
+      </ToggleGroup>,
+    );
+
+    expect(screen.getByText('Item 1').closest('button')?.className).toContain('bg-accent');
+    expect(screen.getByText('Item 1').closest('button')?.getAttribute('data-state')).toBe('on');
+    expect(screen.getByText('Item 2').closest('button')?.className ?? '').not.toContain('bg-accent');
+    expect(screen.getByText('Item 2').closest('button')?.getAttribute('data-state')).toBe('off');
+  });
 });

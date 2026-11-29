@@ -31,8 +31,9 @@ export interface TextProps
 
 const Text = React.forwardRef<React.ComponentRef<typeof RNText>, TextProps>(
   ({ className, variant = 'body', children, ...props }, ref) => {
+    const textClass = React.useContext(TextClassContext);
     return (
-      <RNText ref={ref} className={cn(textVariants({ variant, className }))} {...props}>
+      <RNText ref={ref} className={cn(textVariants({ variant }), textClass, className)} {...props}>
         {children}
       </RNText>
     );
