@@ -204,7 +204,7 @@
         "lucide-react-native",
         "react-native-reanimated"
       ],
-      "registryDependencies": ["text"],
+      "registryDependencies": ["portal-slot", "text"],
       "files": [
         {
           "path": "src/context-menu.tsx",
@@ -253,12 +253,11 @@
       "type": "registry:ui",
       "dependencies": [
         "@gv-tech/ui-core",
-        "@radix-ui/react-dropdown-menu",
         "@rn-primitives/dropdown-menu",
         "lucide-react-native",
         "react-native-reanimated"
       ],
-      "registryDependencies": ["text"],
+      "registryDependencies": ["portal-slot", "text"],
       "files": [
         {
           "path": "src/dropdown-menu.tsx",
@@ -327,18 +326,6 @@
       ]
     },
     {
-      "name": "input-otp",
-      "type": "registry:ui",
-      "dependencies": ["@gv-tech/ui-core"],
-      "registryDependencies": [],
-      "files": [
-        {
-          "path": "src/input-otp.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
       "name": "input",
       "type": "registry:ui",
       "dependencies": ["@gv-tech/ui-core"],
@@ -390,22 +377,10 @@
       "name": "menubar",
       "type": "registry:ui",
       "dependencies": ["@gv-tech/ui-core", "@rn-primitives/menubar", "lucide-react-native", "react-native-reanimated"],
-      "registryDependencies": ["text"],
+      "registryDependencies": ["portal-slot", "text"],
       "files": [
         {
           "path": "src/menubar.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "native-select",
-      "type": "registry:ui",
-      "dependencies": ["@gv-tech/ui-core"],
-      "registryDependencies": [],
-      "files": [
-        {
-          "path": "src/native-select.tsx",
           "type": "registry:ui"
         }
       ]
@@ -447,6 +422,30 @@
       "files": [
         {
           "path": "src/popover.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "portal-slot",
+      "type": "registry:ui",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/portal-slot.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "portal-slot.web",
+      "type": "registry:ui",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/portal-slot.web.tsx",
           "type": "registry:ui"
         }
       ]
@@ -515,7 +514,7 @@
       "name": "select",
       "type": "registry:ui",
       "dependencies": ["@gv-tech/ui-core", "@rn-primitives/select", "lucide-react-native", "react-native-reanimated"],
-      "registryDependencies": [],
+      "registryDependencies": ["portal-slot"],
       "files": [
         {
           "path": "src/select.tsx",
@@ -543,18 +542,6 @@
       "files": [
         {
           "path": "src/sheet.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "sidebar",
-      "type": "registry:ui",
-      "dependencies": ["@gv-tech/ui-core"],
-      "registryDependencies": [],
-      "files": [
-        {
-          "path": "src/sidebar.tsx",
           "type": "registry:ui"
         }
       ]
@@ -706,7 +693,7 @@
     {
       "name": "toggle-group",
       "type": "registry:ui",
-      "dependencies": ["@gv-tech/ui-core", "@rn-primitives/toggle-group", "class-variance-authority"],
+      "dependencies": ["@gv-tech/ui-core", "@rn-primitives/toggle-group"],
       "registryDependencies": ["text", "toggle"],
       "files": [
         {
@@ -718,7 +705,7 @@
     {
       "name": "toggle",
       "type": "registry:ui",
-      "dependencies": ["@gv-tech/ui-core", "@rn-primitives/toggle"],
+      "dependencies": ["@gv-tech/ui-core", "@rn-primitives/toggle", "class-variance-authority"],
       "registryDependencies": ["text"],
       "files": [
         {

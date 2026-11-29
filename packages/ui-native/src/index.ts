@@ -336,9 +336,6 @@ export {
   InputGroupTextarea,
 } from './input-group';
 
-// Native Select
-export { NativeSelect, NativeSelectOptGroup, NativeSelectOption } from './native-select';
-
 // Kbd
 export { Kbd, KbdGroup } from './kbd';
 
@@ -377,38 +374,8 @@ export {
   useComboboxAnchor,
 } from './combobox';
 
-// Input OTP
-export { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot } from './input-otp';
-
-// Sidebar
-export {
-  Sidebar,
-  SidebarContent,
-  SidebarFooter,
-  SidebarGroup,
-  SidebarGroupAction,
-  SidebarGroupContent,
-  SidebarGroupLabel,
-  SidebarHeader,
-  SidebarInput,
-  SidebarInset,
-  SidebarMenu,
-  SidebarMenuAction,
-  SidebarMenuBadge,
-  SidebarMenuButton,
-  SidebarMenuItem,
-  SidebarMenuSkeleton,
-  SidebarMenuSub,
-  SidebarMenuSubButton,
-  SidebarMenuSubItem,
-  SidebarProvider,
-  SidebarRail,
-  SidebarSeparator,
-  SidebarTrigger,
-  useSidebar,
-} from './sidebar';
-
 // Chart, Command, Resizable, and Sonner are web-only and are not exported.
-// Attachment, Bubble, Marker, Message, Message Scroller, and Questionnaire
-// stay unexported until the native behavior is real. Contracts remain in ui-core.
+// Attachment, Bubble, Marker, Message, Message Scroller, Questionnaire,
+// Sidebar, Input OTP, and Native Select stay unexported until the native
+// behavior is real. Contracts remain in ui-core.
 // See docs/reference/parity-matrix.md.

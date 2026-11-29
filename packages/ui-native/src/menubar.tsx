@@ -19,6 +19,7 @@ import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 
 import { wrapTextChildren } from './lib/render-native';
 import { cn } from './lib/utils';
+import { PortalSlot } from './portal-slot';
 import { Text } from './text';
 
 export const Menubar = React.forwardRef<React.ComponentRef<typeof MenubarPrimitive.Root>, MenubarBaseProps>(
@@ -99,17 +100,19 @@ export const MenubarContent = React.forwardRef<
 >(({ className, children, ...props }, ref) => {
   return (
     <MenubarPortal>
-      <MenubarOverlay />
-      <MenubarPrimitive.Content
-        ref={ref}
-        className={cn(
-          'bg-popover border-border z-50 min-w-[12rem] overflow-hidden rounded-md border p-1 shadow-md',
-          className,
-        )}
-        {...props}
-      >
-        {children}
-      </MenubarPrimitive.Content>
+      <PortalSlot>
+        <MenubarOverlay />
+        <MenubarPrimitive.Content
+          ref={ref}
+          className={cn(
+            'bg-popover border-border z-50 min-w-[12rem] overflow-hidden rounded-md border p-1 shadow-md',
+            className,
+          )}
+          {...props}
+        >
+          {children}
+        </MenubarPrimitive.Content>
+      </PortalSlot>
     </MenubarPortal>
   );
 });

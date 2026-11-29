@@ -1,11 +1,22 @@
 import type { ButtonBaseProps } from '@gv-tech/ui-core';
 import { cva } from 'class-variance-authority';
 import * as React from 'react';
-import type { View } from 'react-native';
+import type { AccessibilityState, Insets, View } from 'react-native';
 import { Pressable, Text } from 'react-native';
 
 import { wrapTextChildren } from './lib/render-native';
+import { hitSlopBelow44 } from './lib/touch-target';
 import { cn } from './lib/utils';
+
+/** Visual box for `xs` and `icon-xs` (`h-7` / `w-7`). The press area grows around it. */
+const COMPACT_BUTTON_PX = 28;
+
+function compactButtonHitSlop(size: ButtonProps['size']): Insets | undefined {
+  if (size === 'xs' || size === 'icon-xs') {
+    return hitSlopBelow44(COMPACT_BUTTON_PX);
+  }
+  return undefined;
+}
 
 const buttonVariants = cva(
   'flex-row items-center justify-center gap-2 rounded-md transition-colors active:opacity-80',
@@ -57,15 +68,40 @@ export interface ButtonProps extends ButtonBaseProps {
   variant?: 'default' | 'destructive' | 'outline' | 'secondary' | 'ghost' | 'link' | null;
   size?: 'default' | 'xs' | 'sm' | 'lg' | 'icon' | 'icon-xs' | 'icon-sm' | 'icon-lg' | null;
   onPress?: () => void;
+  accessibilityLabel?: string;
+  accessibilityState?: AccessibilityState;
+  hitSlop?: Insets;
 }
 
 const Button = React.forwardRef<View, ButtonProps>(
-  ({ className, variant, size, onPress, children, disabled, ...props }, ref) => {
+  (
+    {
+      className,
+      variant,
+      size,
+      onPress,
+      children,
+      disabled,
+      accessibilityLabel,
+      accessibilityState,
+      hitSlop,
+      ...props
+    },
+    ref,
+  ) => {
     return (
       <Pressable
         ref={ref}
-        onPress={onPress}
+        onPress={disabled ? undefined : onPress}
         disabled={disabled}
+        hitSlop={hitSlop ?? compactButtonHitSlop(size)}
+        accessibilityRole="button"
+        accessibilityLabel={accessibilityLabel}
+        accessibilityState={{
+          ...accessibilityState,
+          ...(disabled ? { disabled: true } : {}),
+        }}
+        aria-busy={accessibilityState?.busy ? true : undefined}
         className={cn(buttonVariants({ variant, size, className }), disabled && 'opacity-50')}
         {...props}
       >

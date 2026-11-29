@@ -1,31 +1,16 @@
 import { ComponentShowcase } from '@/components/docs/ComponentShowcase';
-import { PropsTable } from '@/components/docs/PropsTable';
 
 export function InputOTPDocs() {
   return (
-    <>
-      <ComponentShowcase
-        title="Default"
-        description="A 6-digit one-time password input component for Native."
-        code={`import { InputOTP } from '@gv-tech/ui-native';
-
-export function InputOTPExample() {
-  return <InputOTP maxLength={6} />;
-}`}
-      />
-      <div className="space-y-4">
-        <h3 className="text-xl font-semibold">Props</h3>
-        <PropsTable
-          props={[
-            {
-              name: 'maxLength',
-              type: 'number',
-              defaultValue: '6',
-              description: 'The maximum length of the OTP input.',
-            },
-          ]}
-        />
-      </div>
-    </>
+    <ComponentShowcase
+      title="Planned"
+      description="Input OTP is not exported from @gv-tech/ui-native."
+      code={`// Use Input for a one-time code until a native OTP control exists.
+// import { Input } from '@gv-tech/ui-native';`}
+    >
+      <p className="text-muted-foreground text-sm">
+        The previous export rendered a “Not Implemented” label. Importing InputOTP from the package now fails.
+      </p>
+    </ComponentShowcase>
   );
 }

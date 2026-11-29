@@ -1,72 +1,109 @@
 import { Alert, AlertDescription, AlertTitle, Tabs, TabsContent, TabsList, TabsTrigger } from '@gv-tech/ui-web';
-import { AlertCircle, AlertTriangle, CheckCircle2, Info } from 'lucide-react';
+import { AlertCircle, CheckCircle2, Info } from 'lucide-react';
+import type { ReactNode } from 'react';
 
 import { CodeBlock } from '@/components/docs/CodeBlock';
 import { usePackageManager, type PackageManager } from '@/hooks/usePackageManager';
+
+const installCommands: Record<PackageManager, string> = {
+  npm: `npm install @gv-tech/ui-native @gv-tech/design-tokens nativewind@5.0.0-rc.1 react-native-css@3.1.0-rc.1
+npx expo install react-native-reanimated react-native-svg react-native-worklets lucide-react-native`,
+  bun: `bun add @gv-tech/ui-native @gv-tech/design-tokens nativewind@5.0.0-rc.1 react-native-css@3.1.0-rc.1
+bunx expo install react-native-reanimated react-native-svg react-native-worklets lucide-react-native`,
+  pnpm: `pnpm add @gv-tech/ui-native @gv-tech/design-tokens nativewind@5.0.0-rc.1 react-native-css@3.1.0-rc.1
+pnpm exec expo install react-native-reanimated react-native-svg react-native-worklets lucide-react-native`,
+  yarn: `yarn add @gv-tech/ui-native @gv-tech/design-tokens nativewind@5.0.0-rc.1 react-native-css@3.1.0-rc.1
+yarn expo install react-native-reanimated react-native-svg react-native-worklets lucide-react-native`,
+  'yarn-classic': `yarn add @gv-tech/ui-native @gv-tech/design-tokens nativewind@5.0.0-rc.1 react-native-css@3.1.0-rc.1
+yarn expo install react-native-reanimated react-native-svg react-native-worklets lucide-react-native`,
+};
+
+const globalCss = `@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/preflight.css' layer(base);
+@import 'tailwindcss/utilities.css';
+@import 'nativewind/theme';
+@import '@gv-tech/design-tokens/native.css';
+
+@source './**/*.{js,jsx,ts,tsx}';
+@source '../node_modules/@gv-tech/ui-native/src/**/*.{js,jsx,ts,tsx}';`;
+
+const metroConfig = `const { getDefaultConfig } = require('expo/metro-config');
+const { withNativeWind } = require('nativewind/metro');
+const { inlineVariables } = require('@gv-tech/design-tokens/native-preset');
+
+const config = getDefaultConfig(__dirname);
+
+module.exports = withNativeWind(config, {
+  input: './src/global.css',
+  inlineVariables,
+});`;
+
+const babelConfig = `module.exports = function (api) {
+  api.cache(true);
+  return {
+    presets: ['babel-preset-expo'],
+    plugins: ['react-native-worklets/plugin'],
+  };
+};`;
+
+const appSample = `import './global.css';
+import { Button, Text, ThemeProvider } from '@gv-tech/ui-native';
+import { View } from 'react-native';
+
+export default function App() {
+  return (
+    <ThemeProvider value="system">
+      <View className="bg-background flex-1 items-center justify-center p-6">
+        <Button onPress={() => {}}>
+          <Text>Continue</Text>
+        </Button>
+      </View>
+    </ThemeProvider>
+  );
+}`;
 
 export function NativeInstallationDocs() {
   const { packageManager, setPackageManager } = usePackageManager();
 
   return (
     <div className="space-y-12">
-      {/* Overview & Quick Checklist */}
       <section className="space-y-4">
         <div className="space-y-2">
           <h2 className="text-3xl font-bold tracking-tight">React Native Installation</h2>
           <p className="text-muted-foreground text-lg">
-            Complete end-to-end setup guide for integrating{' '}
-            <code className="bg-muted rounded px-1.5 py-0.5 font-mono text-sm">@gv-tech/ui-native</code> with Expo,
-            React Native CLI, Tailwind CSS v4, and NativeWind 5.0.0-rc.1.
+            Install <code className="bg-muted rounded px-1.5 py-0.5 font-mono text-sm">@gv-tech/ui-native</code> in an
+            Expo app so a Button paints with GV semantic tokens in light and dark. These steps match{' '}
+            <code className="bg-muted rounded px-1.5 py-0.5 font-mono text-sm">docs/how-to/setup-react-native.md</code>.
           </p>
         </div>
         <div className="bg-muted/30 rounded-xl border p-4">
           <h3 className="text-muted-foreground mb-3 text-sm font-semibold tracking-wider uppercase">Setup Checklist</h3>
           <div className="grid gap-2 text-sm sm:grid-cols-2">
-            <div className="flex items-center gap-2">
-              <CheckCircle2 className="h-4 w-4 text-green-500" />
-              <span>Step 1: Install NativeWind v5 & Dependencies</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <CheckCircle2 className="h-4 w-4 text-green-500" />
-              <span>Step 2: Setup Global CSS & Tokens</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <CheckCircle2 className="h-4 w-4 text-green-500" />
-              <span>Step 3: Configure Tailwind CSS & Content Paths</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <CheckCircle2 className="h-4 w-4 text-green-500" />
-              <span>Step 4: Configure Metro Bundler</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <CheckCircle2 className="h-4 w-4 text-green-500" />
-              <span>Step 5: TypeScript & Babel Setup</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <CheckCircle2 className="h-4 w-4 text-green-500" />
-              <span>Step 6: Root Layout Initialization</span>
-            </div>
+            {[
+              'Install the package, NativeWind, and Expo modules',
+              'Import generated native.css',
+              'Pass inlineVariables into Metro',
+              'Add the worklets Babel plugin',
+              'Add nativewind-env.d.ts',
+              'Wrap the tree in ThemeProvider',
+            ].map((item) => (
+              <div key={item} className="flex items-center gap-2">
+                <CheckCircle2 className="h-4 w-4 text-green-500" />
+                <span>{item}</span>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Step 1: Installation */}
       <section className="space-y-4">
-        <div className="space-y-2">
-          <div className="flex items-center gap-2">
-            <span className="bg-primary text-primary-foreground flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold">
-              1
-            </span>
-            <h3 className="text-xl font-bold tracking-tight">Install NativeWind v5 & Dependencies</h3>
-          </div>
-          <p className="text-muted-foreground">
-            To support Tailwind CSS v4 natively on React Native, install NativeWind{' '}
-            <code className="bg-muted rounded px-1">5.0.0-rc.1</code> and{' '}
-            <code className="bg-muted rounded px-1">react-native-css@3.1.0-rc.1</code> exactly, along with the required
-            mobile primitives.
-          </p>
-        </div>
-        <Tabs value={packageManager} onValueChange={(v) => setPackageManager(v as PackageManager)}>
+        <Step n="1" title="Install">
+          Pin NativeWind <code className="bg-muted rounded px-1">5.0.0-rc.1</code> and{' '}
+          <code className="bg-muted rounded px-1">react-native-css@3.1.0-rc.1</code>.{' '}
+          <code className="bg-muted rounded px-1">expo install</code> picks the SDK build of Reanimated, SVG, and
+          worklets. Reanimated 4 uses <code className="bg-muted rounded px-1">react-native-worklets/plugin</code>.
+        </Step>
+        <Tabs value={packageManager} onValueChange={(value) => setPackageManager(value as PackageManager)}>
           <TabsList>
             <TabsTrigger value="npm">npm</TabsTrigger>
             <TabsTrigger value="bun">bun</TabsTrigger>
@@ -74,379 +111,102 @@ export function NativeInstallationDocs() {
             <TabsTrigger value="yarn">Yarn</TabsTrigger>
             <TabsTrigger value="yarn-classic">Yarn Classic</TabsTrigger>
           </TabsList>
-          <TabsContent value="npm" className="mt-4">
-            <CodeBlock
-              code="npm install @gv-tech/ui-native @gv-tech/design-tokens nativewind@5.0.0-rc.1 react-native-css@3.1.0-rc.1 lucide-react-native react-native-reanimated react-native-svg"
-              language="bash"
-            />
-          </TabsContent>
-          <TabsContent value="bun" className="mt-4">
-            <CodeBlock
-              code="bun add @gv-tech/ui-native @gv-tech/design-tokens nativewind@5.0.0-rc.1 react-native-css@3.1.0-rc.1 lucide-react-native react-native-reanimated react-native-svg"
-              language="bash"
-            />
-          </TabsContent>
-          <TabsContent value="pnpm" className="mt-4">
-            <CodeBlock
-              code="pnpm add @gv-tech/ui-native @gv-tech/design-tokens nativewind@5.0.0-rc.1 react-native-css@3.1.0-rc.1 lucide-react-native react-native-reanimated react-native-svg"
-              language="bash"
-            />
-          </TabsContent>
-          <TabsContent value="yarn" className="mt-4">
-            <CodeBlock
-              code="yarn add @gv-tech/ui-native @gv-tech/design-tokens nativewind@5.0.0-rc.1 react-native-css@3.1.0-rc.1 lucide-react-native react-native-reanimated react-native-svg"
-              language="bash"
-            />
-          </TabsContent>
-          <TabsContent value="yarn-classic" className="mt-4">
-            <CodeBlock
-              code="yarn add @gv-tech/ui-native @gv-tech/design-tokens nativewind@5.0.0-rc.1 react-native-css@3.1.0-rc.1 lucide-react-native react-native-reanimated react-native-svg"
-              language="bash"
-            />
-          </TabsContent>
+          {(Object.keys(installCommands) as PackageManager[]).map((manager) => (
+            <TabsContent key={manager} value={manager} className="mt-4">
+              <CodeBlock code={installCommands[manager]} language="bash" />
+            </TabsContent>
+          ))}
         </Tabs>
-
-        <Alert variant="info" className="border-primary/20 bg-primary/5">
-          <Info className="text-primary h-5 w-5" />
-          <AlertTitle className="text-primary font-bold">NativeWind v5 & Lightningcss Override Required</AlertTitle>
-          <AlertDescription className="mt-1 text-sm leading-relaxed">
-            NativeWind v5 enables Tailwind CSS v4 support in React Native. To prevent deserialization build errors with
-            NativeWind 5.0.0-rc.1, add the{' '}
-            <code className="bg-background rounded px-1 font-mono text-xs">lightningcss</code> override to your root{' '}
-            <code className="bg-background rounded px-1 font-mono text-xs">package.json</code>:
-            <div className="mt-2 font-mono text-xs">
-              <pre className="bg-muted/70 text-foreground overflow-x-auto rounded p-2">
-                {`"overrides": {
-  "lightningcss": "1.30.1"
-}`}
-              </pre>
-            </div>
-          </AlertDescription>
-        </Alert>
-
-        <Alert variant="info" className="border-primary/20 bg-primary/5">
-          <AlertCircle className="h-4 w-4" />
-          <AlertTitle>Expo SDK Compatibility</AlertTitle>
+        <Alert>
+          <Info className="h-4 w-4" />
+          <AlertTitle>Pin lightningcss to 1.30.1</AlertTitle>
           <AlertDescription>
-            In Expo projects, install native modules using{' '}
-            <code className="bg-muted rounded px-1">npx expo install react-native-reanimated react-native-svg</code> to
-            keep versions synchronized with your Expo SDK.
+            Overrides in the design-system repository do not apply to your app. Add both fields, then reinstall.
           </AlertDescription>
         </Alert>
-      </section>
-
-      {/* Step 2: Global CSS & Token Initialization */}
-      <section className="space-y-4">
-        <div className="space-y-2">
-          <div className="flex items-center gap-2">
-            <span className="bg-primary text-primary-foreground flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold">
-              2
-            </span>
-            <h3 className="text-xl font-bold tracking-tight">Create Global CSS & Theme Token Variables</h3>
-          </div>
-          <p className="text-muted-foreground">
-            NativeWind v5 evaluates design system utility classes like{' '}
-            <code className="bg-muted rounded px-1">bg-background</code> and{' '}
-            <code className="bg-muted rounded px-1">bg-card</code> using HSL CSS variables. Create a{' '}
-            <code className="bg-muted rounded px-1">src/global.css</code> file and inject the required{' '}
-            <code className="bg-muted rounded px-1">:root</code> and{' '}
-            <code className="bg-muted rounded px-1">.dark</code> theme variables.
-          </p>
-        </div>
-
         <CodeBlock
-          language="css"
-          code={`@import "@gv-tech/design-tokens/theme.css";
-@import "tailwindcss/theme.css" layer(theme);
-@import "tailwindcss/preflight.css" layer(base);
-@import "tailwindcss/utilities.css";
-@import "nativewind/theme";
-
-@layer base {
-  :root {
-    --background: 35 25% 88%;
-    --foreground: 150 50% 22%;
-    --card: 35 20% 94%;
-    --card-foreground: 150 50% 22%;
-    --popover: 35 20% 94%;
-    --popover-foreground: 150 50% 22%;
-    --primary: 150 50% 28%;
-    --primary-foreground: 35 33% 97%;
-    --secondary: 150 25% 40%;
-    --secondary-foreground: 35 33% 97%;
-    --muted: 35 15% 80%;
-    --muted-foreground: 150 15% 32%;
-    --accent: 35 18% 82%;
-    --accent-foreground: 150 50% 22%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 35 33% 97%;
-    --border: 35 15% 80%;
-    --input: 35 15% 80%;
-    --ring: 150 50% 28%;
-    --radius: 0.5rem;
-  }
-
-  .dark {
-    --background: 30 15% 12%;
-    --foreground: 35 20% 92%;
-    --card: 30 12% 16%;
-    --card-foreground: 35 20% 92%;
-    --popover: 30 12% 16%;
-    --popover-foreground: 35 20% 92%;
-    --primary: 150 40% 55%;
-    --primary-foreground: 150 45% 10%;
-    --secondary: 150 30% 65%;
-    --secondary-foreground: 150 45% 10%;
-    --muted: 30 10% 22%;
-    --muted-foreground: 35 12% 70%;
-    --accent: 30 12% 18%;
-    --accent-foreground: 35 20% 92%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 35 20% 92%;
-    --border: 30 10% 22%;
-    --input: 30 10% 22%;
-    --ring: 150 40% 55%;
-  }
+          language="json"
+          code={`{
+  "overrides": { "lightningcss": "1.30.1" },
+  "resolutions": { "lightningcss": "1.30.1" }
 }`}
         />
+      </section>
 
+      <section className="space-y-4">
+        <Step n="2" title="Global CSS">
+          <code className="bg-muted rounded px-1">native.css</code> is generated from the token source. Light values sit
+          on <code className="bg-muted rounded px-1">:root</code>. Dark values sit in{' '}
+          <code className="bg-muted rounded px-1">prefers-color-scheme</code>. NativeWind v5 does not use a{' '}
+          <code className="bg-muted rounded px-1">.dark</code> class. Do not import the web{' '}
+          <code className="bg-muted rounded px-1">theme.css</code> sheet, and do not paste HSL channels by hand.
+        </Step>
+        <CodeBlock language="css" code={globalCss} />
         <p className="text-muted-foreground text-sm">
-          Next, import <code className="bg-muted rounded px-1">global.css</code> at the top of your root entry point
-          (e.g., <code className="bg-muted rounded px-1">App.tsx</code> or{' '}
-          <code className="bg-muted rounded px-1">index.js</code>):
+          <code className="bg-muted rounded px-1">@source</code> must see the package source. Metro loads the{' '}
+          <code className="bg-muted rounded px-1">react-native</code> export, which is{' '}
+          <code className="bg-muted rounded px-1">src/index.ts</code>, not{' '}
+          <code className="bg-muted rounded px-1">dist</code>. Import the CSS from the app entry:{' '}
+          <code className="bg-muted rounded px-1">import './global.css'</code>.
         </p>
-
-        <CodeBlock
-          language="typescript"
-          code={`// Must be imported at the very top of your entry file
-import './src/global.css';`}
-        />
       </section>
 
-      {/* Step 3: Tailwind & NativeWind Preset Setup */}
       <section className="space-y-4">
-        <div className="space-y-2">
-          <div className="flex items-center gap-2">
-            <span className="bg-primary text-primary-foreground flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold">
-              3
-            </span>
-            <h3 className="text-xl font-bold tracking-tight">Configure Tailwind CSS & Content Paths</h3>
-          </div>
-          <p className="text-muted-foreground">
-            Configure your <code className="bg-muted rounded px-1">tailwind.config.js</code> to include the NativeWind
-            preset and design system tokens.
-          </p>
-        </div>
-
-        <CodeBlock
-          language="javascript"
-          code={`const { preset } = require("@gv-tech/design-tokens");
-
-/** @type {import('tailwindcss').Config} */
-module.exports = {
-  // CRITICAL: You must include @gv-tech/ui-native in content or styles will be purged!
-  content: [
-    "./App.{js,jsx,ts,tsx}",
-    "./src/**/*.{js,jsx,ts,tsx}",
-    "./node_modules/@gv-tech/ui-native/dist/**/*.mjs",
-    "./node_modules/@gv-tech/ui-native/src/**/*.{ts,tsx}",
-  ],
-  presets: [
-    require("nativewind/preset"),
-    preset,
-  ],
-  theme: {
-    extend: {},
-  },
-  plugins: [],
-};`}
-        />
-
-        <Alert variant="destructive" className="border-destructive/30 bg-destructive/10 text-destructive">
-          <AlertTriangle className="h-5 w-5" />
-          <AlertTitle className="font-bold">Crucial Step: Missing Component Content Paths</AlertTitle>
-          <AlertDescription className="mt-1 text-sm leading-relaxed">
-            If you do not add{' '}
-            <code className="bg-background rounded px-1 font-mono text-xs">
-              ./node_modules/@gv-tech/ui-native/dist/**/*.mjs
-            </code>{' '}
-            to your Tailwind <code className="bg-background rounded px-1 font-mono text-xs">content</code> array,
-            Tailwind will purge all component class names (
-            <code className="bg-background rounded px-1 font-mono text-xs">bg-card</code>,{' '}
-            <code className="bg-background rounded px-1 font-mono text-xs">bg-background</code>,{' '}
-            <code className="bg-background rounded px-1 font-mono text-xs">border-border</code>). This causes component
-            background colors to render as completely transparent.
-          </AlertDescription>
-        </Alert>
+        <Step n="3" title="Metro">
+          <code className="bg-muted rounded px-1">inlineVariables.exclude</code> lists every color token. Without it,
+          NativeWind bakes the light color into <code className="bg-muted rounded px-1">bg-primary</code> and the dark
+          media query never applies. Set <code className="bg-muted rounded px-1">userInterfaceStyle</code> to{' '}
+          <code className="bg-muted rounded px-1">automatic</code> in{' '}
+          <code className="bg-muted rounded px-1">app.json</code>.
+        </Step>
+        <CodeBlock language="javascript" code={metroConfig} />
       </section>
 
-      {/* Step 4: Metro Configuration */}
       <section className="space-y-4">
-        <div className="space-y-2">
-          <div className="flex items-center gap-2">
-            <span className="bg-primary text-primary-foreground flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold">
-              4
-            </span>
-            <h3 className="text-xl font-bold tracking-tight">Configure Metro Bundler</h3>
-          </div>
-          <p className="text-muted-foreground">
-            Wrap your Metro configuration with NativeWind's bundler integration and ensure{' '}
-            <code className="bg-muted rounded px-1">.native.tsx</code> extensions are prioritized.
-          </p>
-        </div>
-
-        <CodeBlock
-          language="javascript"
-          code={`const { getDefaultConfig } = require("expo/metro-config");
-const { withNativeWind } = require("nativewind/metro");
-
-const config = getDefaultConfig(__dirname);
-
-// Ensure native extensions resolve cleanly
-config.resolver.sourceExts = [
-  ...config.resolver.sourceExts,
-  "native.tsx",
-  "native.ts",
-  "native.js",
-];
-
-module.exports = withNativeWind(config, { input: "./src/global.css" });`}
-        />
+        <Step n="4" title="Babel and TypeScript">
+          The worklets plugin stays last. A new Expo SDK 58 app does not need{' '}
+          <code className="bg-muted rounded px-1">@babel/plugin-proposal-export-namespace-from</code>.
+        </Step>
+        <CodeBlock language="javascript" code={babelConfig} />
+        <CodeBlock language="typescript" code={`/// <reference types="nativewind/types" />`} />
+        <p className="text-muted-foreground text-sm">
+          Save that file as <code className="bg-muted rounded px-1">nativewind-env.d.ts</code> and include it from{' '}
+          <code className="bg-muted rounded px-1">tsconfig.json</code>.
+        </p>
       </section>
 
-      {/* Step 5: TypeScript & Babel */}
       <section className="space-y-4">
-        <div className="space-y-2">
-          <div className="flex items-center gap-2">
-            <span className="bg-primary text-primary-foreground flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold">
-              5
-            </span>
-            <h3 className="text-xl font-bold tracking-tight">Configure TypeScript & Babel</h3>
-          </div>
-          <p className="text-muted-foreground">
-            React Native types do not natively include <code className="bg-muted rounded px-1">className</code> on
-            primitives like <code className="bg-muted rounded px-1">View</code> or{' '}
-            <code className="bg-muted rounded px-1">Text</code>. Augment your types and register the Reanimated Babel
-            plugin.
-          </p>
-        </div>
-
-        <div className="space-y-2">
-          <p className="text-sm font-semibold">
-            1. Create <code className="bg-muted rounded px-1">nativewind-env.d.ts</code> in project root:
-          </p>
-          <CodeBlock language="typescript" code={`/// <reference types="nativewind/types" />`} />
-        </div>
-
-        <div className="space-y-2">
-          <p className="text-sm font-semibold">
-            2. Ensure <code className="bg-muted rounded px-1">tsconfig.json</code> includes your declaration file:
-          </p>
-          <CodeBlock
-            language="json"
-            code={`{
-  "extends": "expo/tsconfig.base",
-  "include": [
-    "**/*.ts",
-    "**/*.tsx",
-    "nativewind-env.d.ts"
-  ]
-}`}
-          />
-        </div>
-
-        <div className="space-y-2">
-          <p className="text-sm font-semibold">
-            3. Add Reanimated worklet plugin to <code className="bg-muted rounded px-1">babel.config.js</code>:
-          </p>
-          <CodeBlock
-            language="javascript"
-            code={`module.exports = function (api) {
-  api.cache(true);
-  return {
-    presets: ['babel-preset-expo'],
-    plugins: [
-      'react-native-worklets/plugin', // Reanimated v4 worklet plugin
-    ],
-  };
-};`}
-          />
-        </div>
-      </section>
-
-      {/* Step 6: Root Layout Initialization */}
-      <section className="space-y-4">
-        <div className="space-y-2">
-          <div className="flex items-center gap-2">
-            <span className="bg-primary text-primary-foreground flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold">
-              6
-            </span>
-            <h3 className="text-xl font-bold tracking-tight">Application Root & Layout Best Practices</h3>
-          </div>
-          <p className="text-muted-foreground">
-            Wrap your application in <code className="bg-muted rounded px-1">ThemeProvider</code> and apply proper
-            layout constraints to root screen views.
-          </p>
-        </div>
-
-        <CodeBlock
-          language="typescript"
-          code={`import './src/global.css'; // 1. Global CSS Import
-
-import * as React from 'react';
-import { View } from 'react-native';
-import { ThemeProvider, Button, Text, Card, CardHeader, CardTitle, CardContent } from '@gv-tech/ui-native';
-
-export default function App() {
-  return (
-    <ThemeProvider value="system">
-      {/* Root screen container MUST use flex-1 and bg-background */}
-      <View className="flex-1 bg-background justify-center items-center p-6">
-        <Card className="w-full max-w-sm">
-          <CardHeader>
-            <CardTitle>Welcome to GV Native</CardTitle>
-          </CardHeader>
-          <CardContent className="gap-4">
-            <Text className="text-muted-foreground">
-              Your components and theme tokens are now fully initialized.
-            </Text>
-            <Button onPress={() => alert('Ready!')}>
-              <Text>Get Started</Text>
-            </Button>
-          </CardContent>
-        </Card>
-      </View>
-    </ThemeProvider>
-  );
-}`}
-        />
-
-        <Alert variant="warning">
+        <Step n="5" title="Render">
+          <code className="bg-muted rounded px-1">ThemeProvider</code> calls{' '}
+          <code className="bg-muted rounded px-1">Appearance.setColorScheme</code>, which is what the dark media query
+          hears. Screen roots use <code className="bg-muted rounded px-1">flex-1</code>. Strings go in{' '}
+          <code className="bg-muted rounded px-1">Text</code>. Press handlers are{' '}
+          <code className="bg-muted rounded px-1">onPress</code>.
+        </Step>
+        <CodeBlock language="tsx" code={appSample} />
+        <Alert>
           <AlertCircle className="h-4 w-4" />
-          <AlertTitle>Layout View Height Sizing</AlertTitle>
+          <AlertTitle>Copying source is not the install</AlertTitle>
           <AlertDescription>
-            React Native views default to auto height. Ensure root screen containers inside{' '}
-            <code className="bg-muted rounded px-1">ThemeProvider</code> use{' '}
-            <code className="bg-muted rounded px-1">flex-1 bg-background</code> to ensure background colors stretch
-            fully across screen boundaries.
+            The shadcn URL for this package copies component files. It does not configure Metro, Babel, NativeWind, or
+            tokens. Use the published package and the steps above.
           </AlertDescription>
         </Alert>
       </section>
+    </div>
+  );
+}
 
-      {/* Shadcn CLI section */}
-      <section className="space-y-4 border-t pt-8">
-        <div className="space-y-2">
-          <h2 className="text-2xl font-semibold tracking-tight">Adding Components via Shadcn CLI</h2>
-          <p className="text-muted-foreground">
-            If you prefer to own component source code directly inside your repository, use the shadcn CLI to pull
-            components from our GitHub registry.
-          </p>
-        </div>
-        <CodeBlock
-          code='npx shadcn@latest add "https://github.com/Garcia-Ventures/gvtech-design/tree/main/packages/ui-native"'
-          language="bash"
-        />
-      </section>
+function Step({ n, title, children }: { n: string; title: string; children: ReactNode }) {
+  return (
+    <div className="space-y-2">
+      <div className="flex items-center gap-2">
+        <span className="bg-primary text-primary-foreground flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold">
+          {n}
+        </span>
+        <h3 className="text-xl font-bold tracking-tight">{title}</h3>
+      </div>
+      <p className="text-muted-foreground">{children}</p>
     </div>
   );
 }

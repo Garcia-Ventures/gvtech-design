@@ -1,26 +1,28 @@
 # Reference: Platform Parity Matrix
 
-> Facts only. Last verified: 2026-11-09 against `packages/ui-native/src` and `packages/ui-native/src/index.ts`.
+> Facts only. Last verified: 2026-11-28 against `packages/ui-native/src` and `packages/ui-native/src/index.ts`.
 > Legend: ✅ Exported implementation | ⏳ Planned, contract stays in `ui-core`, not exported from `@gv-tech/ui-native` | 🚫 Web-only, not exported. Use the substitute in the notes.
 
 ## Forms
 
-| Component    | Web | Native | Notes                                                                |
-| :----------- | :-: | :----: | :------------------------------------------------------------------- |
-| Button       | ✅  |   ✅   | Pressable + all variants; `onPress` replaces `onClick`               |
-| Button Group | ✅  |   ✅   | Orientation and separator match. Joined corner radii stay on the web |
-| Checkbox     | ✅  |   ✅   | `@rn-primitives/checkbox`; size/stroke differ                        |
-| Combobox     | ✅  |   ✅   | Modal + embedded search + FlatList                                   |
-| Form         | ✅  |   ✅   | react-hook-form; web-first pattern                                   |
-| Input        | ✅  |   ✅   | RN `TextInput`; `onChangeText`, not `onChange`                       |
-| Label        | ✅  |   ✅   | `nativeID` + `onPress`, not `htmlFor`                                |
-| Radio Group  | ✅  |   ✅   | `@rn-primitives/radio-group`                                         |
-| Select       | ✅  |   ✅   | Complex native impl; fully typed                                     |
-| Slider       | ✅  |   ✅   | `@rn-primitives/slider`                                              |
-| Switch       | ✅  |   ✅   | `@rn-primitives/switch`                                              |
-| Textarea     | ✅  |   ✅   | `TextInput multiline`; `textAlignVertical="top"`                     |
-| Toggle       | ✅  |   ✅   | Pressable active state                                               |
-| Toggle Group | ✅  |   ✅   | Multi/single modes                                                   |
+| Component     | Web | Native | Notes                                                                |
+| :------------ | :-: | :----: | :------------------------------------------------------------------- |
+| Button        | ✅  |   ✅   | Pressable + all variants; `onPress` replaces `onClick`               |
+| Button Group  | ✅  |   ✅   | Orientation and separator match. Joined corner radii stay on the web |
+| Checkbox      | ✅  |   ✅   | `@rn-primitives/checkbox`; size/stroke differ                        |
+| Combobox      | ✅  |   ✅   | Modal + embedded search + FlatList                                   |
+| Form          | ✅  |   ✅   | react-hook-form; web-first pattern                                   |
+| Input         | ✅  |   ✅   | RN `TextInput`; `onChangeText`, not `onChange`                       |
+| Input OTP     | ✅  |   ⏳   | Planned. Not exported. Use `Input` for a one-time code               |
+| Label         | ✅  |   ✅   | `nativeID` + `onPress`, not `htmlFor`                                |
+| Radio Group   | ✅  |   ✅   | `@rn-primitives/radio-group`                                         |
+| Select        | ✅  |   ✅   | Complex native impl; fully typed                                     |
+| Native Select | ✅  |   ⏳   | Planned. Not exported. Use `Select`                                  |
+| Slider        | ✅  |   ✅   | `@rn-primitives/slider`. Applies the first value in the array        |
+| Switch        | ✅  |   ✅   | `@rn-primitives/switch`                                              |
+| Textarea      | ✅  |   ✅   | `TextInput multiline`; `textAlignVertical="top"`                     |
+| Toggle        | ✅  |   ✅   | Pressable active state                                               |
+| Toggle Group  | ✅  |   ✅   | Multi/single modes                                                   |
 
 ## Data Display
 
@@ -30,7 +32,7 @@
 | Alert       | ✅  |   ✅   | default, destructive, warning, info                                      |
 | Avatar      | ✅  |   ✅   | `@rn-primitives/avatar`                                                  |
 | Badge       | ✅  |   ✅   | Text in View; NativeWind variants                                        |
-| Calendar    | ✅  |   ✅   | `@react-native-community/datetimepicker` wrapped                         |
+| Calendar    | ✅  |   ✅   | Inline date picker, not a month grid. `showOutsideDays` is ignored       |
 | Card        | ✅  |   ✅   | View/Text; full sub-components                                           |
 | Carousel    | ✅  |   ✅   | Paging via `ScrollView`                                                  |
 | Chart       | ✅  |   🚫   | Web-only. Recharts measures the DOM. No native port until a product asks |
@@ -55,18 +57,18 @@
 
 ## Navigation
 
-| Component       | Web | Native | Notes                                          |
-| :-------------- | :-: | :----: | :--------------------------------------------- |
-| Breadcrumb      | ✅  |   ✅   | View/Text links                                |
-| Command         | ✅  |   🚫   | Web-only. Not exported. Use `Search` on native |
-| Context Menu    | ✅  |   ✅   | `@rn-primitives/context-menu`                  |
-| Drawer          | ✅  |   ✅   | `@rn-primitives/dialog` + SlideInDown          |
-| Dropdown Menu   | ✅  |   ✅   | `@rn-primitives/dropdown-menu`                 |
-| Menubar         | ✅  |   ✅   | `@rn-primitives/menubar`                       |
-| Navigation Menu | ✅  |   ✅   | `@rn-primitives/navigation-menu`               |
-| Pagination      | ✅  |   ✅   | Button-based controls                          |
-| Search          | ✅  |   ✅   | Command palette pattern                        |
-| Tabs            | ✅  |   ✅   | `@rn-primitives/tabs` + TextClassContext       |
+| Component       | Web | Native | Notes                                                                 |
+| :-------------- | :-: | :----: | :-------------------------------------------------------------------- |
+| Breadcrumb      | ✅  |   ✅   | View/Text links                                                       |
+| Command         | ✅  |   🚫   | Web-only. Not exported. Use `Search` on native                        |
+| Context Menu    | ✅  |   ✅   | `@rn-primitives/context-menu`                                         |
+| Drawer          | ✅  |   ✅   | `@rn-primitives/dialog` + SlideInDown                                 |
+| Dropdown Menu   | ✅  |   ✅   | `@rn-primitives/dropdown-menu`. `left` and `right` render as `bottom` |
+| Menubar         | ✅  |   ✅   | `@rn-primitives/menubar`                                              |
+| Navigation Menu | ✅  |   ✅   | `@rn-primitives/navigation-menu`                                      |
+| Pagination      | ✅  |   ✅   | Button-based controls                                                 |
+| Search          | ✅  |   ✅   | Command palette pattern                                               |
+| Tabs            | ✅  |   ✅   | `@rn-primitives/tabs` + TextClassContext                              |
 
 ## Messaging (web-first, landed 2026-09-17)
 
@@ -87,6 +89,7 @@
 | Resizable    | ✅  |   🚫   | Web-only. Not exported. Use a fixed layout on native                            |
 | Scroll Area  | ✅  |   ✅   | Exported `ScrollView` wrapper. Platform indicators. `ScrollBar` renders nothing |
 | Separator    | ✅  |   ✅   | `@rn-primitives/separator`                                                      |
+| Sidebar      | ✅  |   ⏳   | Planned. Not exported. Use a fixed layout, or `Drawer` for an edge panel        |
 | Theme Toggle | ✅  |   ✅   | Dark/light/system via ThemeProvider                                             |
 
 See also: [Component Registry](./component-registry.md) (per-component test status), [Divergence Registry](./divergence-registry.md) (intent behind differences).

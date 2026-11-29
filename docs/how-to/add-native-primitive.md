@@ -16,4 +16,4 @@ Task: implement a `ui-native` component from a contract, preferring `@rn-primiti
 
 ## When no primitive exists
 
-Ask: is this interaction appropriate for native? Chart, Command, Resizable, and Sonner stay web-only and are not exported. Scroll Area is the exported `ScrollView` wrapper. A planned component stays out of `packages/ui-native/src/index.ts` until the behavior is real. Record the choice in the [Parity Matrix](../reference/parity-matrix.md).
+Ask: is this interaction appropriate for native? Chart, Command, Resizable, and Sonner stay web-only and are not exported. Scroll Area is the exported `ScrollView` wrapper. Sidebar, Input OTP, Native Select, and the messaging family stay out of `packages/ui-native/src/index.ts` until the behavior is real. Do not export a module whose visible output is a "Not Implemented" label. Record the choice in the [Parity Matrix](../reference/parity-matrix.md). Contributor notes: [Build native UI](./build-native-ui.md).

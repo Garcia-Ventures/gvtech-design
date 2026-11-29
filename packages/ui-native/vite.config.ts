@@ -12,6 +12,16 @@ export default defineConfig({
     dts({
       insertTypesEntry: true,
       include: ['src'],
+      exclude: [
+        'src/**/*.test.ts',
+        'src/**/*.test.tsx',
+        'src/*.test.ts',
+        'src/*.test.tsx',
+        'src/__contracts.ts',
+        'src/**/__contracts*',
+        'src/*.web.tsx',
+        'src/**/*.web.tsx',
+      ],
     }),
   ],
   resolve: {

@@ -38,12 +38,23 @@ vi.mock('@rn-primitives/toggle-group', () => {
         children,
       );
     },
-    Item: ({ children, value, className }: { children: React.ReactNode; value: string; className?: string }) =>
+    Item: ({
+      children,
+      value,
+      className,
+      dataSet,
+    }: {
+      children: React.ReactNode;
+      value: string;
+      className?: string;
+      dataSet?: { state?: string };
+    }) =>
       React.createElement(
         'button',
         {
           className,
           'data-value': value,
+          'data-state': dataSet?.state,
           onClick: () => onValueChangeHandler?.(value),
         },
         children,
@@ -53,6 +64,10 @@ vi.mock('@rn-primitives/toggle-group', () => {
     default: {},
   };
 });
+
+function classTokens(label: string) {
+  return (screen.getByText(label).closest('button')?.className ?? '').split(/\s+/);
+}
 
 describe('ToggleGroup (Native Implementation)', () => {
   it('renders correctly', () => {
@@ -100,9 +115,11 @@ describe('ToggleGroup (Native Implementation)', () => {
       </ToggleGroup>,
     );
 
-    expect(screen.getByText('Item 1').closest('button')?.className).toContain('bg-accent');
+    expect(classTokens('Item 1')).toContain('bg-muted');
+    expect(classTokens('Item 1')).toContain('border-primary');
     expect(screen.getByText('Item 1').closest('button')?.getAttribute('data-state')).toBe('on');
-    expect(screen.getByText('Item 2').closest('button')?.className ?? '').not.toContain('bg-accent');
+    expect(classTokens('Item 2')).not.toContain('bg-muted');
+    expect(classTokens('Item 2')).not.toContain('border-primary');
     expect(screen.getByText('Item 2').closest('button')?.getAttribute('data-state')).toBe('off');
   });
 });

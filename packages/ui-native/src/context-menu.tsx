@@ -17,6 +17,7 @@ import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 
 import { wrapTextChildren } from './lib/render-native';
 import { cn } from './lib/utils';
+import { PortalSlot } from './portal-slot';
 import { Text } from './text';
 
 export const ContextMenu = ContextMenuPrimitive.Root;
@@ -57,17 +58,19 @@ export const ContextMenuContent = React.forwardRef<
 >(({ className, children, ...props }, ref) => {
   return (
     <ContextMenuPortal>
-      <ContextMenuOverlay />
-      <ContextMenuPrimitive.Content
-        ref={ref}
-        className={cn(
-          'bg-popover border-border z-50 min-w-[8rem] overflow-hidden rounded-md border p-1 shadow-md',
-          className,
-        )}
-        {...props}
-      >
-        {children}
-      </ContextMenuPrimitive.Content>
+      <PortalSlot>
+        <ContextMenuOverlay />
+        <ContextMenuPrimitive.Content
+          ref={ref}
+          className={cn(
+            'bg-popover border-border z-50 min-w-[8rem] overflow-hidden rounded-md border p-1 shadow-md',
+            className,
+          )}
+          {...props}
+        >
+          {children}
+        </ContextMenuPrimitive.Content>
+      </PortalSlot>
     </ContextMenuPortal>
   );
 });

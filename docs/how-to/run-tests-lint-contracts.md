@@ -25,6 +25,6 @@ Low-resource machines (≤4 CPU / ≤8GB): `validate.ts` auto-switches to sequen
 
 - `ui-web` and `ui-native` must import types from `@gv-tech/ui-core` — never redefine props locally.
 - After editing a contract, run `generate:contract-tests` + `build:registry`, then `test` for both platforms.
-- Native tests run in Vitest via `react-native-web` shims (per Expo ADR) — no device needed.
+- Native tests run in Vitest via `react-native-web` shims (per Expo ADR) — no device needed. What that shim proves, and what it does not, is in [Build native UI](./build-native-ui.md).
 
 Required by `.github/CONTRIBUTING.md`: Conventional Commits + green `lint` + `test`.

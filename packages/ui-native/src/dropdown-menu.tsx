@@ -9,7 +9,6 @@ import type {
   DropdownMenuSubContentBaseProps,
   DropdownMenuSubTriggerBaseProps,
 } from '@gv-tech/ui-core';
-import * as RadixDropdownMenu from '@radix-ui/react-dropdown-menu';
 import * as DropdownMenuPrimitive from '@rn-primitives/dropdown-menu';
 import { Check, ChevronRight, Circle } from 'lucide-react-native';
 import * as React from 'react';
@@ -17,7 +16,9 @@ import { Platform, StyleSheet, View } from 'react-native';
 import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 
 import { wrapTextChildren } from './lib/render-native';
+import { selectEvent } from './lib/select-event';
 import { cn } from './lib/utils';
+import { PortalSlot } from './portal-slot';
 import { Text } from './text';
 
 export const DropdownMenu = DropdownMenuPrimitive.Root;
@@ -59,18 +60,20 @@ export const DropdownMenuContent = React.forwardRef<
   const nativeSide = side === 'left' || side === 'right' ? 'bottom' : side;
   return (
     <DropdownMenuPortal>
-      <DropdownMenuOverlay />
-      <DropdownMenuPrimitive.Content
-        ref={ref}
-        side={nativeSide}
-        className={cn(
-          'bg-popover border-border z-50 min-w-[8rem] overflow-hidden rounded-md border p-1 shadow-md',
-          className,
-        )}
-        {...props}
-      >
-        {children}
-      </DropdownMenuPrimitive.Content>
+      <PortalSlot>
+        <DropdownMenuOverlay />
+        <DropdownMenuPrimitive.Content
+          ref={ref}
+          side={nativeSide}
+          className={cn(
+            'bg-popover border-border z-50 min-w-[8rem] overflow-hidden rounded-md border p-1 shadow-md',
+            className,
+          )}
+          {...props}
+        >
+          {children}
+        </DropdownMenuPrimitive.Content>
+      </PortalSlot>
     </DropdownMenuPortal>
   );
 });
@@ -80,27 +83,10 @@ export const DropdownMenuItem = React.forwardRef<
   React.ComponentRef<typeof DropdownMenuPrimitive.Item>,
   DropdownMenuItemBaseProps
 >(({ className, children, inset, onSelect, ...props }, ref) => {
-  if (Platform.OS === 'web') {
-    return (
-      <RadixDropdownMenu.Item
-        ref={ref as React.Ref<HTMLDivElement>}
-        onSelect={onSelect}
-        className={cn(
-          'focus:bg-accent focus:text-accent-foreground active:bg-accent active:text-accent-foreground relative flex cursor-default flex-row items-center rounded-sm px-2 py-1.5 text-sm outline-none select-none',
-          inset && 'pl-8',
-          className,
-        )}
-        {...props}
-      >
-        {children}
-      </RadixDropdownMenu.Item>
-    );
-  }
-
   return (
     <DropdownMenuPrimitive.Item
       ref={ref}
-      onPress={() => onSelect?.(new Event('select'))}
+      onPress={() => onSelect?.(selectEvent())}
       className={cn(
         'focus:bg-accent focus:text-accent-foreground active:bg-accent active:text-accent-foreground relative flex flex-row items-center rounded-sm px-2 py-1.5 text-sm outline-none',
         inset && 'pl-8',

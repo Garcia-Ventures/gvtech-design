@@ -219,6 +219,11 @@ function buildRegistry() {
     'message.tsx',
     'message-scroller.tsx',
     'questionnaire.tsx',
+    'sidebar.tsx',
+    'input-otp.tsx',
+    'native-select.tsx',
+    // Metro web replacement. The native module is dropdown-menu.tsx.
+    'dropdown-menu.web.tsx',
   ];
   scanAndBuild(NATIVE_COMPONENTS_PATH, NATIVE_REGISTRY_PATH, nativeIgnores, 'gvtech-design-native', NATIVE_PKG_PATH);
   console.log('✅ Native Registry built successfully in public/registry/native and packages/ui-native/registry.json');

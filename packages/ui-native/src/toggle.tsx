@@ -8,12 +8,12 @@ import { TextClassContext } from './text';
 
 // Kept in this file so NativeWind scans the utilities. The ui-core copy is not in an app's @source.
 const toggleVariants = cva(
-  'hover:bg-muted hover:text-muted-foreground focus-visible:ring-ring data-[state=on]:bg-accent data-[state=on]:text-accent-foreground inline-flex items-center justify-center gap-2 rounded-md text-sm font-medium transition-colors focus-visible:ring-1 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0',
+  'hover:bg-muted hover:text-foreground focus-visible:ring-ring data-[state=on]:bg-muted data-[state=on]:border-primary data-[state=on]:text-primary inline-flex items-center justify-center gap-2 rounded-md border border-transparent text-sm font-medium transition-colors focus-visible:ring-1 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0',
   {
     variants: {
       variant: {
         default: 'bg-transparent',
-        outline: 'border-input hover:bg-accent hover:text-accent-foreground border bg-transparent shadow-sm',
+        outline: 'border-input hover:bg-muted hover:text-foreground border bg-transparent shadow-sm',
       },
       size: {
         default: 'h-9 min-w-9 px-2',
@@ -42,15 +42,11 @@ const Toggle = React.forwardRef<React.ComponentRef<typeof TogglePrimitive.Root>,
     const state = pressed ? 'on' : 'off';
     return (
       <TextClassContext.Provider
-        value={cn(
-          'native:text-base text-foreground text-sm font-medium',
-          pressed && 'text-accent-foreground',
-          className,
-        )}
+        value={cn('native:text-base text-foreground text-sm font-medium', pressed && 'text-primary')}
       >
         <TogglePrimitive.Root
           ref={ref}
-          className={cn(toggleVariants({ variant, size }), pressed && 'bg-accent', className)}
+          className={cn(toggleVariants({ variant, size }), pressed && 'bg-muted border-primary', className)}
           {...props}
           pressed={pressed}
           onPressedChange={props.onPressedChange || (() => {})}

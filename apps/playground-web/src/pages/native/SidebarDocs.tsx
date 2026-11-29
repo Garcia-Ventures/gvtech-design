@@ -1,23 +1,17 @@
 import { ComponentShowcase } from '@/components/docs/ComponentShowcase';
-import { PropsTable } from '@/components/docs/PropsTable';
 
 export function SidebarDocs() {
   return (
-    <>
-      <ComponentShowcase
-        title="Default"
-        description="The native sidebar specification."
-        code={`import { Sidebar } from '@gv-tech/ui-native';
-
-export function SidebarExample() {
-  return <Sidebar />;
-}`}
-      />
-      <div className="space-y-4">
-        <h3 className="text-xl font-semibold">Props</h3>
-        <p className="text-muted-foreground text-sm">The Sidebar component specification for Native.</p>
-        <PropsTable props={[]} />
-      </div>
-    </>
+    <ComponentShowcase
+      title="Planned"
+      description="Sidebar is not exported from @gv-tech/ui-native."
+      code={`// Sidebar stays out of the package until the native behavior is real.
+// Use a fixed layout, or Drawer for an edge panel.
+// The contract remains in @gv-tech/ui-core.`}
+    >
+      <p className="text-muted-foreground text-sm">
+        The previous export rendered a “Not Implemented” label. Importing Sidebar from the package now fails.
+      </p>
+    </ComponentShowcase>
   );
 }

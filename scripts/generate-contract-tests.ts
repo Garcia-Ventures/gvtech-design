@@ -60,7 +60,7 @@ function generateTestFile(platform: 'web' | 'native', platformExports: string[])
 
 // These components and their base props are imported to verify that
 // the platform-specific implementations correctly satisfy the ui-core contracts.
-import {
+import type {
   ${imports
     .filter((v, i, a) => a.indexOf(v) === i && !v.endsWith('BaseProps'))
     .toSorted()

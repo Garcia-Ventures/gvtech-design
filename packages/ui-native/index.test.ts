@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -17,6 +17,9 @@ const withheld = [
   './message',
   './message-scroller',
   './questionnaire',
+  './sidebar',
+  './input-otp',
+  './native-select',
 ];
 
 describe('@gv-tech/ui-native public entry', () => {
@@ -30,6 +33,20 @@ describe('@gv-tech/ui-native public entry', () => {
   it('does not export web-only or planned stubs', () => {
     for (const specifier of withheld) {
       expect(indexSource).not.toContain(`from '${specifier}'`);
+    }
+  });
+
+  it('does not export a module whose source says Not Implemented', () => {
+    const specifiers = [...indexSource.matchAll(/from '(\.\/[^']+)'/g)].map((match) => match[1]);
+    const srcDir = resolve(dirname(fileURLToPath(import.meta.url)), 'src');
+
+    for (const specifier of specifiers) {
+      const base = resolve(srcDir, specifier.slice(2));
+      const file = [`${base}.tsx`, `${base}.ts`].find((candidate) => existsSync(candidate));
+      if (!file) {
+        throw new Error(`Exported ${specifier} has no source file`);
+      }
+      expect(readFileSync(file, 'utf8')).not.toContain('Not Implemented');
     }
   });
 });

@@ -60,7 +60,7 @@ const ToggleGroupItem = React.forwardRef<React.ComponentRef<typeof ToggleGroupPr
         value={cn(
           'native:text-base text-foreground text-sm font-medium',
           props.disabled && 'web:cursor-not-allowed opacity-50',
-          pressed && 'text-accent-foreground',
+          pressed && 'text-primary',
         )}
       >
         <ToggleGroupPrimitive.Item
@@ -71,7 +71,7 @@ const ToggleGroupItem = React.forwardRef<React.ComponentRef<typeof ToggleGroupPr
               variant: context.variant || variant,
               size: context.size || size,
             }),
-            pressed && 'bg-accent',
+            pressed && 'bg-muted border-primary',
             className,
           )}
           {...props}

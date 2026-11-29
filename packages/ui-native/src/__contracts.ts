@@ -123,10 +123,6 @@ import type {
   InputGroupInputBaseProps,
   InputGroupTextBaseProps,
   InputGroupTextareaBaseProps,
-  InputOTPBaseProps,
-  InputOTPGroupBaseProps,
-  InputOTPSeparatorBaseProps,
-  InputOTPSlotBaseProps,
   ItemActionsBaseProps,
   ItemBaseProps,
   ItemContentBaseProps,
@@ -153,9 +149,6 @@ import type {
   MenubarSubContentBaseProps,
   MenubarSubTriggerBaseProps,
   MenubarTriggerBaseProps,
-  NativeSelectBaseProps,
-  NativeSelectOptGroupBaseProps,
-  NativeSelectOptionBaseProps,
   NavigationMenuBaseProps,
   NavigationMenuContentBaseProps,
   NavigationMenuIndicatorBaseProps,
@@ -202,29 +195,6 @@ import type {
   SheetPortalBaseProps,
   SheetTitleBaseProps,
   SheetTriggerBaseProps,
-  SidebarBaseProps,
-  SidebarContentBaseProps,
-  SidebarFooterBaseProps,
-  SidebarGroupActionBaseProps,
-  SidebarGroupBaseProps,
-  SidebarGroupContentBaseProps,
-  SidebarGroupLabelBaseProps,
-  SidebarHeaderBaseProps,
-  SidebarInputBaseProps,
-  SidebarInsetBaseProps,
-  SidebarMenuActionBaseProps,
-  SidebarMenuBadgeBaseProps,
-  SidebarMenuBaseProps,
-  SidebarMenuButtonBaseProps,
-  SidebarMenuItemBaseProps,
-  SidebarMenuSkeletonBaseProps,
-  SidebarMenuSubBaseProps,
-  SidebarMenuSubButtonBaseProps,
-  SidebarMenuSubItemBaseProps,
-  SidebarProviderBaseProps,
-  SidebarRailBaseProps,
-  SidebarSeparatorBaseProps,
-  SidebarTriggerBaseProps,
   SkeletonBaseProps,
   SliderBaseProps,
   SpinnerBaseProps,
@@ -387,10 +357,6 @@ import type {
   InputGroupInput,
   InputGroupText,
   InputGroupTextarea,
-  InputOTP,
-  InputOTPGroup,
-  InputOTPSeparator,
-  InputOTPSlot,
   Item,
   ItemActions,
   ItemContent,
@@ -417,9 +383,6 @@ import type {
   MenubarSubContent,
   MenubarSubTrigger,
   MenubarTrigger,
-  NativeSelect,
-  NativeSelectOptGroup,
-  NativeSelectOption,
   NavigationMenu,
   NavigationMenuContent,
   NavigationMenuIndicator,
@@ -466,29 +429,6 @@ import type {
   SheetPortal,
   SheetTitle,
   SheetTrigger,
-  Sidebar,
-  SidebarContent,
-  SidebarFooter,
-  SidebarGroup,
-  SidebarGroupAction,
-  SidebarGroupContent,
-  SidebarGroupLabel,
-  SidebarHeader,
-  SidebarInput,
-  SidebarInset,
-  SidebarMenu,
-  SidebarMenuAction,
-  SidebarMenuBadge,
-  SidebarMenuButton,
-  SidebarMenuItem,
-  SidebarMenuSkeleton,
-  SidebarMenuSub,
-  SidebarMenuSubButton,
-  SidebarMenuSubItem,
-  SidebarProvider,
-  SidebarRail,
-  SidebarSeparator,
-  SidebarTrigger,
   Skeleton,
   Slider,
   Spinner,
@@ -810,13 +750,6 @@ export const _test_InputGroupText: InputGroupTextBaseProps = {} as React.Compone
 export const _test_InputGroupTextarea: InputGroupTextareaBaseProps = {} as React.ComponentProps<
   typeof InputGroupTextarea
 >;
-export const _test_NativeSelect: NativeSelectBaseProps = {} as React.ComponentProps<typeof NativeSelect>;
-export const _test_NativeSelectOptGroup: NativeSelectOptGroupBaseProps = {} as React.ComponentProps<
-  typeof NativeSelectOptGroup
->;
-export const _test_NativeSelectOption: NativeSelectOptionBaseProps = {} as React.ComponentProps<
-  typeof NativeSelectOption
->;
 export const _test_Kbd: KbdBaseProps = {} as React.ComponentProps<typeof Kbd>;
 export const _test_KbdGroup: KbdGroupBaseProps = {} as React.ComponentProps<typeof KbdGroup>;
 export const _test_ItemActions: ItemActionsBaseProps = {} as React.ComponentProps<typeof ItemActions>;
@@ -848,40 +781,3 @@ export const _test_ComboboxList: ComboboxListBaseProps = {} as React.ComponentPr
 export const _test_ComboboxSeparator: ComboboxSeparatorBaseProps = {} as React.ComponentProps<typeof ComboboxSeparator>;
 export const _test_ComboboxTrigger: ComboboxTriggerBaseProps = {} as React.ComponentProps<typeof ComboboxTrigger>;
 export const _test_ComboboxValue: ComboboxValueBaseProps = {} as React.ComponentProps<typeof ComboboxValue>;
-export const _test_InputOTP: InputOTPBaseProps = {} as React.ComponentProps<typeof InputOTP>;
-export const _test_InputOTPGroup: InputOTPGroupBaseProps = {} as React.ComponentProps<typeof InputOTPGroup>;
-export const _test_InputOTPSeparator: InputOTPSeparatorBaseProps = {} as React.ComponentProps<typeof InputOTPSeparator>;
-export const _test_InputOTPSlot: InputOTPSlotBaseProps = {} as React.ComponentProps<typeof InputOTPSlot>;
-export const _test_Sidebar: SidebarBaseProps = {} as React.ComponentProps<typeof Sidebar>;
-export const _test_SidebarContent: SidebarContentBaseProps = {} as React.ComponentProps<typeof SidebarContent>;
-export const _test_SidebarFooter: SidebarFooterBaseProps = {} as React.ComponentProps<typeof SidebarFooter>;
-export const _test_SidebarGroupAction: SidebarGroupActionBaseProps = {} as React.ComponentProps<
-  typeof SidebarGroupAction
->;
-export const _test_SidebarGroup: SidebarGroupBaseProps = {} as React.ComponentProps<typeof SidebarGroup>;
-export const _test_SidebarGroupContent: SidebarGroupContentBaseProps = {} as React.ComponentProps<
-  typeof SidebarGroupContent
->;
-export const _test_SidebarGroupLabel: SidebarGroupLabelBaseProps = {} as React.ComponentProps<typeof SidebarGroupLabel>;
-export const _test_SidebarHeader: SidebarHeaderBaseProps = {} as React.ComponentProps<typeof SidebarHeader>;
-export const _test_SidebarInput: SidebarInputBaseProps = {} as React.ComponentProps<typeof SidebarInput>;
-export const _test_SidebarInset: SidebarInsetBaseProps = {} as React.ComponentProps<typeof SidebarInset>;
-export const _test_SidebarMenuAction: SidebarMenuActionBaseProps = {} as React.ComponentProps<typeof SidebarMenuAction>;
-export const _test_SidebarMenuBadge: SidebarMenuBadgeBaseProps = {} as React.ComponentProps<typeof SidebarMenuBadge>;
-export const _test_SidebarMenu: SidebarMenuBaseProps = {} as React.ComponentProps<typeof SidebarMenu>;
-export const _test_SidebarMenuButton: SidebarMenuButtonBaseProps = {} as React.ComponentProps<typeof SidebarMenuButton>;
-export const _test_SidebarMenuItem: SidebarMenuItemBaseProps = {} as React.ComponentProps<typeof SidebarMenuItem>;
-export const _test_SidebarMenuSkeleton: SidebarMenuSkeletonBaseProps = {} as React.ComponentProps<
-  typeof SidebarMenuSkeleton
->;
-export const _test_SidebarMenuSub: SidebarMenuSubBaseProps = {} as React.ComponentProps<typeof SidebarMenuSub>;
-export const _test_SidebarMenuSubButton: SidebarMenuSubButtonBaseProps = {} as React.ComponentProps<
-  typeof SidebarMenuSubButton
->;
-export const _test_SidebarMenuSubItem: SidebarMenuSubItemBaseProps = {} as React.ComponentProps<
-  typeof SidebarMenuSubItem
->;
-export const _test_SidebarProvider: SidebarProviderBaseProps = {} as React.ComponentProps<typeof SidebarProvider>;
-export const _test_SidebarRail: SidebarRailBaseProps = {} as React.ComponentProps<typeof SidebarRail>;
-export const _test_SidebarSeparator: SidebarSeparatorBaseProps = {} as React.ComponentProps<typeof SidebarSeparator>;
-export const _test_SidebarTrigger: SidebarTriggerBaseProps = {} as React.ComponentProps<typeof SidebarTrigger>;

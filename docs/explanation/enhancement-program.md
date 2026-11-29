@@ -42,10 +42,16 @@ Effort: **S** is about a day, **M** is a few days, **L** is a milestone.
 | EP-15 | Flutter package story matches the tree                  |    P1    | Flutter, Docs       |   M    | `proposed` |
 | EP-16 | axe on Button, field, Dialog, and Alert                 |    P2    | Tooling, Web        |   M    | `proposed` |
 | EP-17 | Web screenshot checks, light and dark                   |    P2    | Tooling             |   L    | `proposed` |
-| EP-18 | Registry test column matches files on disk              |    P2    | Docs, Native        |   M    | `proposed` |
+| EP-18 | Registry test column matches files on disk              |    P2    | Docs, Native        |   M    | `done`     |
 | EP-19 | Native Select types, and the stale Sheet TODO           |    P2    | Native              |   M    | `done`     |
 | EP-20 | Charts stay web-only until a product asks               |    P2    | Docs                |   S    | `done`     |
 | EP-21 | Native install imports generated tokens                 |    P1    | Native, Docs        |   M    | `done`     |
+| EP-22 | Placeholder native controls leave the public entry      |    P0    | Native, Docs        |   S    | `done`     |
+| EP-23 | Playground native install matches the v5 how-to         |    P0    | Docs                |   S    | `done`     |
+| EP-24 | Native dropdown does not import Radix                   |    P1    | Native              |   M    | `done`     |
+| EP-25 | Published native types exclude tests                    |    P2    | Native, Tooling     |   S    | `done`     |
+| EP-26 | Native tests and the button touch target                |    P1    | Native, Docs        |   M    | `done`     |
+| EP-27 | Contributor guide for native UI                         |    P1    | Docs                |   S    | `done`     |
 
 - [x] EP-01
 - [x] EP-02
@@ -64,10 +70,16 @@ Effort: **S** is about a day, **M** is a few days, **L** is a milestone.
 - [ ] EP-15
 - [ ] EP-16
 - [ ] EP-17
-- [ ] EP-18
+- [x] EP-18
 - [x] EP-19
 - [x] EP-20
 - [x] EP-21
+- [x] EP-22
+- [x] EP-23
+- [x] EP-24
+- [x] EP-25
+- [x] EP-26
+- [x] EP-27
 
 Do P0 before adding components. P0 is what makes the other rows safe to trust.
 
@@ -232,6 +244,8 @@ Steps:
 
 **Acceptance:** The Button page states the hit area for `xs` and `icon-xs`. Native uses one helper. The visible sizes stay 24, 28, 32, and 36px.
 
+Native slice, 2026-11-28: `hitSlopBelow44` covers native `xs` and `icon-xs` (see EP-26). This row stays `proposed` until the web hit area and the `DESIGN.md` rule land.
+
 ### EP-08 — Loading and icon-only buttons
 
 **Lane:** Web, Native, Docs. **Effort:** M.
@@ -246,6 +260,8 @@ Steps:
 4. Cover both with a web test and a native test.
 
 **Acceptance:** Button docs show the busy pattern and a named icon button. Tests fail if the icon button has no name or the busy button drops its label.
+
+Native slice, 2026-11-28: the native button keeps its label, sets `accessibilityState.busy` and `aria-busy`, and the icon-xs example has `accessibilityLabel` (see EP-26). This row stays `proposed` until the web recipe matches.
 
 ### EP-09 — Motion tokens and reduced motion
 
@@ -446,6 +462,93 @@ Steps:
 
 **Acceptance:** Following the how-to installs peers, imports `native.css`, uses the native preset, and renders `Button` inside `ThemeProvider`. The playground `global.css` has no hand-written `--background`.
 
+### EP-22 — Placeholder native controls leave the public entry
+
+**Lane:** Native, Docs. **Effort:** S. **Status:** `done`.
+
+`sidebar.tsx`, `input-otp.tsx`, and `native-select.tsx` rendered a "Not Implemented" label and were still exported.
+
+Steps:
+
+1. Remove Sidebar, Input OTP, and Native Select from `packages/ui-native/src/index.ts`. Keep the source files and the ui-core contracts.
+2. Extend `packages/ui-native/index.test.ts` so those specifiers, and any exported file that contains "Not Implemented", fail.
+3. Mark the three planned in the component registry and the parity matrix. Point readers at a fixed layout or Drawer, Input, and Select.
+4. Rewrite the native playground pages so they do not import the missing symbols. Ignore the three files in `scripts/build-registry.ts`.
+
+**Acceptance:** The public entry does not export the three placeholders. The entry test fails if an exported file contains "Not Implemented". The registry JSON has no sidebar, input-otp, or native-select item.
+
+### EP-23 — Playground native install matches the v5 how-to
+
+**Lane:** Docs. **Effort:** S. **Status:** `done`.
+
+The playground installation page still taught `nativewind/preset`, `theme.css`, a hand-copied `.dark` block, and a `dist` content path.
+
+Steps:
+
+1. Rewrite `NativeInstallationDocs.tsx` from `docs/how-to/setup-react-native.md`: `native.css`, `@source` on `ui-native/src`, `inlineVariables` from `native-preset`, the worklets Babel plugin last, `lightningcss` 1.30.1, and `ThemeProvider`.
+2. Keep the package-manager tabs. Pin `nativewind@5.0.0-rc.1` and `react-native-css@3.1.0-rc.1`.
+3. Add a source test that fails if the page contains `nativewind/preset`, `@gv-tech/design-tokens/theme.css`, or `dist/**/*.mjs`.
+
+**Acceptance:** The native installation page matches the how-to. Switching the package manager changes the install command. The source test passes.
+
+### EP-24 — Native dropdown does not import Radix
+
+**Lane:** Native. **Effort:** M. **Status:** `done`.
+
+The native dropdown module imported `@radix-ui/react-dropdown-menu` behind a `Platform.OS === 'web'` branch. Metro parses that import for every native consumer of the barrel.
+
+Steps:
+
+1. Keep the native implementation in `dropdown-menu.tsx` with no Radix import. `onSelect` still receives a `select` event, or `{ type: 'select' }` when `Event` is missing.
+2. Put the Radix item branch in `dropdown-menu.web.tsx`. Metro loads that file on web. Ignore it in the registry so the item name stays `dropdown-menu`.
+3. Keep `@radix-ui/react-dropdown-menu` in `package.json`, because the web file imports it.
+4. Record that left and right sides render as bottom.
+
+**Acceptance:** `dropdown-menu.tsx` does not contain `@radix-ui/react-dropdown-menu`. A press on an item calls `onSelect`. The registry has one dropdown item, and its file is `dropdown-menu.tsx`.
+
+### EP-25 — Published native types exclude tests
+
+**Lane:** Native, Tooling. **Effort:** S. **Status:** `done`.
+
+`vite-plugin-dts` with `include: ['src']` was emitting test declarations into `dist`, and `files` publishes `dist`.
+
+Steps:
+
+1. Exclude `*.test.ts`, `*.test.tsx`, `src/__contracts.ts`, and `*.web.tsx` from declaration emit.
+2. Rebuild and confirm `dist` has none of those declarations.
+3. Compare `require.resolve('react-native-css')` from `apps/native-playground` and from `packages/ui-native`. Move it to `peerDependencies` only when the two paths differ.
+
+**Acceptance:** The native build emits no `*.test.d.ts`, no `__contracts.d.ts`, and no `*.web.d.ts`. One `react-native-css` copy resolves for the playground and the package, so the dependency stays direct.
+
+### EP-26 — Native tests and the button touch target
+
+**Lane:** Native, Docs. **Effort:** M. **Status:** `done`.
+
+The registry test column disagreed with the tree in both directions. Compact native buttons had no hit slop. A busy button was documented by disabling it.
+
+Steps:
+
+1. Add `hitSlopBelow44`. Sizes `xs` and `icon-xs` stay `h-7` / `w-7` (28px) and expand the press area to 44px.
+2. Set `accessibilityRole="button"`. A disabled button sets `accessibilityState.disabled` and does not call `onPress`. A busy button keeps its label, sets `accessibilityState.busy`, and sets `aria-busy` because React Native Web does not map `accessibilityState.busy`.
+3. Add render-and-interact tests for the exported implementations that had none, including Slider, Alert Dialog, Drawer, Calendar, Pagination, Scroll Area, Field, Empty, Direction, Spinner, Kbd, Item, Input Group, Scroll To Top, and the controls that were marked tested without a file.
+4. State in the registry legend that a green mark is a Vitest file on the react-native-web shim, not a device pass. Record the Calendar, Slider, and Dropdown divergences.
+
+**Acceptance:** `bunx vitest run packages/ui-native` passes. Slider, Dropdown Menu, Drawer, Calendar, and Pagination have native tests. The legend matches the files on disk.
+
+### EP-27 — Contributor guide for native UI
+
+**Lane:** Docs. **Effort:** S. **Status:** `done`.
+
+Native contributors had the install how-to and the primitive how-to, and no single page for the rules that keep a change from shipping a placeholder or a false green test.
+
+Steps:
+
+1. Add `docs/how-to/build-native-ui.md`: contract first, do not export "Not Implemented", the prop map, accessibility, `hitSlopBelow44`, what the shim proves, and `bun run native` for device checks.
+2. Link it from `docs/index.md`, `docs/how-to/add-native-primitive.md`, and `docs/how-to/run-tests-lint-contracts.md`.
+3. Say that a public-surface change runs `bun run build:registry` and updates the three status docs.
+
+**Acceptance:** A contributor can follow the how-to from the docs index without reading this program first.
+
 ## Deferred
 
 These were open on the June 2026 roadmap. They are recorded so they are not lost, and they are not scheduled.
@@ -472,3 +575,11 @@ This program leaves the following in place.
 | 2026-11-17 | EP-10 and EP-21 done. Tutorial and README share one install tree. Native setup imports generated `native.css` and `native-preset`. `nativewind` is a peer. Dependency floor is `^2.29.4`.                                      |
 | 2026-11-17 | EP-19 done. Native Select scroll buttons and item text no longer use `@ts-expect-error`. Sheet `entering` and `exiting` use the Reanimated layout types. All four sides stay animated, so no divergence-registry row.          |
 | 2026-11-17 | EP-11 done. Shadcn intake is `docs/explanation/shadcn-intake.md`, `docs/how-to/intake-shadcn.md`, and `docs/reference/shadcn-preserve.md`. Upstream slot callbacks keep their names. Nested components may be passed as props. |
+| 2026-11-28 | EP-22 done. Sidebar, Input OTP, and Native Select leave the native public entry. Source files and ui-core contracts stay. The entry test rejects an exported "Not Implemented" file.                                           |
+| 2026-11-28 | EP-23 done. The playground native install page matches `docs/how-to/setup-react-native.md`. Its source test rejects `nativewind/preset`, `theme.css`, and a `dist` content path.                                               |
+| 2026-11-28 | EP-24 done. `dropdown-menu.tsx` does not import Radix. Metro loads `dropdown-menu.web.tsx` on web, and that file imports `@radix-ui/react-dropdown-menu`, so the dependency stays. Left and right sides render as bottom.      |
+| 2026-11-28 | EP-25 done. Declaration emit skips tests, `__contracts.ts`, and `*.web.tsx`. `dist` has no `*.test.d.ts`. The playground and `ui-native` resolve one `react-native-css@3.1.0-rc.1`, so it stays a direct dependency.           |
+| 2026-11-28 | EP-26 done. Compact buttons use `hitSlopBelow44`. Busy sets `accessibilityState.busy` and `aria-busy`. The registry legend means a Vitest file on the shim, not a device pass.                                                 |
+| 2026-11-28 | EP-18 done. The test column matches the tree. Slider, Dropdown Menu, Drawer, Calendar, and Pagination have native tests.                                                                                                       |
+| 2026-11-28 | EP-27 done. `docs/how-to/build-native-ui.md` is linked from the docs index, the native-primitive how-to, and the test how-to.                                                                                                  |
+| 2026-11-28 | EP-07 and EP-08 stay `proposed`. The native halves shipped with EP-26. The web hit area, the `DESIGN.md` rule, and the web busy recipe remain. EP-05, EP-09, EP-16, EP-17, and EP-20 were not part of this pass.               |

@@ -19,7 +19,7 @@
 
 1. [Local Setup](./tutorials/01-local-setup.md) — clone, `bun install`, run `playground-web` + `native-playground`.
 2. [Create a Component](./tutorials/03-create-component.md) — contract-first with `generate:component`.
-3. [Run Tests, Lint, Contracts](./how-to/run-tests-lint-contracts.md) — validate before PR.
+3. [Run Tests, Lint, Contracts](./how-to/run-tests-lint-contracts.md) — validate before PR. Native contributors also read [Build native UI](./how-to/build-native-ui.md).
 4. [Contract-First Philosophy](./explanation/contract-first.md) — why `ui-core` is source of truth.
 5. [Shadcn intake](./explanation/shadcn-intake.md) — what an overwrite may change, and what it must keep.
 6. [Enhancement program](./explanation/enhancement-program.md) — tracked DX and UX work, with IDs and acceptance lines.
@@ -28,10 +28,11 @@
 
 1. [Use in Your App](./tutorials/02-first-app-usage.md) — pick web, native, or owned source.
 2. [Set up React Native](./how-to/setup-react-native.md) — Metro, Babel, `native.css`, `ThemeProvider`.
-3. [Use Tokens](./how-to/use-tokens-tailwind-v4.md) — web `theme.css` import, dark mode.
-4. [Component Status](./reference/component-registry.md) + [Parity Matrix](./reference/parity-matrix.md).
-5. [Divergence Registry](./reference/divergence-registry.md) — `onClick` vs `onPress`, `Dialog` vs modal, etc.
-6. [Enhancement program](./explanation/enhancement-program.md) — known gaps and the order we will close them.
+3. [Build native UI](./how-to/build-native-ui.md) — contracts, accessibility, and what the Vitest shim does not prove.
+4. [Use Tokens](./how-to/use-tokens-tailwind-v4.md) — web `theme.css` import, dark mode.
+5. [Component Status](./reference/component-registry.md) + [Parity Matrix](./reference/parity-matrix.md).
+6. [Divergence Registry](./reference/divergence-registry.md) — `onClick` vs `onPress`, `Dialog` vs modal, etc.
+7. [Enhancement program](./explanation/enhancement-program.md) — known gaps and the order we will close them.
 
 ## Map
 

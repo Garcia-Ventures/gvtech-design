@@ -47,7 +47,16 @@ vi.mock('@rn-primitives/select', () => {
     Value: ({ placeholder, className }: { placeholder?: string; className?: string }) =>
       React.createElement('span', { className }, placeholder),
     Content: ({ children }: { children: React.ReactNode }) => React.createElement('div', {}, children),
-    Portal: Stub,
+    Portal: ({ children }: { children?: React.ReactNode }) => {
+      // Radix Select.Portal renders through Primitive.div with asChild.
+      const count = React.Children.count(children);
+      if (count !== 1 || !React.isValidElement(children)) {
+        throw new Error(
+          'Primitive.div failed to slot onto its children. Expected a single React element child or Slottable.',
+        );
+      }
+      return React.createElement('div', null, children);
+    },
     Overlay: Stub,
     Viewport: Stub,
     ScrollUpButton: Stub,

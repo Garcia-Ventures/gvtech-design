@@ -1,68 +1,68 @@
 # Component Registry
 
-> **Last verified:** 2026-11-09 against `packages/ui-native/src/index.ts`. Regenerate the shadcn JSON with `bun run build:registry`, then update the marks below. Group notes: [Parity Matrix](./parity-matrix.md).
+> **Last verified:** 2026-11-28 against `packages/ui-native/src/index.ts` and `packages/ui-native/src/*.test.tsx`. Regenerate the shadcn JSON with `bun run build:registry`, then update the marks below. Group notes: [Parity Matrix](./parity-matrix.md).
 
 This document serves as the single source of truth for the implementation status of all components within the GV Tech Design System.
 
-> **Legend:** ✅ Exported implementation | ⏳ Planned, not exported | 🚫 Web-only, not exported | 🟢 Test file present | — No test file. `—` is not a pass. Test-column cleanup is EP-18.
+> **Legend:** ✅ Exported implementation | ⏳ Planned, not exported | 🚫 Web-only, not exported | 🟢 Vitest file on the react-native-web shim | — No test file. `—` is not a pass. A green mark is not a device pass.
 
 | Component             | Web Implementation | Native Implementation | Web Tests | Native Tests |
 | :-------------------- | :----------------: | :-------------------: | :-------: | :----------: |
 | **Accordion**         |         ✅         |          ✅           |    🟢     |      🟢      |
 | **Alert**             |         ✅         |          ✅           |    🟢     |      🟢      |
 | **Alert Dialog**      |         ✅         |          ✅           |    🟢     |      🟢      |
-| **Aspect Ratio**      |         ✅         |          ✅           |    🟢     |      —       |
+| **Aspect Ratio**      |         ✅         |          ✅           |    🟢     |      🟢      |
 | **Attachment**        |         ✅         |          ⏳           |    🟢     |      —       |
 | **Avatar**            |         ✅         |          ✅           |    🟢     |      🟢      |
 | **Badge**             |         ✅         |          ✅           |    🟢     |      🟢      |
-| **Breadcrumb**        |         ✅         |          ✅           |    🟢     |      —       |
+| **Breadcrumb**        |         ✅         |          ✅           |    🟢     |      🟢      |
 | **Bubble**            |         ✅         |          ⏳           |    🟢     |      —       |
 | **Button**            |         ✅         |          ✅           |    🟢     |      🟢      |
 | **Button Group**      |         ✅         |          ✅           |    🟢     |      🟢      |
-| **Calendar**          |         ✅         |          ✅           |    🟢     |      —       |
+| **Calendar**          |         ✅         |          ✅           |    🟢     |      🟢      |
 | **Card**              |         ✅         |          ✅           |    🟢     |      🟢      |
-| **Carousel**          |         ✅         |          ✅           |    🟢     |      —       |
+| **Carousel**          |         ✅         |          ✅           |    🟢     |      🟢      |
 | **Chart**             |         ✅         |          🚫           |    🟢     |      —       |
 | **Checkbox**          |         ✅         |          ✅           |    🟢     |      🟢      |
 | **Collapsible**       |         ✅         |          ✅           |    🟢     |      🟢      |
 | **Combobox**          |         ✅         |          ✅           |    🟢     |      🟢      |
 | **Command**           |         ✅         |          🚫           |    🟢     |      —       |
-| **Context Menu**      |         ✅         |          ✅           |    🟢     |      —       |
+| **Context Menu**      |         ✅         |          ✅           |    🟢     |      🟢      |
 | **Dialog**            |         ✅         |          ✅           |    🟢     |      🟢      |
 | **Direction**         |         ✅         |          ✅           |    🟢     |      🟢      |
-| **Drawer**            |         ✅         |          ✅           |    🟢     |      —       |
-| **Dropdown Menu**     |         ✅         |          ✅           |    🟢     |      —       |
+| **Drawer**            |         ✅         |          ✅           |    🟢     |      🟢      |
+| **Dropdown Menu**     |         ✅         |          ✅           |    🟢     |      🟢      |
 | **Empty State**       |         ✅         |          ✅           |    🟢     |      🟢      |
 | **Field**             |         ✅         |          ✅           |    🟢     |      🟢      |
-| **Form**              |         ✅         |          ✅           |    🟢     |      —       |
-| **Hover Card**        |         ✅         |          ✅           |    🟢     |      —       |
+| **Form**              |         ✅         |          ✅           |    🟢     |      🟢      |
+| **Hover Card**        |         ✅         |          ✅           |    🟢     |      🟢      |
 | **Input**             |         ✅         |          ✅           |    🟢     |      🟢      |
 | **Input Group**       |         ✅         |          ✅           |    🟢     |      🟢      |
-| **Input OTP**         |         ✅         |          ✅           |    🟢     |      🟢      |
+| **Input OTP**         |         ✅         |          ⏳           |    🟢     |      —       |
 | **Item**              |         ✅         |          ✅           |    🟢     |      🟢      |
 | **Kbd**               |         ✅         |          ✅           |    🟢     |      🟢      |
 | **Label**             |         ✅         |          ✅           |    🟢     |      🟢      |
 | **Marker**            |         ✅         |          ⏳           |    🟢     |      —       |
 | **Message**           |         ✅         |          ⏳           |    🟢     |      —       |
 | **Message Scroller**  |         ✅         |          ⏳           |    🟢     |      —       |
-| **Menubar**           |         ✅         |          ✅           |    🟢     |      —       |
-| **Native Select**     |         ✅         |          ✅           |    🟢     |      🟢      |
-| **Navigation Menu**   |         ✅         |          ✅           |    🟢     |      —       |
-| **Pagination**        |         ✅         |          ✅           |    🟢     |      —       |
-| **Popover**           |         ✅         |          ✅           |    🟢     |      —       |
-| **Progress**          |         ✅         |          ✅           |    🟢     |      —       |
+| **Menubar**           |         ✅         |          ✅           |    🟢     |      🟢      |
+| **Native Select**     |         ✅         |          ⏳           |    🟢     |      —       |
+| **Navigation Menu**   |         ✅         |          ✅           |    🟢     |      🟢      |
+| **Pagination**        |         ✅         |          ✅           |    🟢     |      🟢      |
+| **Popover**           |         ✅         |          ✅           |    🟢     |      🟢      |
+| **Progress**          |         ✅         |          ✅           |    🟢     |      🟢      |
 | **Questionnaire**     |         ✅         |          ⏳           |    🟢     |      —       |
 | **Radio Group**       |         ✅         |          ✅           |    🟢     |      🟢      |
 | **Resizable**         |         ✅         |          🚫           |    🟢     |      —       |
-| **Scroll Area**       |         ✅         |          ✅           |    🟢     |      —       |
+| **Scroll Area**       |         ✅         |          ✅           |    🟢     |      🟢      |
 | **Scroll To Top**     |         ✅         |          ✅           |    🟢     |      🟢      |
 | **Search**            |         ✅         |          ✅           |    🟢     |      🟢      |
 | **Select**            |         ✅         |          ✅           |    🟢     |      🟢      |
 | **Separator**         |         ✅         |          ✅           |    🟢     |      🟢      |
 | **Sheet**             |         ✅         |          ✅           |    🟢     |      🟢      |
-| **Sidebar**           |         ✅         |          ✅           |    🟢     |      🟢      |
+| **Sidebar**           |         ✅         |          ⏳           |    🟢     |      —       |
 | **Skeleton**          |         ✅         |          ✅           |    🟢     |      🟢      |
-| **Slider**            |         ✅         |          ✅           |    🟢     |      —       |
+| **Slider**            |         ✅         |          ✅           |    🟢     |      🟢      |
 | **Sonner**            |         ✅         |          🚫           |    🟢     |      —       |
 | **Spinner**           |         ✅         |          ✅           |    🟢     |      🟢      |
 | **Support FAB**       |         ✅         |          ✅           |    🟢     |      🟢      |
