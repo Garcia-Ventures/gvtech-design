@@ -23,6 +23,8 @@
     "../../packages/design-tokens/src",
     "../../packages/ui-core/src",
     "../../packages/ui-web/src",
-    "../../packages/ui-native/src"
+    "../../packages/ui-native/src",
+    "../../src/types/vitest-matchers.d.ts",
+    "../../src/types/nativewind.d.ts"
   ]
 }

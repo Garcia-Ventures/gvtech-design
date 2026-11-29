@@ -49,7 +49,7 @@ describe('Menubar (Native Implementation)', () => {
   it('renders a menu trigger', () => {
     render(
       <Menubar>
-        <MenubarMenu>
+        <MenubarMenu value={undefined}>
           <MenubarTrigger>
             <Text>File</Text>
           </MenubarTrigger>
