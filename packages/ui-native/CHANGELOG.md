@@ -1,3 +1,14 @@
+## 2.31.0 (2026-11-29)
+
+### 🚀 Features
+
+- **docs:** update native documentation and enhance installation instructions ([17a42cf](https://github.com/Garcia-Ventures/gvtech-design/commit/17a42cf))
+- **toggle:** enhance ToggleGroup and Toggle components with state management and context integration ([d48713c](https://github.com/Garcia-Ventures/gvtech-design/commit/d48713c))
+
+### ❤️ Thank You
+
+- Eric N. Garcia @eng618
+
 ## 2.30.1 (2026-11-22)
 
 ### 🩹 Fixes
