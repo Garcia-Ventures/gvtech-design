@@ -76,7 +76,9 @@ const steps = [
   },
   {
     name: 'Flutter analyze & test',
-    cmd: 'flutter analyze && flutter test',
+    // Flutter 3.50 fails the process on info diagnostics. material.dart is
+    // deprecated in favor of package:material_ui, which this SDK does not ship.
+    cmd: 'flutter analyze --no-fatal-infos && flutter test',
     cwd: path.join(process.cwd(), 'packages/ui-flutter'),
     shell: true,
   },
