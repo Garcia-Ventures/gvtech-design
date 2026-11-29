@@ -1,3 +1,13 @@
+## 2.31.1 (2026-11-29)
+
+### 🚀 Features
+
+- **types:** add Vitest matchers and enhance nativewind types ([fe227ef](https://github.com/Garcia-Ventures/gvtech-design/commit/fe227ef))
+
+### ❤️ Thank You
+
+- Eric N. Garcia @eng618
+
 ## 2.31.0 (2026-11-29)
 
 ### 🚀 Features
