@@ -3,8 +3,9 @@ import * as TogglePrimitive from '@rn-primitives/toggle';
 import { cva, type VariantProps } from 'class-variance-authority';
 import * as React from 'react';
 
+import { wrapTextChildren } from './lib/render-native';
 import { cn } from './lib/utils';
-import { TextClassContext } from './text';
+import { Text, TextClassContext } from './text';
 
 // Kept in this file so NativeWind scans the utilities. The ui-core copy is not in an app's @source.
 const toggleVariants = cva(
@@ -36,7 +37,7 @@ export interface ToggleProps
     ToggleBaseProps {}
 
 const Toggle = React.forwardRef<React.ComponentRef<typeof TogglePrimitive.Root>, ToggleProps>(
-  ({ className, variant, size, ...props }, ref) => {
+  ({ className, variant, size, children, ...props }, ref) => {
     const pressed = props.pressed || false;
     // The native primitive never sets data-state, so those variants never match.
     const state = pressed ? 'on' : 'off';
@@ -51,7 +52,9 @@ const Toggle = React.forwardRef<React.ComponentRef<typeof TogglePrimitive.Root>,
           pressed={pressed}
           onPressedChange={props.onPressedChange || (() => {})}
           dataSet={{ state }}
-        />
+        >
+          {wrapTextChildren(children, Text)}
+        </TogglePrimitive.Root>
       </TextClassContext.Provider>
     );
   },

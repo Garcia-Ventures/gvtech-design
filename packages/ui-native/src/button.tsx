@@ -115,4 +115,4 @@ const Button = React.forwardRef<View, ButtonProps>(
 
 Button.displayName = 'Button';
 
-export { Button, buttonVariants };
+export { Button, buttonTextVariants, buttonVariants };

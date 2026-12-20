@@ -2,11 +2,20 @@ import type { HoverCardContentBaseProps } from '@gv-tech/ui-core';
 import * as HoverCardPrimitive from '@rn-primitives/hover-card';
 import * as React from 'react';
 
+import { wrapTextChildren } from './lib/render-native';
 import { cn } from './lib/utils';
 
 export const HoverCard = HoverCardPrimitive.Root;
 
-export const HoverCardTrigger = HoverCardPrimitive.Trigger;
+export const HoverCardTrigger = React.forwardRef<
+  React.ComponentRef<typeof HoverCardPrimitive.Trigger>,
+  React.ComponentPropsWithoutRef<typeof HoverCardPrimitive.Trigger>
+>(({ children, ...props }, ref) => (
+  <HoverCardPrimitive.Trigger ref={ref} {...props}>
+    {wrapTextChildren(children as React.ReactNode)}
+  </HoverCardPrimitive.Trigger>
+));
+HoverCardTrigger.displayName = HoverCardPrimitive.Trigger?.displayName || 'HoverCardTrigger';
 
 export const HoverCardContent = React.forwardRef<
   React.ComponentRef<typeof HoverCardPrimitive.Content>,

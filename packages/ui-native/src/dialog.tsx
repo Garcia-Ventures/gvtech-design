@@ -5,6 +5,7 @@ import * as React from 'react';
 import { Platform, View, type StyleProp, type ViewStyle } from 'react-native';
 import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 
+import { wrapTextChildren } from './lib/render-native';
 import { cn } from './lib/utils';
 import { Text } from './text';
 
@@ -19,11 +20,27 @@ export interface DialogContentProps
   overlayStyle?: ViewStyle;
 }
 
-const DialogTrigger = DialogPrimitive.Trigger;
+const DialogTrigger = React.forwardRef<
+  React.ComponentRef<typeof DialogPrimitive.Trigger>,
+  React.ComponentPropsWithoutRef<typeof DialogPrimitive.Trigger>
+>(({ children, ...props }, ref) => (
+  <DialogPrimitive.Trigger ref={ref} {...props}>
+    {wrapTextChildren(children as React.ReactNode)}
+  </DialogPrimitive.Trigger>
+));
+DialogTrigger.displayName = DialogPrimitive.Trigger?.displayName || 'DialogTrigger';
 
 const DialogPortal = DialogPrimitive.Portal;
 
-const DialogClose = DialogPrimitive.Close;
+const DialogClose = React.forwardRef<
+  React.ComponentRef<typeof DialogPrimitive.Close>,
+  React.ComponentPropsWithoutRef<typeof DialogPrimitive.Close>
+>(({ children, ...props }, ref) => (
+  <DialogPrimitive.Close ref={ref} {...props}>
+    {wrapTextChildren(children as React.ReactNode)}
+  </DialogPrimitive.Close>
+));
+DialogClose.displayName = DialogPrimitive.Close?.displayName || 'DialogClose';
 
 export type DialogOverlayProps = React.ComponentPropsWithoutRef<typeof DialogPrimitive.Overlay>;
 export type DialogOverlayRef = React.ComponentRef<typeof DialogPrimitive.Overlay>;

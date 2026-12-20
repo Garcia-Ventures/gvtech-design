@@ -1,6 +1,7 @@
 import * as AvatarPrimitive from '@rn-primitives/avatar';
 import * as React from 'react';
 
+import { wrapTextChildren } from './lib/render-native';
 import { cn } from './lib/utils';
 
 const Avatar: React.ForwardRefExoticComponent<
@@ -32,12 +33,14 @@ const AvatarFallback: React.ForwardRefExoticComponent<
 > = React.forwardRef<
   React.ComponentRef<typeof AvatarPrimitive.Fallback>,
   React.ComponentPropsWithoutRef<typeof AvatarPrimitive.Fallback>
->(({ className, ...props }, ref) => (
+>(({ className, children, ...props }, ref) => (
   <AvatarPrimitive.Fallback
     ref={ref}
     className={cn('bg-muted flex h-full w-full items-center justify-center rounded-full', className)}
     {...props}
-  />
+  >
+    {wrapTextChildren(children)}
+  </AvatarPrimitive.Fallback>
 ));
 AvatarFallback.displayName = AvatarPrimitive.Fallback?.displayName || 'AvatarFallback';
 

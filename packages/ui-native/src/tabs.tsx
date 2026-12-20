@@ -2,8 +2,9 @@ import type { TabsBaseProps, TabsContentBaseProps, TabsListBaseProps, TabsTrigge
 import * as TabsPrimitive from '@rn-primitives/tabs';
 import * as React from 'react';
 
+import { wrapTextChildren } from './lib/render-native';
 import { cn } from './lib/utils';
-import { TextClassContext } from './text';
+import { Text, TextClassContext } from './text';
 
 const Tabs = React.forwardRef<React.ComponentRef<typeof TabsPrimitive.Root>, TabsProps>(
   ({ value: valueProp, defaultValue, onValueChange, ...props }, ref) => {
@@ -46,7 +47,7 @@ const TabsList = React.forwardRef<React.ComponentRef<typeof TabsPrimitive.List>,
 TabsList.displayName = TabsPrimitive.List?.displayName || 'TabsList';
 
 const TabsTrigger = React.forwardRef<React.ComponentRef<typeof TabsPrimitive.Trigger>, TabsTriggerProps>(
-  ({ className, ...props }, ref) => {
+  ({ className, children, ...props }, ref) => {
     const { value } = TabsPrimitive.useRootContext();
     return (
       <TextClassContext.Provider
@@ -64,7 +65,9 @@ const TabsTrigger = React.forwardRef<React.ComponentRef<typeof TabsPrimitive.Tri
             className,
           )}
           {...props}
-        />
+        >
+          {wrapTextChildren(children, Text)}
+        </TabsPrimitive.Trigger>
       </TextClassContext.Provider>
     );
   },

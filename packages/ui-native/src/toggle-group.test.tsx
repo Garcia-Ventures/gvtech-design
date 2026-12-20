@@ -122,4 +122,14 @@ describe('ToggleGroup (Native Implementation)', () => {
     expect(classTokens('Item 2')).not.toContain('border-primary');
     expect(screen.getByText('Item 2').closest('button')?.getAttribute('data-state')).toBe('off');
   });
+
+  it('wraps raw string labels in a Text element', () => {
+    render(
+      <ToggleGroup type="single" value="item1">
+        <ToggleGroupItem value="item1">Raw item</ToggleGroupItem>
+      </ToggleGroup>,
+    );
+
+    expect(screen.getByText('Raw item').closest('button')?.firstChild?.nodeType).toBe(1);
+  });
 });

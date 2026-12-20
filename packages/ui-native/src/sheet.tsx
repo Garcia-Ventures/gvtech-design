@@ -16,14 +16,31 @@ import Animated, {
 } from 'react-native-reanimated';
 
 import { type DialogContentProps } from './dialog';
+import { wrapTextChildren } from './lib/render-native';
 import { cn } from './lib/utils';
 import { Text } from './text';
 
 const Sheet = DialogPrimitive.Root;
 
-const SheetTrigger = DialogPrimitive.Trigger;
+const SheetTrigger = React.forwardRef<
+  React.ComponentRef<typeof DialogPrimitive.Trigger>,
+  React.ComponentPropsWithoutRef<typeof DialogPrimitive.Trigger>
+>(({ children, ...props }, ref) => (
+  <DialogPrimitive.Trigger ref={ref} {...props}>
+    {wrapTextChildren(children as React.ReactNode)}
+  </DialogPrimitive.Trigger>
+));
+SheetTrigger.displayName = DialogPrimitive.Trigger?.displayName || 'SheetTrigger';
 
-const SheetClose = DialogPrimitive.Close;
+const SheetClose = React.forwardRef<
+  React.ComponentRef<typeof DialogPrimitive.Close>,
+  React.ComponentPropsWithoutRef<typeof DialogPrimitive.Close>
+>(({ children, ...props }, ref) => (
+  <DialogPrimitive.Close ref={ref} {...props}>
+    {wrapTextChildren(children as React.ReactNode)}
+  </DialogPrimitive.Close>
+));
+SheetClose.displayName = DialogPrimitive.Close?.displayName || 'SheetClose';
 
 const SheetPortal = DialogPrimitive.Portal;
 

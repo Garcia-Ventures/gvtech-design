@@ -52,4 +52,9 @@ describe('Toggle (Native Implementation)', () => {
     fireEvent.click(screen.getByText('Toggle me'));
     expect(onPressedChange).toHaveBeenCalledWith(true);
   });
+
+  it('wraps a raw string label in a Text element', () => {
+    render(<Toggle>Raw toggle</Toggle>);
+    expect(screen.getByText('Raw toggle').closest('button')?.firstChild?.nodeType).toBe(1);
+  });
 });

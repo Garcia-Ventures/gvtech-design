@@ -1,14 +1,23 @@
 import * as AlertDialogPrimitive from '@rn-primitives/alert-dialog';
 import * as React from 'react';
-import { Platform, StyleSheet, View, type ViewStyle } from 'react-native';
+import { Platform, StyleSheet, Text, View, type ViewStyle } from 'react-native';
 import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 
-import { buttonVariants } from './button';
+import { buttonTextVariants, buttonVariants } from './button';
+import { wrapTextChildren } from './lib/render-native';
 import { cn } from './lib/utils';
 
 const AlertDialog = AlertDialogPrimitive.Root;
 
-const AlertDialogTrigger = AlertDialogPrimitive.Trigger;
+const AlertDialogTrigger = React.forwardRef<
+  React.ComponentRef<typeof AlertDialogPrimitive.Trigger>,
+  React.ComponentPropsWithoutRef<typeof AlertDialogPrimitive.Trigger>
+>(({ children, ...props }, ref) => (
+  <AlertDialogPrimitive.Trigger ref={ref} {...props}>
+    {wrapTextChildren(children as React.ReactNode)}
+  </AlertDialogPrimitive.Trigger>
+));
+AlertDialogTrigger.displayName = AlertDialogPrimitive.Trigger?.displayName || 'AlertDialogTrigger';
 
 const AlertDialogPortal = AlertDialogPrimitive.Portal;
 
@@ -108,8 +117,12 @@ const AlertDialogAction: React.ForwardRefExoticComponent<
 > = React.forwardRef<
   React.ComponentRef<typeof AlertDialogPrimitive.Action>,
   React.ComponentPropsWithoutRef<typeof AlertDialogPrimitive.Action>
->(({ className, ...props }, ref) => (
-  <AlertDialogPrimitive.Action ref={ref} className={cn(buttonVariants(), className)} {...props} />
+>(({ className, children, ...props }, ref) => (
+  <AlertDialogPrimitive.Action ref={ref} className={cn(buttonVariants(), className)} {...props}>
+    {typeof children === 'function'
+      ? children
+      : wrapTextChildren(children as React.ReactNode, Text, { className: cn(buttonTextVariants()) })}
+  </AlertDialogPrimitive.Action>
 ));
 AlertDialogAction.displayName = AlertDialogPrimitive.Action?.displayName || 'AlertDialogAction';
 
@@ -118,12 +131,18 @@ const AlertDialogCancel: React.ForwardRefExoticComponent<
 > = React.forwardRef<
   React.ComponentRef<typeof AlertDialogPrimitive.Cancel>,
   React.ComponentPropsWithoutRef<typeof AlertDialogPrimitive.Cancel>
->(({ className, ...props }, ref) => (
+>(({ className, children, ...props }, ref) => (
   <AlertDialogPrimitive.Cancel
     ref={ref}
     className={cn(buttonVariants({ variant: 'outline' }), 'mt-2 sm:mt-0', className)}
     {...props}
-  />
+  >
+    {typeof children === 'function'
+      ? children
+      : wrapTextChildren(children as React.ReactNode, Text, {
+          className: cn(buttonTextVariants({ variant: 'outline' })),
+        })}
+  </AlertDialogPrimitive.Cancel>
 ));
 AlertDialogCancel.displayName = AlertDialogPrimitive.Cancel?.displayName || 'AlertDialogCancel';
 

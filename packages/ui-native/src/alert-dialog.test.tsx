@@ -4,6 +4,7 @@ import { describe, expect, it, vi } from 'vitest';
 
 import {
   AlertDialog,
+  AlertDialogAction,
   AlertDialogCancel,
   AlertDialogContent,
   AlertDialogDescription,
@@ -78,6 +79,7 @@ function Example() {
         <AlertDialogTitle>Remove file</AlertDialogTitle>
         <AlertDialogDescription>This cannot be undone.</AlertDialogDescription>
         <AlertDialogCancel>Keep</AlertDialogCancel>
+        <AlertDialogAction>Confirm</AlertDialogAction>
       </AlertDialogContent>
     </AlertDialog>
   );
@@ -93,5 +95,17 @@ describe('AlertDialog (Native Implementation)', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'Keep' }));
     expect(screen.queryByText('Remove file')).toBeNull();
+  });
+
+  it('wraps raw trigger, action, and cancel labels in a Text element', async () => {
+    render(<Example />);
+
+    // nodeType 1 (element), not 3 (bare text node under the Pressable root)
+    expect(screen.getByText('Delete').closest('button')?.firstChild?.nodeType).toBe(1);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Delete' }));
+    expect(await screen.findByText('Keep')).toBeDefined();
+    expect(screen.getByText('Keep').closest('button')?.firstChild?.nodeType).toBe(1);
+    expect(screen.getByText('Confirm').closest('button')?.firstChild?.nodeType).toBe(1);
   });
 });

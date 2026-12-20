@@ -2,8 +2,9 @@ import type { ToggleGroupBaseProps, ToggleGroupItemBaseProps } from '@gv-tech/ui
 import * as ToggleGroupPrimitive from '@rn-primitives/toggle-group';
 import * as React from 'react';
 
+import { wrapTextChildren } from './lib/render-native';
 import { cn } from './lib/utils';
-import { TextClassContext } from './text';
+import { Text, TextClassContext } from './text';
 import { toggleVariants, type ToggleVariantProps } from './toggle';
 
 const ToggleGroupContext = React.createContext<
@@ -77,7 +78,7 @@ const ToggleGroupItem = React.forwardRef<React.ComponentRef<typeof ToggleGroupPr
           {...props}
           dataSet={{ state }}
         >
-          {children}
+          {wrapTextChildren(children, Text)}
         </ToggleGroupPrimitive.Item>
       </TextClassContext.Provider>
     );

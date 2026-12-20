@@ -99,4 +99,44 @@ describe('Tabs (Native Implementation)', () => {
     fireEvent.click(screen.getByText('Tab 2'));
     expect(onValueChange).toHaveBeenCalledWith('tab2');
   });
+
+  it('wraps raw string and fragment labels in a Text element', () => {
+    // oxlint-disable-next-line react/jsx-no-useless-fragment
+    const fragmentLabel = <>{'Fragment label'}</>;
+    render(
+      <Tabs value="tab1" onValueChange={vi.fn<() => void>()}>
+        <TabsList>
+          <TabsTrigger value="tab1">Raw label</TabsTrigger>
+          <TabsTrigger value="tab2">{fragmentLabel}</TabsTrigger>
+        </TabsList>
+      </Tabs>,
+    );
+
+    // nodeType 1 (element), not 3 (bare text node) — a bare string under the
+    // Pressable/View root is what triggers "Unexpected text node" on RN/web.
+    expect(screen.getByText('Raw label').closest('button')?.firstChild?.nodeType).toBe(1);
+    expect(screen.getByText('Fragment label').closest('button')?.firstChild?.nodeType).toBe(1);
+  });
+
+  it('leaves an explicit Text child untouched so clients keep variant and className control', () => {
+    render(
+      <Tabs value="tab1" onValueChange={vi.fn<() => void>()}>
+        <TabsList>
+          <TabsTrigger value="tab1">
+            <Text variant="caption" className="font-bold">
+              Custom label
+            </Text>
+          </TabsTrigger>
+        </TabsList>
+      </Tabs>,
+    );
+
+    const label = screen.getByText('Custom label');
+    // Not double-wrapped: the client's own Text (with its variant/className
+    // props intact) sits directly in the trigger. A wrapper would put an
+    // intermediate element between the button and the label. Literal utility
+    // classes are not assertable here — the react-native-web shim compiles
+    // them to generated `css-text-*` classes.
+    expect(label.parentElement?.tagName).toBe('BUTTON');
+  });
 });

@@ -30,4 +30,15 @@ describe('Avatar (Native Implementation)', () => {
     // Avatar renders as a View, fallback text should be present
     expect(screen.getByText('JD')).toBeDefined();
   });
+
+  it('wraps raw initials in a Text element', () => {
+    render(
+      <Avatar alt="AB">
+        <AvatarFallback>AB</AvatarFallback>
+      </Avatar>,
+    );
+
+    expect(screen.getByText('AB')).toBeDefined();
+    expect(screen.getByText('AB').parentElement?.firstChild?.nodeType).toBe(1);
+  });
 });
