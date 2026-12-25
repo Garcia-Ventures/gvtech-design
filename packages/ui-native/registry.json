@@ -669,7 +669,7 @@
     {
       "name": "toast",
       "type": "registry:ui",
-      "dependencies": ["@rn-primitives/toast", "lucide-react-native", "react-native-reanimated"],
+      "dependencies": ["@gv-tech/ui-core", "@rn-primitives/toast", "lucide-react-native", "react-native-reanimated"],
       "registryDependencies": [],
       "files": [
         {

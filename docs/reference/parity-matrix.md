@@ -52,7 +52,7 @@
 | Progress     | ✅  |   ✅   | View-based bar                                |
 | Sheet        | ✅  |   ✅   | SlideInRight/Left; `side` supported           |
 | Sonner       | ✅  |   🚫   | Web-only. Not exported. Use `Toast` on native |
-| Toast        | ✅  |   ✅   | `@rn-primitives/toast` + FadeInUp             |
+| Toast        | ✅  |   ✅   | 5s default, configurable duration             |
 | Tooltip      | ✅  |   ✅   | `@rn-primitives/tooltip` + FadeIn/Out         |
 
 ## Navigation

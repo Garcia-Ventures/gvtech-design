@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { act, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
 import { Toast, ToastDescription, ToastTitle } from './toast';
@@ -56,5 +56,63 @@ describe('Toast (Native Implementation)', () => {
     // In our mock, variant translates to classNames via cn()
     // We expect bg-destructive for destructive variant
     expect(container.firstChild).toBeDefined();
+  });
+});
+
+describe('Toast duration', () => {
+  it('uses the latest handler without restarting the five-second deadline', () => {
+    vi.useFakeTimers();
+    try {
+      const first = vi.fn<(open: boolean) => void>();
+      const latest = vi.fn<(open: boolean) => void>();
+      const view = render(<Toast open onOpenChange={first} />);
+      act(() => {
+        vi.advanceTimersByTime(2000);
+      });
+      view.rerender(<Toast open onOpenChange={latest} />);
+      act(() => {
+        vi.advanceTimersByTime(2999);
+      });
+      expect(latest).not.toHaveBeenCalled();
+      act(() => {
+        vi.advanceTimersByTime(1);
+      });
+      expect(latest).toHaveBeenCalledWith(false);
+      expect(first).not.toHaveBeenCalled();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('honors custom durations, persistent toasts, manual closure and unmount', () => {
+    vi.useFakeTimers();
+    try {
+      const dismiss = vi.fn<(open: boolean) => void>();
+      const persistent = vi.fn<(open: boolean) => void>();
+      const view = render(<Toast open duration={800} onOpenChange={dismiss} />);
+      render(<Toast open duration={Infinity} onOpenChange={persistent} />);
+      act(() => {
+        vi.advanceTimersByTime(799);
+      });
+      expect(dismiss).not.toHaveBeenCalled();
+      act(() => {
+        vi.advanceTimersByTime(1);
+      });
+      expect(dismiss).toHaveBeenCalledWith(false);
+      view.rerender(<Toast open duration={200} onOpenChange={dismiss} />);
+      view.rerender(<Toast open={false} onOpenChange={dismiss} />);
+      act(() => {
+        vi.advanceTimersByTime(5000);
+      });
+      view.rerender(<Toast open onOpenChange={dismiss} />);
+      view.unmount();
+      act(() => {
+        vi.advanceTimersByTime(5000);
+      });
+      expect(dismiss).toHaveBeenCalledTimes(1);
+      expect(persistent).not.toHaveBeenCalled();
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });

@@ -1,3 +1,4 @@
+import type { ToastBaseProps } from '@gv-tech/ui-core';
 import * as ToastPrimitive from '@rn-primitives/toast';
 import { X } from 'lucide-react-native';
 import * as React from 'react';
@@ -12,8 +13,21 @@ const ToastViewport = () => null;
 
 const Toast = React.forwardRef<
   React.ComponentRef<typeof ToastPrimitive.Root>,
-  React.ComponentPropsWithoutRef<typeof ToastPrimitive.Root> & { variant?: 'default' | 'destructive' }
->(({ className, variant = 'default', ...props }, ref) => {
+  React.ComponentPropsWithoutRef<typeof ToastPrimitive.Root> &
+    Pick<ToastBaseProps, 'duration'> & { variant?: 'default' | 'destructive' }
+>(({ className, variant = 'default', duration = 5000, ...props }, ref) => {
+  // Inline callbacks can change on every render without starting a new toast.
+  const onOpenChange = React.useRef(props.onOpenChange);
+  React.useEffect(() => {
+    onOpenChange.current = props.onOpenChange;
+  }, [props.onOpenChange]);
+
+  React.useEffect(() => {
+    if (!props.open || duration === Infinity) return;
+    const timer = setTimeout(() => onOpenChange.current(false), duration);
+    return () => clearTimeout(timer);
+  }, [props.open, duration]);
+
   return (
     <ToastPrimitive.Root
       ref={ref}

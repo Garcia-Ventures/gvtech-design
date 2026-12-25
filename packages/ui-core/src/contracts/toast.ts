@@ -6,6 +6,8 @@ export type ToastVariant = (typeof toastVariantValues)[number] | null;
 
 // Platform-agnostic props shared by every Toast implementation.
 export interface ToastBaseProps {
+  /** Milliseconds until dismissal. Defaults to 5000. Use Infinity to keep the toast open. */
+  duration?: number;
   variant?: ToastVariant;
   title?: string;
   description?: string;

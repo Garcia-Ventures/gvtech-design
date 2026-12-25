@@ -77,3 +77,7 @@ This document serves as the single source of truth for the implementation status
 | **Toggle**            |         ✅         |          ✅           |    🟢     |      🟢      |
 | **Toggle Group**      |         ✅         |          ✅           |    🟢     |      🟢      |
 | **Tooltip**           |         ✅         |          ✅           |    🟢     |      🟢      |
+
+### Toast duration
+
+Toast closes after 5 seconds by default. Set `duration` in milliseconds or use `Infinity` for manual dismissal. Controlled toasts must apply the value from `onOpenChange`.
