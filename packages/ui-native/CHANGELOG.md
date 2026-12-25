@@ -1,3 +1,13 @@
+## 2.31.2 (2026-12-25)
+
+### 🚀 Features
+
+- implement toast component functionality and documentation ([2884992](https://github.com/Garcia-Ventures/gvtech-design/commit/2884992))
+
+### ❤️ Thank You
+
+- Eric N. Garcia @eng618
+
 ## 2.31.1 (2026-11-29)
 
 ### 🚀 Features
