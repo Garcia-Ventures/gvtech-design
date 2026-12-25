@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../tokens/gv_tokens.g.dart';
 
 class GVCheckbox extends StatelessWidget {
@@ -47,9 +47,8 @@ class GVCheckbox extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         InkWell(
-          onTap: disabled || onChanged == null
-              ? null
-              : () => onChanged!(!value),
+          onTap:
+              disabled || onChanged == null ? null : () => onChanged!(!value),
           borderRadius: BorderRadius.circular(GVRadii.sm),
           child: Row(
             mainAxisSize: MainAxisSize.min,

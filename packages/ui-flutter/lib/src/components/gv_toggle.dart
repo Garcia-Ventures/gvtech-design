@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../tokens/gv_tokens.g.dart';
 
 class GVToggle extends StatelessWidget {
@@ -22,9 +22,8 @@ class GVToggle extends StatelessWidget {
     return Material(
       color: Colors.transparent,
       child: InkWell(
-        onTap: disabled || onPressed == null
-            ? null
-            : () => onPressed!(!isPressed),
+        onTap:
+            disabled || onPressed == null ? null : () => onPressed!(!isPressed),
         borderRadius: BorderRadius.circular(GVRadii.md),
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 150),

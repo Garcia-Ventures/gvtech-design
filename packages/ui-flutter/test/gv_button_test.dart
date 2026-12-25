@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gv_ui_flutter/gv_ui_flutter.dart';
 
@@ -18,7 +18,8 @@ void main() {
     expect(find.text('Click Me'), findsOneWidget);
   });
 
-  testWidgets('GVButton invokes onPressed when tapped', (WidgetTester tester) async {
+  testWidgets('GVButton invokes onPressed when tapped',
+      (WidgetTester tester) async {
     bool tapped = false;
 
     await tester.pumpWidget(
@@ -38,7 +39,8 @@ void main() {
     expect(tapped, isTrue);
   });
 
-  testWidgets('GVButton shows progress indicator when isLoading is true', (WidgetTester tester) async {
+  testWidgets('GVButton shows progress indicator when isLoading is true',
+      (WidgetTester tester) async {
     await tester.pumpWidget(
       MaterialApp(
         home: Scaffold(

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../tokens/gv_tokens.g.dart';
 
 class GVPagination extends StatelessWidget {
@@ -40,9 +40,8 @@ class GVPagination extends StatelessWidget {
               margin: const EdgeInsets.symmetric(horizontal: 2),
               alignment: Alignment.center,
               decoration: BoxDecoration(
-                color: isSelected
-                    ? theme.colorScheme.primary
-                    : Colors.transparent,
+                color:
+                    isSelected ? theme.colorScheme.primary : Colors.transparent,
                 borderRadius: BorderRadius.circular(GVRadii.md),
                 border: Border.all(
                   color: isSelected

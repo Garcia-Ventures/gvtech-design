@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../tokens/gv_tokens.g.dart';
 
 class GVToggleGroupItem<T> {
@@ -51,9 +51,8 @@ class GVToggleGroup<T> extends StatelessWidget {
                 vertical: GVSpacing.s2,
               ),
               decoration: BoxDecoration(
-                color: isSelected
-                    ? theme.colorScheme.surface
-                    : Colors.transparent,
+                color:
+                    isSelected ? theme.colorScheme.surface : Colors.transparent,
                 borderRadius: BorderRadius.circular(GVRadii.md),
                 boxShadow: isSelected
                     ? [

@@ -1,5 +1,5 @@
 import 'dart:js_interop';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:gv_ui_flutter/gv_ui_flutter.dart';
 import 'package:web/web.dart' as web;
 
@@ -723,7 +723,8 @@ class AlertShowcase extends StatelessWidget {
         SizedBox(height: GVSpacing.s3),
         GVAlert(
           title: 'Action Required',
-          description: 'Please complete account verification before proceeding.',
+          description:
+              'Please complete account verification before proceeding.',
           variant: GVAlertVariant.warning,
           icon: Icon(Icons.warning_amber_outlined, size: 20),
         ),
@@ -1359,7 +1360,8 @@ class EmptyShowcase extends StatelessWidget {
         const SizedBox(height: GVSpacing.s4),
         GVEmpty(
           title: 'No projects found',
-          description: 'You haven\'t created any projects yet. Get started by creating your first project.',
+          description:
+              'You haven\'t created any projects yet. Get started by creating your first project.',
           icon: const Icon(Icons.folder_open),
           action: GVButton(
             label: 'Create Project',
@@ -1424,9 +1426,12 @@ class _ToggleGroupShowcaseState extends State<ToggleGroupShowcase> {
           value: _value,
           onChanged: (val) => setState(() => _value = val),
           items: const [
-            GVToggleGroupItem(value: 'left', child: Icon(Icons.format_align_left)),
-            GVToggleGroupItem(value: 'center', child: Icon(Icons.format_align_center)),
-            GVToggleGroupItem(value: 'right', child: Icon(Icons.format_align_right)),
+            GVToggleGroupItem(
+                value: 'left', child: Icon(Icons.format_align_left)),
+            GVToggleGroupItem(
+                value: 'center', child: Icon(Icons.format_align_center)),
+            GVToggleGroupItem(
+                value: 'right', child: Icon(Icons.format_align_right)),
           ],
         ),
       ],
@@ -1467,7 +1472,8 @@ class InputGroupShowcase extends StatelessWidget {
         ),
         SizedBox(height: GVSpacing.s4),
         GVInputGroup(
-          prefixAddon: Text('https://', style: TextStyle(fontSize: 13, color: Colors.grey)),
+          prefixAddon: Text('https://',
+              style: TextStyle(fontSize: 13, color: Colors.grey)),
           child: TextField(
             decoration: InputDecoration(
               hintText: 'example.com',
@@ -1624,7 +1630,8 @@ class DropdownMenuShowcase extends StatelessWidget {
             GVDropdownMenuItem(label: 'Profile', icon: Icons.person),
             GVDropdownMenuItem(label: 'Billing', icon: Icons.credit_card),
             GVDropdownMenuItem(label: 'Settings', icon: Icons.settings),
-            GVDropdownMenuItem(label: 'Logout', icon: Icons.logout, isDestructive: true),
+            GVDropdownMenuItem(
+                label: 'Logout', icon: Icons.logout, isDestructive: true),
           ],
         ),
       ],
@@ -1655,7 +1662,8 @@ class ContextMenuShowcase extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Right-click or Long-press Me', style: TextStyle(fontWeight: FontWeight.bold)),
+                Text('Right-click or Long-press Me',
+                    style: TextStyle(fontWeight: FontWeight.bold)),
                 SizedBox(height: 4),
                 Text('Context menu will trigger on action.'),
               ],
@@ -1730,7 +1738,8 @@ class AlertDialogShowcase extends StatelessWidget {
             GVAlertDialog.show(
               context,
               title: 'Are you absolutely sure?',
-              description: 'This action cannot be undone. This will permanently delete your account.',
+              description:
+                  'This action cannot be undone. This will permanently delete your account.',
               actionLabel: 'Delete Account',
               isDestructive: true,
             );
@@ -1779,8 +1788,10 @@ class CollapsibleShowcase extends StatelessWidget {
         ),
         SizedBox(height: GVSpacing.s4),
         GVCollapsible(
-          title: Text('@peduarte starred 3 repositories', style: TextStyle(fontWeight: FontWeight.w600)),
-          child: Text('@radix-ui/primitives, @radix-ui/colors, @stitches/react'),
+          title: Text('@peduarte starred 3 repositories',
+              style: TextStyle(fontWeight: FontWeight.w600)),
+          child:
+              Text('@radix-ui/primitives, @radix-ui/colors, @stitches/react'),
         ),
       ],
     );
@@ -1801,14 +1812,18 @@ class HoverCardShowcase extends StatelessWidget {
         ),
         SizedBox(height: GVSpacing.s4),
         GVHoverCard(
-          trigger: Text('@nextjs', style: TextStyle(fontWeight: FontWeight.bold, decoration: TextDecoration.underline)),
+          trigger: Text('@nextjs',
+              style: TextStyle(
+                  fontWeight: FontWeight.bold,
+                  decoration: TextDecoration.underline)),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text('Next.js', style: TextStyle(fontWeight: FontWeight.bold)),
               SizedBox(height: 4),
-              Text('The React Framework for the Web - created and maintained by @vercel.'),
+              Text(
+                  'The React Framework for the Web - created and maintained by @vercel.'),
             ],
           ),
         ),
@@ -2066,7 +2081,3 @@ class ScrollAreaShowcase extends StatelessWidget {
     );
   }
 }
-
-
-
-

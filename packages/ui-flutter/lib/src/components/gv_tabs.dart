@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../tokens/gv_tokens.g.dart';
 
 class GVTabData {
@@ -92,9 +92,8 @@ class _GVTabsState extends State<GVTabs> {
                           textAlign: TextAlign.center,
                           style: TextStyle(
                             fontSize: 13,
-                            fontWeight: isActive
-                                ? FontWeight.w600
-                                : FontWeight.w500,
+                            fontWeight:
+                                isActive ? FontWeight.w600 : FontWeight.w500,
                             color: isActive
                                 ? theme.colorScheme.onSurface
                                 : theme.colorScheme.onSurface

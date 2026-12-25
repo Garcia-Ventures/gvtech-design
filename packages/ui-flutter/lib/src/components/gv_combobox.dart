@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../tokens/gv_tokens.g.dart';
 
 class GVComboboxItem<T> {
@@ -132,9 +132,8 @@ class _GVComboboxState<T> extends State<GVCombobox<T>> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final selectedItem = widget.items
-        .where((i) => i.value == widget.value)
-        .firstOrNull;
+    final selectedItem =
+        widget.items.where((i) => i.value == widget.value).firstOrNull;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,

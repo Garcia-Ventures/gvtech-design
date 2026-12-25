@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../tokens/gv_tokens.g.dart';
 
 enum GVButtonVariant {
@@ -60,7 +60,9 @@ class GVButton extends StatelessWidget {
             color: isEffectiveDisabled
                 ? colors.foreground.withValues(alpha: 0.5)
                 : colors.foreground,
-            fontSize: size == GVButtonSize.xs ? 12 : (size == GVButtonSize.lg ? 16 : 14),
+            fontSize: size == GVButtonSize.xs
+                ? 12
+                : (size == GVButtonSize.lg ? 16 : 14),
             fontWeight: FontWeight.w500,
             decoration: variant == GVButtonVariant.link
                 ? TextDecoration.underline
@@ -117,7 +119,9 @@ class GVButton extends StatelessWidget {
             height: height,
             padding: padding,
             decoration: BoxDecoration(
-              color: isEffectiveDisabled ? colors.disabledBackground : colors.background,
+              color: isEffectiveDisabled
+                  ? colors.disabledBackground
+                  : colors.background,
               borderRadius: BorderRadius.circular(GVRadii.md),
               border: colors.border != null
                   ? Border.all(color: colors.border!, width: 1)
@@ -155,13 +159,17 @@ class GVButton extends StatelessWidget {
     }
     switch (size) {
       case GVButtonSize.xs:
-        return const EdgeInsets.symmetric(horizontal: GVSpacing.s2, vertical: 4);
+        return const EdgeInsets.symmetric(
+            horizontal: GVSpacing.s2, vertical: 4);
       case GVButtonSize.sm:
-        return const EdgeInsets.symmetric(horizontal: GVSpacing.s3, vertical: GVSpacing.s1);
+        return const EdgeInsets.symmetric(
+            horizontal: GVSpacing.s3, vertical: GVSpacing.s1);
       case GVButtonSize.defaultSize:
-        return const EdgeInsets.symmetric(horizontal: GVSpacing.s4, vertical: GVSpacing.s2);
+        return const EdgeInsets.symmetric(
+            horizontal: GVSpacing.s4, vertical: GVSpacing.s2);
       case GVButtonSize.lg:
-        return const EdgeInsets.symmetric(horizontal: GVSpacing.s6, vertical: GVSpacing.s3);
+        return const EdgeInsets.symmetric(
+            horizontal: GVSpacing.s6, vertical: GVSpacing.s3);
       case GVButtonSize.icon:
         return const EdgeInsets.all(GVSpacing.s2);
     }
@@ -172,32 +180,47 @@ class GVButton extends StatelessWidget {
       case GVButtonVariant.primary:
         return _ButtonColors(
           background: isDark ? GVColors.darkPrimary : GVColors.lightPrimary,
-          foreground: isDark ? GVColors.darkPrimaryForeground : GVColors.lightPrimaryForeground,
-          disabledBackground: (isDark ? GVColors.darkPrimary : GVColors.lightPrimary).withValues(alpha: 0.4),
+          foreground: isDark
+              ? GVColors.darkPrimaryForeground
+              : GVColors.lightPrimaryForeground,
+          disabledBackground:
+              (isDark ? GVColors.darkPrimary : GVColors.lightPrimary)
+                  .withValues(alpha: 0.4),
         );
       case GVButtonVariant.secondary:
         return _ButtonColors(
           background: isDark ? GVColors.darkSecondary : GVColors.lightSecondary,
-          foreground: isDark ? GVColors.darkSecondaryForeground : GVColors.lightSecondaryForeground,
-          disabledBackground: (isDark ? GVColors.darkSecondary : GVColors.lightSecondary).withValues(alpha: 0.4),
+          foreground: isDark
+              ? GVColors.darkSecondaryForeground
+              : GVColors.lightSecondaryForeground,
+          disabledBackground:
+              (isDark ? GVColors.darkSecondary : GVColors.lightSecondary)
+                  .withValues(alpha: 0.4),
         );
       case GVButtonVariant.destructive:
         return _ButtonColors(
-          background: isDark ? GVColors.darkDestructive : GVColors.lightDestructive,
-          foreground: isDark ? GVColors.darkDestructiveForeground : GVColors.lightDestructiveForeground,
-          disabledBackground: (isDark ? GVColors.darkDestructive : GVColors.lightDestructive).withValues(alpha: 0.4),
+          background:
+              isDark ? GVColors.darkDestructive : GVColors.lightDestructive,
+          foreground: isDark
+              ? GVColors.darkDestructiveForeground
+              : GVColors.lightDestructiveForeground,
+          disabledBackground:
+              (isDark ? GVColors.darkDestructive : GVColors.lightDestructive)
+                  .withValues(alpha: 0.4),
         );
       case GVButtonVariant.outline:
         return _ButtonColors(
           background: Colors.transparent,
-          foreground: isDark ? GVColors.darkForeground : GVColors.lightForeground,
+          foreground:
+              isDark ? GVColors.darkForeground : GVColors.lightForeground,
           border: isDark ? GVColors.darkBorder : GVColors.lightBorder,
           disabledBackground: Colors.transparent,
         );
       case GVButtonVariant.ghost:
         return _ButtonColors(
           background: Colors.transparent,
-          foreground: isDark ? GVColors.darkForeground : GVColors.lightForeground,
+          foreground:
+              isDark ? GVColors.darkForeground : GVColors.lightForeground,
           disabledBackground: Colors.transparent,
         );
       case GVButtonVariant.link:

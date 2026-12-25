@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../tokens/gv_tokens.g.dart';
 
 class GVCard extends StatelessWidget {
@@ -97,7 +97,8 @@ class GVCardTitle extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final defaultColor = isDark ? GVColors.darkCardForeground : GVColors.lightCardForeground;
+    final defaultColor =
+        isDark ? GVColors.darkCardForeground : GVColors.lightCardForeground;
 
     return Text(
       text,
@@ -124,7 +125,8 @@ class GVCardDescription extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final defaultColor = isDark ? GVColors.darkMutedForeground : GVColors.lightMutedForeground;
+    final defaultColor =
+        isDark ? GVColors.darkMutedForeground : GVColors.lightMutedForeground;
 
     return Text(
       text,

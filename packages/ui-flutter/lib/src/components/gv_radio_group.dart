@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../tokens/gv_tokens.g.dart';
 
 class GVRadioOption<T> {
@@ -58,9 +58,8 @@ class GVRadioGroup<T> extends StatelessWidget {
             final isSelected = option.value == value;
 
             return InkWell(
-              onTap: isOptionDisabled
-                  ? null
-                  : () => onChanged?.call(option.value),
+              onTap:
+                  isOptionDisabled ? null : () => onChanged?.call(option.value),
               borderRadius: BorderRadius.circular(GVRadii.md),
               child: Padding(
                 padding: const EdgeInsets.symmetric(

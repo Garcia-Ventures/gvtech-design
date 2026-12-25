@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../tokens/gv_tokens.g.dart';
 
 enum GVBadgeVariant {
@@ -66,22 +66,30 @@ class GVBadge extends StatelessWidget {
       case GVBadgeVariant.defaultVariant:
         return _BadgeColors(
           background: isDark ? GVColors.darkPrimary : GVColors.lightPrimary,
-          foreground: isDark ? GVColors.darkPrimaryForeground : GVColors.lightPrimaryForeground,
+          foreground: isDark
+              ? GVColors.darkPrimaryForeground
+              : GVColors.lightPrimaryForeground,
         );
       case GVBadgeVariant.secondary:
         return _BadgeColors(
           background: isDark ? GVColors.darkSecondary : GVColors.lightSecondary,
-          foreground: isDark ? GVColors.darkSecondaryForeground : GVColors.lightSecondaryForeground,
+          foreground: isDark
+              ? GVColors.darkSecondaryForeground
+              : GVColors.lightSecondaryForeground,
         );
       case GVBadgeVariant.destructive:
         return _BadgeColors(
-          background: isDark ? GVColors.darkDestructive : GVColors.lightDestructive,
-          foreground: isDark ? GVColors.darkDestructiveForeground : GVColors.lightDestructiveForeground,
+          background:
+              isDark ? GVColors.darkDestructive : GVColors.lightDestructive,
+          foreground: isDark
+              ? GVColors.darkDestructiveForeground
+              : GVColors.lightDestructiveForeground,
         );
       case GVBadgeVariant.outline:
         return _BadgeColors(
           background: Colors.transparent,
-          foreground: isDark ? GVColors.darkForeground : GVColors.lightForeground,
+          foreground:
+              isDark ? GVColors.darkForeground : GVColors.lightForeground,
           border: isDark ? GVColors.darkBorder : GVColors.lightBorder,
         );
     }
