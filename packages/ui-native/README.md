@@ -7,16 +7,28 @@ React Native implementations of the GV Tech design system. Built with NativeWind
 Full setup (Metro, Babel, tokens, `ThemeProvider`): [Set up React Native](../../docs/how-to/setup-react-native.md).
 
 ```bash
-bun add @gv-tech/ui-native @gv-tech/design-tokens nativewind@5.0.0-rc.1 react-native-css@3.1.0-rc.1
-bunx expo install react-native-reanimated react-native-svg react-native-worklets lucide-react-native
+bun add @gv-tech/ui-native @gv-tech/design-tokens nativewind@5.0.0-rc.1 react-native-css@3.1.0-rc.1 tailwindcss@4 @tailwindcss/postcss@4 postcss
+bunx expo install expo-system-ui react-native-reanimated react-native-svg react-native-worklets lucide-react-native
 ```
 
 Pin `lightningcss` to `1.30.1` in the app `package.json` (`overrides` and `resolutions`). The pin in this repository does not apply to consumers.
 
+Create `postcss.config.mjs` at the app root.
+
+```js
+export default { plugins: { '@tailwindcss/postcss': {} } };
+```
+
+In `src/global.css` use the native token sheet.
+
 ```css
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/preflight.css' layer(base);
+@import 'tailwindcss/utilities.css';
 @import 'nativewind/theme';
 @import '@gv-tech/design-tokens/native.css';
 
+@source './**/*.{js,jsx,ts,tsx}';
 @source '../node_modules/@gv-tech/ui-native/src/**/*.{js,jsx,ts,tsx}';
 ```
 

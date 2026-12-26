@@ -9,8 +9,8 @@ The supported install is the npm package. Copying `packages/ui-native` with the 
 ## 1. Install
 
 ```bash
-bun add @gv-tech/ui-native @gv-tech/design-tokens nativewind@5.0.0-rc.1 react-native-css@3.1.0-rc.1
-bunx expo install react-native-reanimated react-native-svg react-native-worklets lucide-react-native
+bun add @gv-tech/ui-native @gv-tech/design-tokens nativewind@5.0.0-rc.1 react-native-css@3.1.0-rc.1 tailwindcss@4 @tailwindcss/postcss@4 postcss
+bunx expo install expo-system-ui react-native-reanimated react-native-svg react-native-worklets lucide-react-native
 ```
 
 Install Worklets alongside Reanimated. Reanimated declares which Worklets version it needs. The Expo SDK 58 playground pairs Reanimated `4.7.1` with Worklets `0.13.0`. Keep the pair aligned when updating Expo.
@@ -35,6 +35,12 @@ NativeWind v5 needs `lightningcss` `1.30.1` in the app. Overrides in this reposi
 Then reinstall.
 
 ## 2. Global CSS
+
+Create `postcss.config.mjs` at the app root so Metro can compile Tailwind utilities.
+
+```js
+export default { plugins: { '@tailwindcss/postcss': {} } };
+```
 
 `src/global.css`:
 
@@ -102,30 +108,31 @@ The playground also lists `@babel/plugin-proposal-export-namespace-from` before 
 
 ```ts
 /// <reference types="nativewind/types" />
+/// <reference types="expo/types" />
 ```
 
-Include it from `tsconfig.json`.
+Include it from `tsconfig.json`. The Expo reference declares CSS side-effect imports for strict TypeScript builds.
 
 ## 6. Render
 
-Wrap the tree in `ThemeProvider`. It sets `Appearance`, which switches the dark media query. Screen roots use `flex-1`. Strings go in `Text`. Press handlers are `onPress`.
+Wrap the tree in `ThemeProvider`. It sets `Appearance`, which switches the dark media query. Screen roots use `flex-1`. Button wraps bare labels in native Text and applies its foreground token. Press handlers are `onPress`.
 
 ```tsx
-import { Button, Text, ThemeProvider } from '@gv-tech/ui-native';
+import { Button, ThemeProvider } from '@gv-tech/ui-native';
 import { View } from 'react-native';
 
 export default function App() {
   return (
     <ThemeProvider value="system">
       <View className="bg-background flex-1 items-center justify-center p-6">
-        <Button onPress={() => {}}>
-          <Text>Continue</Text>
-        </Button>
+        <Button onPress={() => {}}>Continue</Button>
       </View>
     </ThemeProvider>
   );
 }
 ```
+
+For a busy button, supply an explicit `accessibilityLabel` alongside `accessibilityState={{ busy: true }}` so Android includes the action name with the busy state.
 
 The default button uses `bg-primary` (forest green in light, bright green in dark).
 
@@ -140,3 +147,18 @@ Install Reanimated for that CLI, then use the same Babel plugin, Metro `withNati
 - Dark mode stays on the light primary: `inlineVariables.exclude` is missing, or the screen is outside `ThemeProvider`.
 - Metro or lightningcss deserialization errors: [Debug NativeWind](./debug-nativewind.md).
 - `onClick`, `onChange`, or `htmlFor`: [Divergence Registry](../reference/divergence-registry.md).
+
+## Verify a standalone consumer
+
+From the design system root, build and pack the current packages. The check requires registry access for uncached packages.
+
+```bash
+bun --filter @gv-tech/design-tokens build
+bun --filter @gv-tech/ui-core build
+bun --filter @gv-tech/ui-native build
+bun run check:expo
+```
+
+The [Expo fixture](../../scripts/fixtures/expo/src/App.tsx) runs outside the workspace. CI checks TypeScript, both Metro production bundles and the compiled light and dark values for the screen, Button and label. A separate Vitest test uses the DOM shim for role, name, disabled and busy state, and theme switching.
+
+Use `bun run check:expo --keep` to retain the temporary project. From the printed directory run `bunx expo start --go`. With TalkBack or VoiceOver, check that Switch theme is announced as a button, activating it changes the theme, and Saving is disabled. Compilation alone cannot verify screen reader output.

@@ -1,0 +1,8 @@
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/preflight.css' layer(base);
+@import 'tailwindcss/utilities.css';
+@import 'nativewind/theme';
+@import '@gv-tech/design-tokens/native.css';
+
+@source './**/*.{js,jsx,ts,tsx}';
+@source '../node_modules/@gv-tech/ui-native/src/**/*.{js,jsx,ts,tsx}';

@@ -41,8 +41,8 @@ Matches `docs/how-to/setup-react-native.md`. Expo SDK 58, NativeWind `5.0.0-rc.1
 `nativewind` and `tailwindcss` are peers of `@gv-tech/ui-native`. Install them in the app so Metro loads one copy.
 
 ```bash
-npm install @gv-tech/ui-native @gv-tech/design-tokens nativewind@5.0.0-rc.1 react-native-css@3.1.0-rc.1
-npx expo install react-native-reanimated react-native-svg react-native-worklets lucide-react-native
+npm install @gv-tech/ui-native @gv-tech/design-tokens nativewind@5.0.0-rc.1 react-native-css@3.1.0-rc.1 tailwindcss@4 @tailwindcss/postcss@4 postcss
+npx expo install expo-system-ui react-native-reanimated react-native-svg react-native-worklets lucide-react-native
 ```
 
 Pin `lightningcss` to `1.30.1` in the app (`overrides`, and `resolutions` when the installer reads that field). A pin in the design-system repo does not apply here.
@@ -56,6 +56,12 @@ Pin `lightningcss` to `1.30.1` in the app (`overrides`, and `resolutions` when t
     "lightningcss": "1.30.1"
   }
 }
+```
+
+In `postcss.config.mjs` at the app root:
+
+```js
+export default { plugins: { '@tailwindcss/postcss': {} } };
 ```
 
 `src/global.css`:
@@ -92,6 +98,7 @@ module.exports = withNativeWind(config, {
 
 ```ts
 /// <reference types="nativewind/types" />
+/// <reference types="expo/types" />
 ```
 
 Babel. `react-native-worklets/plugin` last. Reanimated 4 does not use `react-native-reanimated/plugin`.

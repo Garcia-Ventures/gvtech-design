@@ -6,16 +6,16 @@ import { CodeBlock } from '@/components/docs/CodeBlock';
 import { usePackageManager, type PackageManager } from '@/hooks/usePackageManager';
 
 const installCommands: Record<PackageManager, string> = {
-  npm: `npm install @gv-tech/ui-native @gv-tech/design-tokens nativewind@5.0.0-rc.1 react-native-css@3.1.0-rc.1
-npx expo install react-native-reanimated react-native-svg react-native-worklets lucide-react-native`,
-  bun: `bun add @gv-tech/ui-native @gv-tech/design-tokens nativewind@5.0.0-rc.1 react-native-css@3.1.0-rc.1
-bunx expo install react-native-reanimated react-native-svg react-native-worklets lucide-react-native`,
-  pnpm: `pnpm add @gv-tech/ui-native @gv-tech/design-tokens nativewind@5.0.0-rc.1 react-native-css@3.1.0-rc.1
-pnpm exec expo install react-native-reanimated react-native-svg react-native-worklets lucide-react-native`,
-  yarn: `yarn add @gv-tech/ui-native @gv-tech/design-tokens nativewind@5.0.0-rc.1 react-native-css@3.1.0-rc.1
-yarn expo install react-native-reanimated react-native-svg react-native-worklets lucide-react-native`,
-  'yarn-classic': `yarn add @gv-tech/ui-native @gv-tech/design-tokens nativewind@5.0.0-rc.1 react-native-css@3.1.0-rc.1
-yarn expo install react-native-reanimated react-native-svg react-native-worklets lucide-react-native`,
+  npm: `npm install @gv-tech/ui-native @gv-tech/design-tokens nativewind@5.0.0-rc.1 react-native-css@3.1.0-rc.1 tailwindcss@4 @tailwindcss/postcss@4 postcss
+npx expo install expo-system-ui react-native-reanimated react-native-svg react-native-worklets lucide-react-native`,
+  bun: `bun add @gv-tech/ui-native @gv-tech/design-tokens nativewind@5.0.0-rc.1 react-native-css@3.1.0-rc.1 tailwindcss@4 @tailwindcss/postcss@4 postcss
+bunx expo install expo-system-ui react-native-reanimated react-native-svg react-native-worklets lucide-react-native`,
+  pnpm: `pnpm add @gv-tech/ui-native @gv-tech/design-tokens nativewind@5.0.0-rc.1 react-native-css@3.1.0-rc.1 tailwindcss@4 @tailwindcss/postcss@4 postcss
+pnpm exec expo install expo-system-ui react-native-reanimated react-native-svg react-native-worklets lucide-react-native`,
+  yarn: `yarn add @gv-tech/ui-native @gv-tech/design-tokens nativewind@5.0.0-rc.1 react-native-css@3.1.0-rc.1 tailwindcss@4 @tailwindcss/postcss@4 postcss
+yarn expo install expo-system-ui react-native-reanimated react-native-svg react-native-worklets lucide-react-native`,
+  'yarn-classic': `yarn add @gv-tech/ui-native @gv-tech/design-tokens nativewind@5.0.0-rc.1 react-native-css@3.1.0-rc.1 tailwindcss@4 @tailwindcss/postcss@4 postcss
+yarn expo install expo-system-ui react-native-reanimated react-native-svg react-native-worklets lucide-react-native`,
 };
 
 const globalCss = `@import 'tailwindcss/theme.css' layer(theme);
@@ -47,16 +47,14 @@ const babelConfig = `module.exports = function (api) {
 };`;
 
 const appSample = `import './global.css';
-import { Button, Text, ThemeProvider } from '@gv-tech/ui-native';
+import { Button, ThemeProvider } from '@gv-tech/ui-native';
 import { View } from 'react-native';
 
 export default function App() {
   return (
     <ThemeProvider value="system">
       <View className="bg-background flex-1 items-center justify-center p-6">
-        <Button onPress={() => {}}>
-          <Text>Continue</Text>
-        </Button>
+        <Button onPress={() => {}}>Continue</Button>
       </View>
     </ThemeProvider>
   );
@@ -141,6 +139,13 @@ export function NativeInstallationDocs() {
           <code className="bg-muted rounded px-1">.dark</code> class. Do not import the web{' '}
           <code className="bg-muted rounded px-1">theme.css</code> sheet, and do not paste HSL channels by hand.
         </Step>
+        <p className="text-muted-foreground text-sm">
+          Create <code>postcss.config.mjs</code> at the app root so Tailwind compiles the utilities.
+        </p>
+        <CodeBlock language="javascript" code={`export default { plugins: { '@tailwindcss/postcss': {} } };`} />
+        <p>
+          Save these imports in <code>src/global.css</code>.
+        </p>
         <CodeBlock language="css" code={globalCss} />
         <p className="text-muted-foreground text-sm">
           <code className="bg-muted rounded px-1">@source</code> must see the package source. Metro loads the{' '}
@@ -168,7 +173,11 @@ export function NativeInstallationDocs() {
           <code className="bg-muted rounded px-1">@babel/plugin-proposal-export-namespace-from</code>.
         </Step>
         <CodeBlock language="javascript" code={babelConfig} />
-        <CodeBlock language="typescript" code={`/// <reference types="nativewind/types" />`} />
+        <CodeBlock
+          language="typescript"
+          code={`/// <reference types="nativewind/types" />
+/// <reference types="expo/types" />`}
+        />
         <p className="text-muted-foreground text-sm">
           Save that file as <code className="bg-muted rounded px-1">nativewind-env.d.ts</code> and include it from{' '}
           <code className="bg-muted rounded px-1">tsconfig.json</code>.
@@ -179,8 +188,8 @@ export function NativeInstallationDocs() {
         <Step n="5" title="Render">
           <code className="bg-muted rounded px-1">ThemeProvider</code> calls{' '}
           <code className="bg-muted rounded px-1">Appearance.setColorScheme</code>, which is what the dark media query
-          hears. Screen roots use <code className="bg-muted rounded px-1">flex-1</code>. Strings go in{' '}
-          <code className="bg-muted rounded px-1">Text</code>. Press handlers are{' '}
+          hears. Screen roots use <code className="bg-muted rounded px-1">flex-1</code>. Button wraps a plain label in
+          Text and applies its foreground color. Press handlers are{' '}
           <code className="bg-muted rounded px-1">onPress</code>.
         </Step>
         <CodeBlock language="tsx" code={appSample} />

@@ -1,8 +1,14 @@
 # React and React Native developer experience plan
 
-Start with one developer task. Install Button Group in an empty React project, render two actions and a separator, then change orientation. Today the registry can leave the developer to find a missing import. Make that task a regression test before expanding the catalog.
+Start with one developer task. Install Button Group in an empty React project, render two actions and a separator, then change orientation. The registry regression check now compiles and renders both orientations with the declared dependencies.
 
 This plan guides sequencing. Keep delivery status and PR links in the [enhancement program](./enhancement-program.md). The first milestone is in progress. See the [registry and packed consumer checks](../how-to/update-registry.md#verify-the-registry) for current coverage. Each numbered item can ship separately.
+
+## Installation checks in place
+
+- [Next.js static export](../how-to/use-tokens-tailwind-v4.md#verify-a-nextjs-static-export) checks both Button imports in Chrome and compares the rendered light and dark colors with the tokens.
+- [Expo consumer](../how-to/setup-react-native.md#verify-a-standalone-consumer) checks Android and iOS production bundles and compiled theme colors. On 2026-12-26 the Pixel 10 emulator running Expo Go 58 switched themes and displayed the icon. Android exposed Switch theme as an enabled button and Saving as disabled and busy. The busy button needed an explicit accessibility label to include its name in the Android description.
+- Remaining device checks include opening and closing a dialog, running the fixture on iOS, and listening to TalkBack and VoiceOver. The DOM shim and compiler checks do not verify native speech output.
 
 ## Audit baseline
 
