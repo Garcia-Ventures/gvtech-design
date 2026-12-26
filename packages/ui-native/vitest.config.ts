@@ -19,7 +19,6 @@ export default mergeConfig(
             'nativewind',
             'react-native-reanimated',
             'react-native-worklets',
-            'react-native-css-interop',
           ],
         },
       },

@@ -1,4 +1,4 @@
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -18,6 +18,17 @@ try {
     '@types/react': types['@types/react'],
     '@types/react-dom': types['@types/react-dom'],
   };
+  if (process.argv.includes('--playground')) {
+    for (const peer of [
+      'react-native-reanimated',
+      'react-native-worklets',
+      'react-native-svg',
+      'nativewind',
+      'react-native-css',
+    ]) {
+      dependencies[peer] = native[peer];
+    }
+  }
   for (const pkg of ['design-tokens', 'ui-core', 'ui-web', 'ui-native']) {
     const cwd = path.resolve('packages', pkg);
     const { name } = readPackage(cwd);
@@ -26,7 +37,18 @@ try {
     dependencies[name] = 'file:./' + archive;
   }
   fs.writeFileSync(path.join(fixture, 'package.json'), JSON.stringify({ private: true, dependencies }));
-  execFileSync('bun', ['install', '--ignore-scripts'], options);
+  const install = spawnSync('bun', ['install', '--ignore-scripts'], {
+    cwd: fixture,
+    encoding: 'utf8',
+    env: { ...process.env, NO_COLOR: '1' },
+  });
+  if (install.error) throw install.error;
+  process.stdout.write(install.stdout);
+  process.stderr.write(install.stderr);
+  if (install.status !== 0) throw new Error('Packed consumer install failed');
+  if (/incorrect peer dependency/i.test(install.stderr + install.stdout)) {
+    throw new Error('Resolve incompatible peer versions before publishing');
+  }
   fs.writeFileSync(
     path.join(fixture, 'sample.tsx'),
     `

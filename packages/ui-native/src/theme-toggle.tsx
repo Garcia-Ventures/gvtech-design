@@ -5,13 +5,8 @@ import { Appearance, View } from 'react-native';
 import { Button } from './button';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from './dropdown-menu';
 import { useTheme } from './hooks/use-theme';
-import { iconWithClassName } from './lib/iconWithClassName';
 import { cn } from './lib/utils';
 import { Text } from './text';
-
-iconWithClassName(Sun);
-iconWithClassName(Moon);
-iconWithClassName(SunMoon);
 
 export type ThemeToggleProps = ThemeToggleBaseProps;
 
@@ -80,16 +75,16 @@ export function ThemeToggle({ variant = 'binary', onThemeChange, customTheme, cl
           <ThemeIcons isDark={isDark} isSystem={isSystem} foreground={tokens.foreground} />
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
-          <DropdownMenuItem onSelect={() => handleThemeChange('light')}>
-            <Sun size={14} color={tokens.foreground} className="mr-2" />
+          <DropdownMenuItem className="gap-2" onSelect={() => handleThemeChange('light')}>
+            <Sun size={14} color={tokens.foreground} />
             <Text>Light</Text>
           </DropdownMenuItem>
-          <DropdownMenuItem onSelect={() => handleThemeChange('dark')}>
-            <Moon size={14} color={tokens.foreground} className="mr-2" />
+          <DropdownMenuItem className="gap-2" onSelect={() => handleThemeChange('dark')}>
+            <Moon size={14} color={tokens.foreground} />
             <Text>Dark</Text>
           </DropdownMenuItem>
-          <DropdownMenuItem onSelect={() => handleThemeChange('system')}>
-            <SunMoon size={14} color={tokens.foreground} className="mr-2" />
+          <DropdownMenuItem className="gap-2" onSelect={() => handleThemeChange('system')}>
+            <SunMoon size={14} color={tokens.foreground} />
             <Text>System</Text>
           </DropdownMenuItem>
         </DropdownMenuContent>

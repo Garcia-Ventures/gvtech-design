@@ -90,6 +90,6 @@
 | Scroll Area  | ✅  |   ✅   | Exported `ScrollView` wrapper. Platform indicators. `ScrollBar` renders nothing |
 | Separator    | ✅  |   ✅   | `@rn-primitives/separator`                                                      |
 | Sidebar      | ✅  |   ⏳   | Planned. Not exported. Use a fixed layout, or `Drawer` for an edge panel        |
-| Theme Toggle | ✅  |   ✅   | Dark/light/system via ThemeProvider                                             |
+| Theme Toggle | ✅  |   ✅   | Light, dark and system. Native icons use the foreground token                   |
 
 See also: [Component Registry](./component-registry.md) (per-component test status), [Divergence Registry](./divergence-registry.md) (intent behind differences).

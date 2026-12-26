@@ -111,6 +111,14 @@ jobs:
           bun run check:registry
           git diff --exit-code -- packages/ui-web/registry.json packages/ui-native/registry.json
 
+      - name: Test packed libraries with automatic and playground peers
+        run: |
+          bun --filter @gv-tech/design-tokens build
+          bun --filter @gv-tech/ui-web build
+          bun --filter @gv-tech/ui-native build
+          bun run check:consumer
+          bun run check:consumer --playground
+
       - name: Build Site
         run: bun run build:site
 

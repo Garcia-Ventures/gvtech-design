@@ -47,6 +47,7 @@ bun --filter @gv-tech/ui-core build
 bun --filter @gv-tech/ui-web build
 bun --filter @gv-tech/ui-native build
 bun run check:consumer
+bun run check:consumer --playground
 ```
 
-The check installs the four tarballs in a temporary project with the playground React and React Native versions. It needs registry access for uncached dependencies. It compiles example calls, server-renders Button through both web entry points and checks the native export condition resolves to an existing source file. Review peer warnings separately. Verify styling, Metro bundling and device behavior in the playgrounds.
+The check installs the four tarballs in a temporary project with the playground React and React Native versions. It needs registry access for uncached dependencies. It compiles example calls, server-renders Button through both web entry points and checks the native export condition resolves to an existing source file. The default run lets Bun resolve peers. The second run pins the native animation and styling dependencies to the playground versions. CI fails either run if Bun reports an incorrect peer dependency. Verify styling, Metro bundling and device behavior in the playgrounds.

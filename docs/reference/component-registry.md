@@ -78,6 +78,10 @@ This document serves as the single source of truth for the implementation status
 | **Toggle Group**      |         ✅         |          ✅           |    🟢     |      🟢      |
 | **Tooltip**           |         ✅         |          ✅           |    🟢     |      🟢      |
 
+### Theme Toggle
+
+Both packages export Theme Toggle. The native registry excludes it because it uses the app theme provider and native menu primitives. Follow the [native package setup](../how-to/setup-react-native.md).
+
 ### Toast duration
 
 Toast closes after 5 seconds by default. Set `duration` in milliseconds or use `Infinity` for manual dismissal. Controlled toasts must apply the value from `onOpenChange`.

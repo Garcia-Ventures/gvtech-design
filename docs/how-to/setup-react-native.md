@@ -13,6 +13,8 @@ bun add @gv-tech/ui-native @gv-tech/design-tokens nativewind@5.0.0-rc.1 react-na
 bunx expo install react-native-reanimated react-native-svg react-native-worklets lucide-react-native
 ```
 
+Install Worklets alongside Reanimated. Reanimated declares which Worklets version it needs. The Expo SDK 58 playground pairs Reanimated `4.7.1` with Worklets `0.13.0`. Keep the pair aligned when updating Expo.
+
 Pin both NativeWind packages exactly. `nativewind@5.0.0-rc.1` requires `react-native-css@3.1.0-rc.1`.
 
 `expo install` picks the SDK build of Reanimated, SVG, and worklets. Reanimated 4 uses `react-native-worklets/plugin`, not `react-native-reanimated/plugin`.
@@ -129,7 +131,7 @@ The default button uses `bg-primary` (forest green in light, bright green in dar
 
 ## 7. Bare React Native
 
-Install Reanimated for that CLI, then use the same Babel plugin, Metro `withNativeWind` wrapper, CSS entry, and `inlineVariables` exclude list. There is no Expo install step to pick SDK versions. Match `react-native-reanimated`, `react-native-worklets`, and `react-native-svg` to the peers in `@gv-tech/ui-native`.
+Install Reanimated for that CLI, then use the same Babel plugin, Metro `withNativeWind` wrapper, CSS entry, and `inlineVariables` exclude list. There is no Expo install step to pick SDK versions. Match Reanimated and SVG to the peers in `@gv-tech/ui-native`, then select Worklets using the installed Reanimated package’s peer range.
 
 ## When it looks wrong
 
