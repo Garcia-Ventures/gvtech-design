@@ -24,7 +24,9 @@
 5. [Shadcn intake](./explanation/shadcn-intake.md) — what an overwrite may change, and what it must keep.
 6. [Enhancement program](./explanation/enhancement-program.md) — tracked DX and UX work, with IDs and acceptance lines.
 
-### App consumer (web / native / flutter)
+### App consumer (web / native)
+
+[Flutter is alpha](./how-to/run-tests-lint-contracts.md#flutter-alpha). Its checks and live previews are opt-in.
 
 1. [Use in Your App](./tutorials/02-first-app-usage.md) — pick web, native, or owned source.
 2. [Set up React Native](./how-to/setup-react-native.md) — Metro, Babel, `native.css`, `ThemeProvider`.

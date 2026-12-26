@@ -9,7 +9,7 @@ gvtech-design/                 (Nx workspace root)
     ui-core/                   contracts (props, variants, sizes) — source of truth
     ui-web/                    shadcn + Radix + Tailwind implementation
     ui-native/                 RN Reusables + NativeWind implementation
-    ui-flutter/                Flutter tokens + components (GVThemeData)
+    ui-flutter/                Flutter alpha (optional checks and web previews)
   apps/
     playground-web/            docs site — Web + Native tabs
     native-playground/         Expo (CNG) on-device testing

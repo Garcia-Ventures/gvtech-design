@@ -39,6 +39,14 @@ export function FlutterComponentPreview({
     setKey((prev) => prev + 1);
   };
 
+  if (import.meta.env.VITE_FLUTTER_PREVIEW !== 'true') {
+    return (
+      <Card className="text-muted-foreground p-4 text-sm">
+        Flutter is in alpha. Live previews are available in the optional Flutter build.
+      </Card>
+    );
+  }
+
   return (
     <Card className="w-full overflow-hidden border p-0 shadow-sm">
       <div className="bg-muted/40 flex items-center justify-between border-b px-4 py-2 text-xs">

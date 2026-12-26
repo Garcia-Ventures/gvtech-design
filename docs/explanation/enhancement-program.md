@@ -131,7 +131,7 @@ At review time, `docs/` named accessibility only on the June roadmap and in `doc
 
 `@gv-tech/ui-web` and `@gv-tech/ui-native` depend on `@gv-tech/design-tokens` and `@gv-tech/ui-core` at `^2.29.4` (raised from `^2.12.0` with EP-10). The workspace version is `2.29.4`.
 
-`packages/ui-flutter/README.md` is the stock Flutter starter. `pubspec.yaml` is `version: 1.0.0` and `publish_to: none`. Tests are `test/gv_button_test.dart` and `test/gv_card_test.dart`. Dart widgets with no Flutter playground page: aspect ratio, button group, carousel, chart, command, direction, form, label, resizable, scroll area, scroll to top, sidebar, table, table of contents, theme toggle.
+`packages/ui-flutter/README.md` documents the optional alpha workflow. `pubspec.yaml` is `version: 1.0.0` and `publish_to: none`. Tests are `test/gv_button_test.dart` and `test/gv_card_test.dart`. Dart widgets with no Flutter playground page: aspect ratio, button group, carousel, chart, command, direction, form, label, resizable, scroll area, scroll to top, sidebar, table, table of contents, theme toggle.
 
 Docs search (`apps/playground-web/src/components/docs/Search.tsx`) matches `item.title` only.
 
@@ -363,7 +363,7 @@ Steps:
 
 **Lane:** Flutter, Docs. **Effort:** M.
 
-The Flutter package reads as a fresh `flutter create`. It is unpublished at 1.0.0 while the JS line is 2.29.3. Fifteen widgets have no playground page. Two widgets have tests.
+The Flutter package is in alpha with optional checks. It is unpublished at 1.0.0 while the JS line is 2.29.3. Fifteen widgets have no playground page. Two widgets have tests.
 
 Steps:
 

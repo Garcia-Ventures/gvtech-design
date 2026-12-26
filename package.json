@@ -41,7 +41,8 @@
     "build": "rm -f tsconfig.tsbuildinfo && bun build:registry && VITE_LIB=true vite build",
     "build:flutter-web": "bash scripts/build-flutter-web.sh",
     "build:registry": "tsx scripts/build-registry.ts",
-    "build:site": "bun build:flutter-web && bun --filter playground-web build",
+    "build:site": "bun --filter playground-web build",
+    "build:site:flutter": "bun run build:flutter-web && VITE_FLUTTER_PREVIEW=true bun run build:site",
     "check:consumer": "bun scripts/check-consumer.ts",
     "check:registry": "bun scripts/check-registry.ts",
     "clean": "rm -rf .nx .next .expo .turbo dist dist-site *.tsbuildinfo .eslintcache",
@@ -66,6 +67,7 @@
     "validate": "tsx ./scripts/validate.ts",
     "validate:css": "tsx scripts/validate-css.ts",
     "validate:fix": "tsx ./scripts/validate.ts --fix",
+    "validate:flutter": "cd packages/ui-flutter && flutter analyze --no-fatal-infos && flutter test",
     "validate:no-cache": "tsx ./scripts/validate.ts --no-cache"
   },
   "dependencies": {

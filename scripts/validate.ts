@@ -1,6 +1,5 @@
 import { spawnSync } from 'node:child_process';
 import os from 'node:os';
-import path from 'node:path';
 
 const args = process.argv.slice(2);
 const fix = args.includes('--fix');
@@ -75,14 +74,6 @@ const steps = [
     }`,
   },
   {
-    name: 'Flutter analyze & test',
-    // Flutter 3.50 fails the process on info diagnostics. material.dart is
-    // deprecated in favor of package:material_ui, which this SDK does not ship.
-    cmd: 'flutter analyze --no-fatal-infos && flutter test',
-    cwd: path.join(process.cwd(), 'packages/ui-flutter'),
-    shell: true,
-  },
-  {
     name: 'Build Sub-packages & Apps',
     cmd: `nx run-many -t build ${nxParallelFlag}${nxFlagsCombined}`,
   },
@@ -121,7 +112,7 @@ function wait(ms: number) {
   }
 }
 
-for (const step of steps as Array<{ name: string; cmd: string; cwd?: string; shell?: boolean }>) {
+for (const step of steps) {
   const freeMemGb = os.freemem() / (1024 * 1024 * 1024);
   if (sequential && freeMemGb < 1.5) {
     console.log(yellow(`⚠️ Low free memory detected (${freeMemGb.toFixed(2)}GB). Waiting for reclamation...`));
@@ -131,12 +122,8 @@ for (const step of steps as Array<{ name: string; cmd: string; cwd?: string; she
   console.log(yellow(`\n> ${step.name}`));
   console.log(yellow(`> ${step.cmd}\n`));
 
-  const result = step.shell
-    ? spawnSync(step.cmd, [], { stdio: 'inherit', shell: true, cwd: step.cwd, env })
-    : (() => {
-        const parts = step.cmd.split(/\s+/).filter(Boolean);
-        return spawnSync(parts[0], parts.slice(1), { stdio: 'inherit', shell: false, cwd: step.cwd, env });
-      })();
+  const [command, ...params] = step.cmd.split(/\s+/);
+  const result = spawnSync(command, params, { stdio: 'inherit', env });
 
   if (result.error) {
     console.error(red(`\nFailed to run: ${step.cmd}`));

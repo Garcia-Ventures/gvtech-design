@@ -1,17 +1,13 @@
-# gv_ui_flutter
+# GV Tech Flutter UI (alpha)
 
-A new Flutter project.
+This package is experimental and unpublished (`publish_to: none`). It is outside the JavaScript release group. Flutter analysis, tests and web previews are temporarily excluded from standard validation and CI.
 
-## Getting Started
+Run these commands from the repository root.
 
-This project is a starting point for a Flutter application.
+```bash
+bun run sync-tokens
+bun run validate:flutter
+bun run build:site:flutter
+```
 
-A few resources to get you started if this is your first Flutter project:
-
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Token sync generates `lib/src/tokens/gv_tokens.g.dart` from the shared TypeScript tokens. Edit the token sources and regenerate the file. The optional checks require a Flutter SDK. See [Flutter alpha](../../docs/how-to/run-tests-lint-contracts.md#flutter-alpha) for local preview instructions and the criteria for restoring the checks.

@@ -19,7 +19,7 @@
 
 - Run `bun run validate:fix` locally (prettier + eslint --fix), then `bun run validate`.
 - Contract drift: web/native prop doesn't match `ui-core` — run `bun run generate:contract-tests` and align to the contract.
-- Flutter step fails but you changed no Dart? `sync-tokens.ts` also emits `gv_tokens.g.dart` — commit it if tokens changed.
+- Flutter alpha checks are [opt-in](./run-tests-lint-contracts.md#flutter-alpha). Token sync still emits `gv_tokens.g.dart`. Include generated changes when updating tokens.
 
 ## Release PR / publish issues
 

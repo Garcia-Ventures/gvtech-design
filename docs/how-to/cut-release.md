@@ -2,6 +2,8 @@
 
 Task: publish a new version. Tool: **Nx Release** (release-please was retired — see ADR).
 
+Flutter is [alpha](./run-tests-lint-contracts.md#flutter-alpha) and excluded from the Nx release group. Publishing the JavaScript packages requires no Flutter SDK.
+
 ## Steps
 
 1. Ensure `main` is green and commits follow **Conventional Commits** (drives SemVer + changelogs).

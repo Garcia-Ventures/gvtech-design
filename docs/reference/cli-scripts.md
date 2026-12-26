@@ -12,7 +12,10 @@
 | `bun run test` / `test:ci` / `test:watch` | `vitest`                                                  | Unit tests (RTL + rn-web shims)                                                                               |
 | `bun run lint` / `lint:fix`               | `eslint . --cache`                                        | Lint                                                                                                          |
 | `bun run build`                           | `build:registry` + `VITE_LIB=true vite build`             | Library bundle                                                                                                |
-| `bun run build:site`                      | flutter-web + playground-web build                        | Docs site                                                                                                     |
-| `bun run validate [--fix]`                | `scripts/validate.ts`                                     | Full gate: tokens → registry → contract-tests → prettier → eslint → typecheck → test → flutter → builds       |
+| `bun run build:site`                      | playground-web build                                      | Docs site                                                                                                     |
+| `bun run validate [--fix]`                | `scripts/validate.ts`                                     | Tokens → registry → contracts → CSS → format → lint → typecheck → Vitest → builds                             |
+| `bun run validate:flutter`                | Flutter analyze and test                                  | Optional alpha checks                                                                                         |
+| `bun run build:flutter-web`               | `scripts/build-flutter-web.sh`                            | Generate the optional Flutter preview assets                                                                  |
+| `bun run build:site:flutter`              | Flutter web + playground-web build                        | Docs site with alpha previews enabled                                                                         |
 
 Nx layer (`nx.json`): task graph + cache, `@nx/expo` plugin targets (`start/build/prebuild/serve/export/submit/run-ios/run-android`), release group `@gv-tech/*` lock-step.
