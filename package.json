@@ -42,6 +42,8 @@
     "build:flutter-web": "bash scripts/build-flutter-web.sh",
     "build:registry": "tsx scripts/build-registry.ts",
     "build:site": "bun build:flutter-web && bun --filter playground-web build",
+    "check:consumer": "bun scripts/check-consumer.ts",
+    "check:registry": "bun scripts/check-registry.ts",
     "clean": "rm -rf .nx .next .expo .turbo dist dist-site *.tsbuildinfo .eslintcache",
     "dev": "bun --filter playground-web dev",
     "format": "oxfmt --write .",

@@ -33,6 +33,7 @@
 5. [Component Status](./reference/component-registry.md) + [Parity Matrix](./reference/parity-matrix.md).
 6. [Divergence Registry](./reference/divergence-registry.md) — `onClick` vs `onPress`, `Dialog` vs modal, etc.
 7. [Enhancement program](./explanation/enhancement-program.md) — known gaps and the order we will close them.
+8. [React and React Native developer experience plan](./explanation/developer-experience-plan.md) — installation audit, parity checks and recurring shadcn review.
 
 ## Map
 

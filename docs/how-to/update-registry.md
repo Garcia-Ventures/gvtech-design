@@ -23,6 +23,30 @@ Then update `docs/reference/component-registry.md`:
 
 ## How it works
 
-`build-registry.ts` scans `packages/ui-web/src` + `packages/ui-native/src`, extracts npm deps + intra-registry deps from imports, and emits shadcn-compatible JSON (`registry:ui` items). Ignored: `index.ts`, `hooks`, `lib`, `sonner.tsx` (+ native `theme-provider`, `theme-toggle`, `nativewind-env.d.ts`).
+The builder starts from runtime re-exports in each platform's `src/index.ts`, applies the platform exclusions and includes the native PortalSlot support files. It reads static imports and re-exports, including web siblings written as `@/./separator`. It removes obsolete generated items identified by the previous index and known legacy test filenames.
 
-Consumers pull single components via `npx shadcn@latest add "<repo>/tree/main/packages/ui-web"` — no full install needed.
+## Verify the registry
+
+After rebuilding, run the same checks as CI.
+
+```bash
+bun --filter @gv-tech/ui-core build
+bun run check:registry
+git diff -- packages/ui-web/registry.json packages/ui-native/registry.json
+```
+
+Review and include expected manifest changes in the PR. CI expects a clean diff after regeneration. The check compares both manifests with playground output, verifies sibling dependencies and renders Button Group in both orientations in a temporary project. It links dependencies already installed in the workspace and maps the UI alias locally. It does not exercise the shadcn CLI. For React Native, use the [package setup](./setup-react-native.md). The native JSON is a reference and does not include every local helper or configure Metro.
+
+## Verify packed packages
+
+Run these from the root before a release or when changing package exports. Build first so the tarballs contain current artifacts.
+
+```bash
+bun --filter @gv-tech/design-tokens build
+bun --filter @gv-tech/ui-core build
+bun --filter @gv-tech/ui-web build
+bun --filter @gv-tech/ui-native build
+bun run check:consumer
+```
+
+The check installs the four tarballs in a temporary project with the playground React and React Native versions. It needs registry access for uncached dependencies. It compiles example calls, server-renders Button through both web entry points and checks the native export condition resolves to an existing source file. Review peer warnings separately. Verify styling, Metro bundling and device behavior in the playgrounds.

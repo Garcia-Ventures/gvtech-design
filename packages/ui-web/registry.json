@@ -4,18 +4,6 @@
   "homepage": "https://github.com/Garcia-Ventures/gvtech-design",
   "items": [
     {
-      "name": "__contracts",
-      "type": "registry:ui",
-      "dependencies": ["@gv-tech/ui-core"],
-      "registryDependencies": [],
-      "files": [
-        {
-          "path": "src/__contracts.ts",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
       "name": "accordion",
       "type": "registry:ui",
       "dependencies": ["@gv-tech/ui-core", "cn", "lucide-react", "radix-ui"],
@@ -31,7 +19,7 @@
       "name": "alert-dialog",
       "type": "registry:ui",
       "dependencies": ["@gv-tech/ui-core", "cn", "radix-ui"],
-      "registryDependencies": [],
+      "registryDependencies": ["button"],
       "files": [
         {
           "path": "src/alert-dialog.tsx",
@@ -67,7 +55,7 @@
       "name": "attachment",
       "type": "registry:ui",
       "dependencies": ["@gv-tech/ui-core", "class-variance-authority", "cn", "radix-ui"],
-      "registryDependencies": [],
+      "registryDependencies": ["button"],
       "files": [
         {
           "path": "src/attachment.tsx",
@@ -127,7 +115,7 @@
       "name": "button-group",
       "type": "registry:ui",
       "dependencies": ["class-variance-authority", "cn", "radix-ui", "@gv-tech/ui-core"],
-      "registryDependencies": [],
+      "registryDependencies": ["separator"],
       "files": [
         {
           "path": "src/button-group.tsx",
@@ -151,7 +139,7 @@
       "name": "calendar",
       "type": "registry:ui",
       "dependencies": ["@gv-tech/ui-core", "cn", "lucide-react", "react-day-picker"],
-      "registryDependencies": [],
+      "registryDependencies": ["button"],
       "files": [
         {
           "path": "src/calendar.tsx",
@@ -175,7 +163,7 @@
       "name": "carousel",
       "type": "registry:ui",
       "dependencies": ["@gv-tech/ui-core", "cn", "embla-carousel-react", "lucide-react"],
-      "registryDependencies": [],
+      "registryDependencies": ["button"],
       "files": [
         {
           "path": "src/carousel.tsx",
@@ -223,7 +211,7 @@
       "name": "combobox",
       "type": "registry:ui",
       "dependencies": ["@base-ui/react", "@gv-tech/ui-core", "cn", "lucide-react"],
-      "registryDependencies": [],
+      "registryDependencies": ["button", "input-group"],
       "files": [
         {
           "path": "src/combobox.tsx",
@@ -235,7 +223,7 @@
       "name": "command",
       "type": "registry:ui",
       "dependencies": ["@gv-tech/ui-core", "cmdk", "cn", "lucide-react"],
-      "registryDependencies": [],
+      "registryDependencies": ["dialog", "input-group"],
       "files": [
         {
           "path": "src/command.tsx",
@@ -259,7 +247,7 @@
       "name": "dialog",
       "type": "registry:ui",
       "dependencies": ["@gv-tech/ui-core", "cn", "lucide-react", "radix-ui"],
-      "registryDependencies": [],
+      "registryDependencies": ["button"],
       "files": [
         {
           "path": "src/dialog.tsx",
@@ -319,7 +307,7 @@
       "name": "field",
       "type": "registry:ui",
       "dependencies": ["@gv-tech/ui-core", "class-variance-authority", "cn"],
-      "registryDependencies": [],
+      "registryDependencies": ["label", "separator"],
       "files": [
         {
           "path": "src/field.tsx",
@@ -355,7 +343,7 @@
       "name": "input-group",
       "type": "registry:ui",
       "dependencies": ["@gv-tech/ui-core", "class-variance-authority", "cn"],
-      "registryDependencies": [],
+      "registryDependencies": ["button", "input", "textarea"],
       "files": [
         {
           "path": "src/input-group.tsx",
@@ -391,7 +379,7 @@
       "name": "item",
       "type": "registry:ui",
       "dependencies": ["@gv-tech/ui-core", "class-variance-authority", "cn", "radix-ui"],
-      "registryDependencies": [],
+      "registryDependencies": ["separator"],
       "files": [
         {
           "path": "src/item.tsx",
@@ -451,7 +439,7 @@
       "name": "message-scroller",
       "type": "registry:ui",
       "dependencies": ["@gv-tech/ui-core", "@shadcn/react", "cn", "lucide-react"],
-      "registryDependencies": [],
+      "registryDependencies": ["button"],
       "files": [
         {
           "path": "src/message-scroller.tsx",
@@ -499,7 +487,7 @@
       "name": "pagination",
       "type": "registry:ui",
       "dependencies": ["@gv-tech/ui-core", "cn", "lucide-react"],
-      "registryDependencies": [],
+      "registryDependencies": ["button"],
       "files": [
         {
           "path": "src/pagination.tsx",
@@ -535,7 +523,7 @@
       "name": "questionnaire",
       "type": "registry:ui",
       "dependencies": ["@gv-tech/ui-core", "@shadcn/react", "cn", "lucide-react"],
-      "registryDependencies": [],
+      "registryDependencies": ["button"],
       "files": [
         {
           "path": "src/questionnaire.tsx",
@@ -628,22 +616,10 @@
       ]
     },
     {
-      "name": "setupTests",
-      "type": "registry:ui",
-      "dependencies": ["vitest"],
-      "registryDependencies": [],
-      "files": [
-        {
-          "path": "src/setupTests.ts",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
       "name": "sheet",
       "type": "registry:ui",
       "dependencies": ["@gv-tech/ui-core", "cn", "lucide-react", "radix-ui"],
-      "registryDependencies": [],
+      "registryDependencies": ["button"],
       "files": [
         {
           "path": "src/sheet.tsx",
@@ -655,7 +631,7 @@
       "name": "sidebar",
       "type": "registry:ui",
       "dependencies": ["@gv-tech/ui-core", "class-variance-authority", "cn", "lucide-react", "radix-ui"],
-      "registryDependencies": [],
+      "registryDependencies": ["button", "input", "separator", "sheet", "skeleton", "tooltip"],
       "files": [
         {
           "path": "src/sidebar.tsx",
@@ -835,7 +811,7 @@
       "name": "toggle-group",
       "type": "registry:ui",
       "dependencies": ["@gv-tech/ui-core", "class-variance-authority", "cn", "radix-ui"],
-      "registryDependencies": [],
+      "registryDependencies": ["toggle"],
       "files": [
         {
           "path": "src/toggle-group.tsx",

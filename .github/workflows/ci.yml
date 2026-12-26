@@ -105,6 +105,12 @@ jobs:
       - name: Build Library
         run: bun run build
 
+      - name: Check registry manifests and render Button Group
+        run: |
+          bun --filter @gv-tech/ui-core build
+          bun run check:registry
+          git diff --exit-code -- packages/ui-web/registry.json packages/ui-native/registry.json
+
       - name: Build Site
         run: bun run build:site
 

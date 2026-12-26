@@ -1,5 +1,8 @@
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
+
+import ts from 'typescript';
 
 const PLAYGROUND_PUBLIC_PATH = path.join(process.cwd(), 'apps/playground-web/public');
 const WEB_REGISTRY_PATH = path.join(PLAYGROUND_PUBLIC_PATH, 'registry');
@@ -52,18 +55,19 @@ function extractDependencies(content: string, allComponents: string[]): { deps: 
   const deps = new Set<string>();
   const regDeps = new Set<string>();
 
-  // match import ... from '...'
-  const importRegex = /from\s+['"]([^'"]+)['"]/g;
-  let match;
-  while ((match = importRegex.exec(content)) !== null) {
-    const pkg = match[1];
-    if (pkg.startsWith('.')) {
+  const source = ts.createSourceFile('component.tsx', content, ts.ScriptTarget.Latest);
+  for (const statement of source.statements) {
+    if (!ts.isImportDeclaration(statement) && !ts.isExportDeclaration(statement)) continue;
+    const specifier = statement.moduleSpecifier;
+    if (!specifier || !ts.isStringLiteral(specifier)) continue;
+    const pkg = specifier.text;
+    if (pkg.startsWith('.') || pkg.startsWith('@/')) {
       // It's a local import, potentially a registry dependency
-      const basename = path.basename(pkg, path.extname(pkg));
+      const basename = path.posix.normalize(pkg.replace(/^@\//, '')).replace(/\.tsx?$/, '');
       if (allComponents.includes(basename)) {
         regDeps.add(basename);
       }
-    } else if (!pkg.startsWith('@/') && !pkg.startsWith('~')) {
+    } else if (!pkg.startsWith('~')) {
       // It's an npm package
       let basePkg = pkg;
       if (pkg.startsWith('@')) {
@@ -88,23 +92,37 @@ function scanAndBuild(
   registryName: string,
   packageRoot: string,
 ): IndexJson[] {
-  const entries = fs.readdirSync(componentsPath, { withFileTypes: true });
+  const barrel = ts.createSourceFile(
+    'index.ts',
+    fs.readFileSync(path.join(componentsPath, 'index.ts'), 'utf8'),
+    ts.ScriptTarget.Latest,
+  );
+  const published = new Set<string>();
+  for (const statement of barrel.statements) {
+    if (!ts.isExportDeclaration(statement) || statement.isTypeOnly) continue;
+    const specifier = statement.moduleSpecifier;
+    if (specifier && ts.isStringLiteral(specifier) && specifier.text.startsWith('./')) {
+      published.add(specifier.text.slice(2));
+    }
+  }
+  // Metro selects one of these helper modules for native menus.
+  if (componentsPath === NATIVE_COMPONENTS_PATH) {
+    published.add('portal-slot');
+    published.add('portal-slot.web');
+  }
+  const entries = fs
+    .readdirSync(componentsPath, { withFileTypes: true })
+    .filter(
+      (entry) =>
+        !ignoreList.includes(entry.name) &&
+        (entry.isDirectory() || (entry.isFile() && /\.tsx?$/.test(entry.name))) &&
+        published.has(entry.name.replace(/\.tsx?$/, '')),
+    )
+    .toSorted((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
   const registryIndex: IndexJson[] = [];
   const githubItems: GithubRegistryItem[] = [];
 
-  // First pass to find all valid component names for registryDeps resolution
-  const allComponents: string[] = [];
-  entries.forEach((entry) => {
-    if (
-      ignoreList.includes(entry.name) ||
-      entry.name.includes('.test.') ||
-      (!entry.isDirectory() && !entry.name.endsWith('.tsx') && !entry.name.endsWith('.ts'))
-    ) {
-      return;
-    }
-    const ext = path.extname(entry.name);
-    allComponents.push(path.basename(entry.name, ext));
-  });
+  const allComponents = entries.map((entry) => entry.name.replace(/\.tsx?$/, ''));
 
   entries.forEach((entry) => {
     let name = '';
@@ -113,18 +131,13 @@ function scanAndBuild(
     const githubFiles: { path: string; type: string }[] = [];
     let combinedContent = '';
 
-    if (
-      ignoreList.includes(entry.name) ||
-      entry.name.includes('.test.') ||
-      (!entry.isDirectory() && !entry.name.endsWith('.tsx') && !entry.name.endsWith('.ts'))
-    ) {
-      return;
-    }
-
     if (entry.isDirectory()) {
       name = entry.name;
       const dirPath = path.join(componentsPath, name);
-      const dirFiles = fs.readdirSync(dirPath).filter((f) => f.endsWith('.ts') || f.endsWith('.tsx'));
+      const dirFiles = fs
+        .readdirSync(dirPath)
+        .toSorted()
+        .filter((f) => f.endsWith('.ts') || f.endsWith('.tsx'));
 
       dirFiles.forEach((file) => {
         const content = fs.readFileSync(path.join(dirPath, file), 'utf8');
@@ -180,6 +193,37 @@ function scanAndBuild(
     }
   });
 
+  // Prune only obsolete generated items, preserving unrelated public assets.
+  const previousIndex = path.join(outputPath, 'index.json');
+  const previous: IndexJson[] = fs.existsSync(previousIndex) ? JSON.parse(fs.readFileSync(previousIndex, 'utf8')) : [];
+  const generated = new Set([
+    ...previous.map((entry) => entry.name),
+    '__contracts.spec',
+    '__contracts.test-d',
+    '__contracts',
+    'setupTests',
+  ]);
+  for (const file of fs.readdirSync(outputPath, { withFileTypes: true })) {
+    if (!file.isFile() || !file.name.endsWith('.json') || file.name === 'index.json') continue;
+    const stem = file.name.slice(0, -5);
+    if (!generated.has(stem) || allComponents.includes(stem)) continue;
+    const target = path.join(outputPath, file.name);
+    let item;
+    try {
+      item = JSON.parse(fs.readFileSync(target, 'utf8'));
+    } catch {
+      continue;
+    }
+    if (
+      item?.name === stem &&
+      item.type === 'registry:ui' &&
+      Array.isArray(item.files) &&
+      item.files.some((entry: { path?: string }) => entry?.path?.startsWith('ui/'))
+    ) {
+      fs.unlinkSync(target);
+    }
+  }
+
   fs.writeFileSync(path.join(outputPath, 'index.json'), JSON.stringify(registryIndex, null, 2));
 
   // Write GitHub Registry registry.json at the package root
@@ -228,16 +272,9 @@ function buildRegistry() {
   scanAndBuild(NATIVE_COMPONENTS_PATH, NATIVE_REGISTRY_PATH, nativeIgnores, 'gvtech-design-native', NATIVE_PKG_PATH);
   console.log('✅ Native Registry built successfully in public/registry/native and packages/ui-native/registry.json');
 
-  // Format the generated files
-  try {
-    const { execSync } = require('node:child_process');
-    execSync(`bunx oxfmt --write packages/ui-web/registry.json packages/ui-native/registry.json`, {
-      stdio: 'ignore',
-    });
-    console.log('✅ Formatted registry files.');
-  } catch {
-    // Ignore errors if oxfmt fails
-  }
+  execFileSync('bunx', ['oxfmt', '--write', 'packages/ui-web/registry.json', 'packages/ui-native/registry.json'], {
+    stdio: 'inherit',
+  });
 }
 
 buildRegistry();
