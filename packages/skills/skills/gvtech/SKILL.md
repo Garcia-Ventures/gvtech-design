@@ -20,9 +20,11 @@ In the global stylesheet, import tokens before Tailwind, then scan the published
 ```css
 @import '@gv-tech/design-tokens/theme.css';
 @import 'tailwindcss';
-
-@source 'node_modules/@gv-tech/ui-web/dist/**/*.mjs';
+@source '../node_modules/@gv-tech/ui-web/dist/**/*.mjs';
+@custom-variant dark (&:where(.dark, .dark *));
 ```
+
+This example assumes `app/globals.css`. Resolve `@source` relative to the stylesheet. For `src/app/globals.css`, use `../../node_modules/@gv-tech/ui-web/dist/**/*.mjs`. Tailwind needs this scan to generate the component styles.
 
 `theme.css` already contains the `@theme` color map and the `:root` / `.dark` HSL channels. Do not paste a second copy.
 

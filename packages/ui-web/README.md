@@ -5,7 +5,16 @@ Web-based implementations of the GV Tech design system components, built on top 
 ## Installation
 
 ```bash
-bun add @gv-tech/ui-web
+bun add @gv-tech/ui-web @gv-tech/design-tokens next-themes
+```
+
+In a Tailwind v4 app, add the following to `app/globals.css`. Adjust the scan path relative to your stylesheet.
+
+```css
+@import '@gv-tech/design-tokens/theme.css';
+@import 'tailwindcss';
+@source '../node_modules/@gv-tech/ui-web/dist/**/*.mjs';
+@custom-variant dark (&:where(.dark, .dark *));
 ```
 
 ## Features

@@ -1,0 +1,4 @@
+@import '@gv-tech/design-tokens/theme.css';
+@import 'tailwindcss';
+@source '../node_modules/@gv-tech/ui-web/dist/**/*.mjs';
+@custom-variant dark (&:where(.dark, .dark *));

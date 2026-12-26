@@ -18,7 +18,7 @@ To use these design tokens in your project, you must import the generated CSS fi
 @import 'tailwindcss';
 ```
 
-_(Note: Ensure you import the design tokens **before** `tailwindcss` so that the variables are available to the theme)_
+Import the tokens before Tailwind. If you use the published React components, [register their Tailwind source path](../../docs/how-to/use-tokens-tailwind-v4.md) to generate the component styles.
 
 ## Setup (NativeWind)
 

@@ -44,6 +44,7 @@
     "build:site": "bun --filter playground-web build",
     "build:site:flutter": "bun run build:flutter-web && VITE_FLUTTER_PREVIEW=true bun run build:site",
     "check:consumer": "bun scripts/check-consumer.ts",
+    "check:next": "bun scripts/check-next.ts",
     "check:registry": "bun scripts/check-registry.ts",
     "clean": "rm -rf .nx .next .expo .turbo dist dist-site *.tsbuildinfo .eslintcache",
     "dev": "bun --filter playground-web dev",

@@ -55,12 +55,16 @@ Pick one path. `@gv-tech/ui-web`, `@gv-tech/ui-native`, `@gv-tech/design-tokens`
 | Every web component from one package       | `@gv-tech/design-system`                          |
 | To own the web source                      | The shadcn command below                          |
 
-Web, in the global stylesheet, import tokens before Tailwind:
+In a React app with Tailwind v4 configured, run `bun add @gv-tech/ui-web @gv-tech/design-tokens next-themes`. Import tokens before Tailwind in the global stylesheet.
 
 ```css
 @import '@gv-tech/design-tokens/theme.css';
 @import 'tailwindcss';
+@source '../node_modules/@gv-tech/ui-web/dist/**/*.mjs';
+@custom-variant dark (&:where(.dark, .dark *));
 ```
+
+This example assumes `app/globals.css`. Resolve `@source` relative to the stylesheet. For `src/app/globals.css`, use `../../node_modules/@gv-tech/ui-web/dist/**/*.mjs`. Tailwind needs this scan to generate the component styles.
 
 ```tsx
 import { Button } from '@gv-tech/ui-web';

@@ -119,6 +119,9 @@ jobs:
           bun run check:consumer
           bun run check:consumer --playground
 
+      - name: Verify Next.js static export and theme switching in Chrome
+        run: bun run check:next
+
       - name: Build Site
         run: bun run build:site
 

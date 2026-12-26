@@ -12,6 +12,7 @@
 | `bun run test` / `test:ci` / `test:watch` | `vitest`                                                  | Unit tests (RTL + rn-web shims)                                                                               |
 | `bun run lint` / `lint:fix`               | `eslint . --cache`                                        | Lint                                                                                                          |
 | `bun run build`                           | `build:registry` + `VITE_LIB=true vite build`             | Library bundle                                                                                                |
+| `bun run check:next`                      | `scripts/check-next.ts`                                   | Verify packed web libraries in a Next.js static export with Chrome                                            |
 | `bun run build:site`                      | playground-web build                                      | Docs site                                                                                                     |
 | `bun run validate [--fix]`                | `scripts/validate.ts`                                     | Tokens → registry → contracts → CSS → format → lint → typecheck → Vitest → builds                             |
 | `bun run validate:flutter`                | Flutter analyze and test                                  | Optional alpha checks                                                                                         |

@@ -18,7 +18,7 @@ Follow one row. The meta package is the web bundle. It is not a shortcut around 
 ## Web — published build
 
 ```bash
-bun add @gv-tech/ui-web @gv-tech/design-tokens
+bun add @gv-tech/ui-web @gv-tech/design-tokens next-themes
 ```
 
 In the global stylesheet, import tokens before Tailwind. Dark mode is in [Use Tokens](../how-to/use-tokens-tailwind-v4.md).
@@ -26,7 +26,11 @@ In the global stylesheet, import tokens before Tailwind. Dark mode is in [Use To
 ```css
 @import '@gv-tech/design-tokens/theme.css';
 @import 'tailwindcss';
+@source '../node_modules/@gv-tech/ui-web/dist/**/*.mjs';
+@custom-variant dark (&:where(.dark, .dark *));
 ```
+
+This example assumes `app/globals.css`. Resolve `@source` relative to the stylesheet. For `src/app/globals.css`, use `../../node_modules/@gv-tech/ui-web/dist/**/*.mjs`. Tailwind needs this scan to generate the component styles.
 
 ```tsx
 import { Button } from '@gv-tech/ui-web';
@@ -36,7 +40,7 @@ export function App() {
 }
 ```
 
-`@gv-tech/design-system` exports the same web components. Use it when one package is worth the wider install. The stylesheet import stays the same.
+`@gv-tech/design-system` exports the same web components. Use it when one package is worth the wider install. Use the same imports and change the scan path to `../node_modules/@gv-tech/design-system/dist/**/*.mjs`.
 
 ## Web — own the source
 
