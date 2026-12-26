@@ -204,7 +204,7 @@
       "name": "dialog",
       "type": "registry:ui",
       "dependencies": ["@gv-tech/ui-core", "@rn-primitives/dialog", "lucide-react-native", "react-native-reanimated"],
-      "registryDependencies": ["text"],
+      "registryDependencies": [],
       "files": [
         {
           "path": "src/dialog.tsx",

@@ -101,6 +101,8 @@ module.exports = withNativeWind(config, {
 /// <reference types="expo/types" />
 ```
 
+For native Dialog, import `PortalHost` from `@gv-tech/ui-native` and mount it once inside `ThemeProvider` after the screen content. Pass one element to `DialogTrigger asChild` and `DialogClose asChild`.
+
 Babel. `react-native-worklets/plugin` last. Reanimated 4 does not use `react-native-reanimated/plugin`.
 
 ```js

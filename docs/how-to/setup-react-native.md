@@ -118,7 +118,7 @@ Include it from `tsconfig.json`. The Expo reference declares CSS side-effect imp
 Wrap the tree in `ThemeProvider`. It sets `Appearance`, which switches the dark media query. Screen roots use `flex-1`. Button wraps bare labels in native Text and applies its foreground token. Press handlers are `onPress`.
 
 ```tsx
-import { Button, ThemeProvider } from '@gv-tech/ui-native';
+import { Button, PortalHost, ThemeProvider } from '@gv-tech/ui-native';
 import { View } from 'react-native';
 
 export default function App() {
@@ -127,10 +127,15 @@ export default function App() {
       <View className="bg-background flex-1 items-center justify-center p-6">
         <Button onPress={() => {}}>Continue</Button>
       </View>
+      <PortalHost />
     </ThemeProvider>
   );
 }
 ```
+
+Mount one `PortalHost` inside the root `ThemeProvider`, after the screen content. Import it from the same release of `@gv-tech/ui-native` as Dialog. Without the host the trigger can change state while the dialog stays invisible. Older releases without this export require `PortalHost` from the same instance of `@rn-primitives/portal` used by the dialog.
+
+[The example dialog](../../scripts/fixtures/expo/src/DialogExample.tsx) wraps one Button in `DialogTrigger asChild` and another in `DialogClose asChild`. Its title and description appear inside `DialogContent`. Pass a single element to each `asChild` slot. Use a plain label only when the primitive renders its own control.
 
 For a busy button, supply an explicit `accessibilityLabel` alongside `accessibilityState={{ busy: true }}` so Android includes the action name with the busy state.
 
@@ -161,4 +166,4 @@ bun run check:expo
 
 The [Expo fixture](../../scripts/fixtures/expo/src/App.tsx) runs outside the workspace. CI checks TypeScript, both Metro production bundles and the compiled light and dark values for the screen, Button and label. A separate Vitest test uses the DOM shim for role, name, disabled and busy state, and theme switching.
 
-Use `bun run check:expo --keep` to retain the temporary project. From the printed directory run `bunx expo start --go`. With TalkBack or VoiceOver, check that Switch theme is announced as a button, activating it changes the theme, and Saving is disabled. Compilation alone cannot verify screen reader output.
+Use `bun run check:expo --keep` to retain the temporary project. From the printed directory run `bunx expo start --go`. With TalkBack or VoiceOver, check that Switch theme is announced as a button, activating it changes the theme, and Saving is disabled. Open the dialog, confirm the title and description are announced, then activate Done. Reopen it and try the Close button, then repeat with Android Back or the iOS accessibility escape gesture. Check that background controls are skipped while the dialog is open. Confirm focus returns to the trigger. Compilation alone cannot verify screen reader output.

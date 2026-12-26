@@ -8,7 +8,8 @@ This plan guides sequencing. Keep delivery status and PR links in the [enhanceme
 
 - [Next.js static export](../how-to/use-tokens-tailwind-v4.md#verify-a-nextjs-static-export) checks both Button imports in Chrome and compares the rendered light and dark colors with the tokens.
 - [Expo consumer](../how-to/setup-react-native.md#verify-a-standalone-consumer) checks Android and iOS production bundles and compiled theme colors. On 2026-12-26 the Pixel 10 emulator running Expo Go 58 switched themes and displayed the icon. Android exposed Switch theme as an enabled button and Saving as disabled and busy. The busy button needed an explicit accessibility label to include its name in the Android description.
-- Remaining device checks include opening and closing a dialog, running the fixture on iOS, and listening to TalkBack and VoiceOver. The DOM shim and compiler checks do not verify native speech output.
+- On 2026-12-26, an iPhone 17 simulator running iOS 27.2 switched themes, opened Dialog and dismissed it with Done. The trigger was tappable again. A Pixel 10 emulator opened the dialog three times and dismissed it with Android Back, Done and the close icon. Both checks used Expo Go 58.
+- Follow up with TalkBack and VoiceOver on physical devices. Both inspection trees listed background controls while the dialog was visible. Verify focus stays inside, the title and description are announced, the escape gesture dismisses on iOS and focus returns to the trigger. The inspection trees cannot establish what a screen reader actually announces.
 
 ## Audit baseline
 

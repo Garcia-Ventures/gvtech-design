@@ -32,6 +32,7 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
   Dialog,
+  DialogClose,
   DialogContent,
   DialogDescription,
   DialogFooter,
@@ -40,6 +41,7 @@ import {
   DialogTrigger,
   Input,
   Label,
+  PortalHost,
   RadioGroup,
   RadioGroupItem,
   ScrollToTop,
@@ -601,7 +603,7 @@ function FeedbackScreen() {
             <DialogContent>
               <DialogHeader>
                 <DialogTitle>Edit Profile</DialogTitle>
-                <DialogDescription>Make changes to your profile here. Click save when done.</DialogDescription>
+                <DialogDescription>Try editing your name. This example does not save changes.</DialogDescription>
               </DialogHeader>
               <View className="gap-3 py-2">
                 <View className="gap-2">
@@ -610,9 +612,9 @@ function FeedbackScreen() {
                 </View>
               </View>
               <DialogFooter>
-                <Button>
-                  <Text>Save changes</Text>
-                </Button>
+                <DialogClose asChild>
+                  <Button>Done</Button>
+                </DialogClose>
               </DialogFooter>
             </DialogContent>
           </Dialog>
@@ -878,6 +880,7 @@ export const App = () => {
             </TabsContent>
           </Tabs>
         </View>
+        <PortalHost />
       </TooltipProvider>
     </ThemeProvider>
   );

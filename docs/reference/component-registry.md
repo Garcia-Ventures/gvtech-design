@@ -78,6 +78,10 @@ This document serves as the single source of truth for the implementation status
 | **Toggle Group**      |         ✅         |          ✅           |    🟢     |      🟢      |
 | **Tooltip**           |         ✅         |          ✅           |    🟢     |      🟢      |
 
+### Native Dialog
+
+The native package exports `PortalHost` for use at the app root. Dialog content appears at this host. See the [native setup](../how-to/setup-react-native.md#6-render).
+
 ### Theme Toggle
 
 Both packages export Theme Toggle. The native registry excludes it because it uses the app theme provider and native menu primitives. Follow the [native package setup](../how-to/setup-react-native.md).

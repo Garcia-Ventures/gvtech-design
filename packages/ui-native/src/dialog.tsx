@@ -5,9 +5,10 @@ import * as React from 'react';
 import { Platform, View, type StyleProp, type ViewStyle } from 'react-native';
 import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 
+import { useTheme } from './hooks/use-theme';
 import { wrapTextChildren } from './lib/render-native';
+import { hitSlopBelow44 } from './lib/touch-target';
 import { cn } from './lib/utils';
-import { Text } from './text';
 
 const Dialog = DialogPrimitive.Root;
 
@@ -25,7 +26,7 @@ const DialogTrigger = React.forwardRef<
   React.ComponentPropsWithoutRef<typeof DialogPrimitive.Trigger>
 >(({ children, ...props }, ref) => (
   <DialogPrimitive.Trigger ref={ref} {...props}>
-    {wrapTextChildren(children as React.ReactNode)}
+    {props.asChild ? children : wrapTextChildren(children as React.ReactNode)}
   </DialogPrimitive.Trigger>
 ));
 DialogTrigger.displayName = DialogPrimitive.Trigger?.displayName || 'DialogTrigger';
@@ -37,7 +38,7 @@ const DialogClose = React.forwardRef<
   React.ComponentPropsWithoutRef<typeof DialogPrimitive.Close>
 >(({ children, ...props }, ref) => (
   <DialogPrimitive.Close ref={ref} {...props}>
-    {wrapTextChildren(children as React.ReactNode)}
+    {props.asChild ? children : wrapTextChildren(children as React.ReactNode)}
   </DialogPrimitive.Close>
 ));
 DialogClose.displayName = DialogPrimitive.Close?.displayName || 'DialogClose';
@@ -74,10 +75,13 @@ const DialogOverlay: React.ForwardRefExoticComponent<DialogOverlayProps & React.
   });
 DialogOverlay.displayName = DialogPrimitive.Overlay?.displayName || 'DialogOverlay';
 
+const CLOSE_ICON_SIZE = 18;
+
 export type DialogContentRef = React.ComponentRef<typeof DialogPrimitive.Content>;
 const DialogContent: React.ForwardRefExoticComponent<DialogContentProps & React.RefAttributes<DialogContentRef>> =
   React.forwardRef<DialogContentRef, DialogContentProps>(
     ({ className, children, portalHost, overlayClassName, overlayStyle, ...props }, ref) => {
+      const { tokens } = useTheme();
       return (
         <DialogPortal hostName={portalHost}>
           <DialogOverlay className={overlayClassName} style={overlayStyle} />
@@ -100,12 +104,13 @@ const DialogContent: React.ForwardRefExoticComponent<DialogContentProps & React.
               >
                 {children}
                 <DialogPrimitive.Close
+                  accessibilityLabel="Close"
+                  hitSlop={hitSlopBelow44(CLOSE_ICON_SIZE)}
                   className={
                     'ring-offset-background focus:ring-ring data-[state=open]:bg-accent data-[state=open]:text-muted-foreground absolute top-4 right-4 rounded-sm opacity-70 transition-opacity hover:opacity-100 focus:ring-2 focus:ring-offset-2 focus:outline-none disabled:pointer-events-none'
                   }
                 >
-                  <X size={18} className="text-muted-foreground" />
-                  <Text className="sr-only">Close</Text>
+                  <X size={CLOSE_ICON_SIZE} color={tokens.foreground} />
                 </DialogPrimitive.Close>
               </Animated.View>
             </DialogPrimitive.Content>

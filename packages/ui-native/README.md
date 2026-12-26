@@ -41,10 +41,10 @@ module.exports = withNativeWind(config, {
 });
 ```
 
-Wrap the tree in `ThemeProvider`. Press handlers are `onPress`. Dark mode follows `Appearance`, not a `.dark` class.
+Wrap the tree in `ThemeProvider`. Mount one `PortalHost` inside the provider after the screen content for dialogs. Press handlers are `onPress`. Dark mode follows `Appearance`, not a `.dark` class.
 
 ```tsx
-import { Button, Text, ThemeProvider } from '@gv-tech/ui-native';
+import { Button, PortalHost, Text, ThemeProvider } from '@gv-tech/ui-native';
 ```
 
 `nativewind` and `tailwindcss` are peers so the app and the library share one copy. Metro loads them from the app.

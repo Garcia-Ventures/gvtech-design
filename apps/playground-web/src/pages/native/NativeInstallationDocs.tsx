@@ -47,7 +47,7 @@ const babelConfig = `module.exports = function (api) {
 };`;
 
 const appSample = `import './global.css';
-import { Button, ThemeProvider } from '@gv-tech/ui-native';
+import { Button, PortalHost, ThemeProvider } from '@gv-tech/ui-native';
 import { View } from 'react-native';
 
 export default function App() {
@@ -56,6 +56,7 @@ export default function App() {
       <View className="bg-background flex-1 items-center justify-center p-6">
         <Button onPress={() => {}}>Continue</Button>
       </View>
+      <PortalHost />
     </ThemeProvider>
   );
 }`;
@@ -188,9 +189,9 @@ export function NativeInstallationDocs() {
         <Step n="5" title="Render">
           <code className="bg-muted rounded px-1">ThemeProvider</code> calls{' '}
           <code className="bg-muted rounded px-1">Appearance.setColorScheme</code>, which is what the dark media query
-          hears. Screen roots use <code className="bg-muted rounded px-1">flex-1</code>. Button wraps a plain label in
-          Text and applies its foreground color. Press handlers are{' '}
-          <code className="bg-muted rounded px-1">onPress</code>.
+          hears. Mount one <code>PortalHost</code> after screen content inside the provider for dialogs. Screen roots
+          use <code className="bg-muted rounded px-1">flex-1</code>. Button wraps a plain label in Text and applies its
+          foreground color. Press handlers are <code className="bg-muted rounded px-1">onPress</code>.
         </Step>
         <CodeBlock language="tsx" code={appSample} />
         <Alert>

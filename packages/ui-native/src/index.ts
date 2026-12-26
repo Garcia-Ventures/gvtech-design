@@ -3,6 +3,9 @@
 // React Native implementations of the GV Tech design system components.
 // Each component satisfies the contracts defined in @gv-tech/ui-core.
 
+// Mount once near the app root so native overlays share the same portal store.
+export { PortalHost } from '@rn-primitives/portal';
+
 // Utilities
 export { wrapTextChildren } from './lib/render-native';
 export { cn } from './lib/utils';

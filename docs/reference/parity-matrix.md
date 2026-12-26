@@ -43,17 +43,17 @@
 
 ## Feedback
 
-| Component    | Web | Native | Notes                                         |
-| :----------- | :-: | :----: | :-------------------------------------------- |
-| Alert Dialog | ✅  |   ✅   | `@rn-primitives/alert-dialog` + overlay       |
-| Dialog       | ✅  |   ✅   | `@rn-primitives/dialog` modal + fade          |
-| Hover Card   | ✅  |   ✅   | `@rn-primitives/hover-card`                   |
-| Popover      | ✅  |   ✅   | Modal-based                                   |
-| Progress     | ✅  |   ✅   | View-based bar                                |
-| Sheet        | ✅  |   ✅   | SlideInRight/Left; `side` supported           |
-| Sonner       | ✅  |   🚫   | Web-only. Not exported. Use `Toast` on native |
-| Toast        | ✅  |   ✅   | 5s default, configurable duration             |
-| Tooltip      | ✅  |   ✅   | `@rn-primitives/tooltip` + FadeIn/Out         |
+| Component    | Web | Native | Notes                                           |
+| :----------- | :-: | :----: | :---------------------------------------------- |
+| Alert Dialog | ✅  |   ✅   | `@rn-primitives/alert-dialog` + overlay         |
+| Dialog       | ✅  |   ✅   | `@rn-primitives/dialog` via `PortalHost` + fade |
+| Hover Card   | ✅  |   ✅   | `@rn-primitives/hover-card`                     |
+| Popover      | ✅  |   ✅   | Modal-based                                     |
+| Progress     | ✅  |   ✅   | View-based bar                                  |
+| Sheet        | ✅  |   ✅   | SlideInRight/Left; `side` supported             |
+| Sonner       | ✅  |   🚫   | Web-only. Not exported. Use `Toast` on native   |
+| Toast        | ✅  |   ✅   | 5s default, configurable duration               |
+| Tooltip      | ✅  |   ✅   | `@rn-primitives/tooltip` + FadeIn/Out           |
 
 ## Navigation
 
