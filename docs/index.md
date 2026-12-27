@@ -26,6 +26,8 @@
 
 ### App consumer (web / native)
 
+[Build a profile settings form](./how-to/profile-settings.md) with validation, confirmation and retry on both platforms.
+
 [Flutter is alpha](./how-to/run-tests-lint-contracts.md#flutter-alpha). Its checks and live previews are opt-in.
 
 1. [Use in Your App](./tutorials/02-first-app-usage.md) — pick web, native, or owned source.

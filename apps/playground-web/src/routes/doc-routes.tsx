@@ -56,6 +56,14 @@ export const docRoutes: DocRoute[] = [
     web: shared('ColorTokensDocs'),
   },
 
+  {
+    path: 'profile-settings',
+    title: 'Profile settings',
+    description: 'Validate a form, review changes and recover from a failed save.',
+    web: shared('SettingsRecipe'),
+    native: shared('SettingsRecipe'),
+  },
+
   // Layout
   {
     path: 'aspect-ratio',

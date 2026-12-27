@@ -88,6 +88,8 @@ import { Bell, Bold, Italic, Underline } from 'lucide-react-native';
 import * as React from 'react';
 import { Platform, Alert as RNAlert, ScrollView, View } from 'react-native';
 
+import NativeSettings from '../recipes/NativeSettings';
+
 // ─── Section Header ──────────────────────────────────────────────────────────
 function SectionHeader({ title, subtitle }: { title: string; subtitle?: string }) {
   return (
@@ -121,6 +123,7 @@ function FormsScreen() {
   return (
     <View className="bg-background flex-1">
       <ScrollView
+        keyboardShouldPersistTaps="handled"
         ref={scrollRef}
         className="flex-1"
         onScroll={(e) => scrollToTopRef.current?.handleScroll(e)}
@@ -128,6 +131,16 @@ function FormsScreen() {
         scrollEventThrottle={Platform.OS !== 'web' ? 16 : undefined}
       >
         <SectionHeader title="Forms" subtitle="Input, Checkbox, Switch, RadioGroup, Select, Textarea, Toggle" />
+
+        <Card className="mb-4">
+          <CardHeader>
+            <CardTitle>Profile settings</CardTitle>
+            <CardDescription>Review and confirm a simulated save. No data leaves the app.</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <NativeSettings save={() => new Promise<void>((resolve) => setTimeout(resolve, 900))} />
+          </CardContent>
+        </Card>
 
         {/* Long content to enable scrolling */}
         <Card className="mb-4">

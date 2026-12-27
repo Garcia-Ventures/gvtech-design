@@ -58,6 +58,18 @@ export const docConfig: DocCategory[] = [
     ],
   },
   {
+    title: 'Recipes',
+    icon: FormInput,
+    items: [
+      {
+        title: 'Profile settings',
+        href: 'profile-settings',
+        platforms: ['web', 'native'],
+        description: 'Validation, confirmation and async saves.',
+      },
+    ],
+  },
+  {
     title: 'Layout',
     icon: LayoutTemplate,
     items: [

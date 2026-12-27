@@ -2,6 +2,8 @@
 
 Start with [React setup](../tutorials/02-first-app-usage.md) or [React Native setup](../how-to/setup-react-native.md). Import components from `@gv-tech/ui-web` or `@gv-tech/ui-native`. In the playground, open the component and choose the platform tab for examples and prop tables.
 
+See these four components together in the [profile settings recipe](../how-to/profile-settings.md).
+
 For native Select and Dialog, mount one `PortalHost` from `@gv-tech/ui-native` inside the root `ThemeProvider`, after the screen content. If the trigger changes state but nothing appears, check the host first.
 
 ## Button

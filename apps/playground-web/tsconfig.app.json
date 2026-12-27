@@ -20,6 +20,7 @@
   },
   "include": [
     "src",
+    "../native-playground/src/recipes/useSettings.ts",
     "../../packages/design-tokens/src",
     "../../packages/ui-core/src",
     "../../packages/ui-web/src",
