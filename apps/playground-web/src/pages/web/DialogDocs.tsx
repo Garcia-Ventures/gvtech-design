@@ -1,6 +1,7 @@
 import {
   Button,
   Dialog,
+  DialogClose,
   DialogContent,
   DialogDescription,
   DialogFooter,
@@ -11,12 +12,23 @@ import {
   Label,
 } from '@gv-tech/ui-web';
 
+import { ComponentGuide } from '@/components/docs/ComponentGuide';
 import { ComponentShowcase } from '@/components/docs/ComponentShowcase';
 import { PropsTable } from '@/components/docs/PropsTable';
 
 export function DialogDocs() {
   return (
     <>
+      <ComponentGuide
+        platform="web"
+        imports="Button, Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger, Input, Label"
+        usage={
+          'Use open with onOpenChange for a controlled dialog. Close after saving succeeds. The preview discards edits.'
+        }
+        accessibility={
+          'Provide a title and description. Check that Escape closes the dialog and returns focus to its trigger.'
+        }
+      />
       <ComponentShowcase
         title="Default"
         description="A basic dialog with a trigger and content."
@@ -28,7 +40,7 @@ export function DialogDocs() {
     <DialogHeader>
       <DialogTitle>Edit profile</DialogTitle>
       <DialogDescription>
-        Make changes to your profile here. Click save when you're done.
+        Preview profile changes. Closing this example discards your edits.
       </DialogDescription>
     </DialogHeader>
     <div className="grid gap-4 py-4">
@@ -46,7 +58,7 @@ export function DialogDocs() {
       </div>
     </div>
     <DialogFooter>
-      <Button type="submit">Save changes</Button>
+      <DialogClose asChild><Button type="button">Close preview</Button></DialogClose>
     </DialogFooter>
   </DialogContent>
 </Dialog>`}
@@ -58,7 +70,7 @@ export function DialogDocs() {
           <DialogContent className="sm:max-w-[425px]">
             <DialogHeader>
               <DialogTitle>Edit profile</DialogTitle>
-              <DialogDescription>Make changes to your profile here. Click save when you're done.</DialogDescription>
+              <DialogDescription>Preview profile changes. Closing this example discards your edits.</DialogDescription>
             </DialogHeader>
 
             <div className="grid gap-4 py-4">
@@ -77,7 +89,9 @@ export function DialogDocs() {
             </div>
 
             <DialogFooter>
-              <Button type="submit">Save changes</Button>
+              <DialogClose asChild>
+                <Button type="button">Close preview</Button>
+              </DialogClose>
             </DialogFooter>
           </DialogContent>
         </Dialog>

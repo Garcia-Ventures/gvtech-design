@@ -2,6 +2,7 @@ import { buttonSizeValues, buttonVariantValues } from '@gv-tech/ui-core';
 import { Button } from '@gv-tech/ui-web';
 import { ChevronRight, Loader2, Mail } from 'lucide-react';
 
+import { ComponentGuide } from '@/components/docs/ComponentGuide';
 import { ComponentShowcase } from '@/components/docs/ComponentShowcase';
 import { PropsTable } from '@/components/docs/PropsTable';
 import { buttonSizeLabel, buttonSizeType, buttonVariantType, isIconButtonSize } from '@/lib/button-contract-docs';
@@ -9,6 +10,14 @@ import { buttonSizeLabel, buttonSizeType, buttonVariantType, isIconButtonSize } 
 export function ButtonDocs() {
   return (
     <>
+      <ComponentGuide
+        platform="web"
+        imports="Button"
+        usage={
+          'Use onClick for activation. Inside a form, set type="button" for actions that should leave the form unsubmitted.'
+        }
+        accessibility={'Give icon buttons an aria-label. Check keyboard activation with Enter and Space.'}
+      />
       <ComponentShowcase
         title="Variants"
         description="The button comes in 6 different variants."

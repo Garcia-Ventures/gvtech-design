@@ -1,39 +1,27 @@
+import { ComponentGuide } from '@/components/docs/ComponentGuide';
 import { ComponentShowcase } from '@/components/docs/ComponentShowcase';
 import { PropsTable } from '@/components/docs/PropsTable';
+
+import fruitSelectCode from './examples/FruitSelect.tsx?raw';
 
 export function SelectDocs() {
   return (
     <>
+      <ComponentGuide
+        platform="native"
+        imports="Select, SelectContent, SelectItem, SelectTrigger, SelectValue"
+        usage={
+          'Store the whole option or undefined. Read option?.value to submit a string. Give each item an explicit label when its children are not plain text.'
+        }
+        accessibility={
+          'Name the trigger with accessibilityLabel and check that a screen reader announces the selected option.'
+        }
+        overlay
+      />
       <ComponentShowcase
-        title="Default"
-        description="A default select component for Native."
-        code={`import { 
-  Select, 
-  SelectTrigger, 
-  SelectValue, 
-  SelectContent, 
-  SelectGroup, 
-  SelectLabel, 
-  SelectItem,
-  Text 
-} from "@gv-tech/design-system";
-
-export function SelectExample() {
-  return (
-    <Select>
-      <SelectTrigger className="w-[180px]">
-        <SelectValue placeholder="Select a fruit" />
-      </SelectTrigger>
-      <SelectContent>
-        <SelectGroup>
-          <SelectLabel><Text>Fruits</Text></SelectLabel>
-          <SelectItem value="apple"><Text>Apple</Text></SelectItem>
-          <SelectItem value="banana"><Text>Banana</Text></SelectItem>
-        </SelectGroup>
-      </SelectContent>
-    </Select>
-  );
-}`}
+        title="Controlled selection"
+        description="Keep the label and value together when the selection changes."
+        code={fruitSelectCode}
       />
 
       <div className="space-y-4">
@@ -47,18 +35,18 @@ export function SelectExample() {
           props={[
             {
               name: 'value',
-              type: 'string',
+              type: '{ value: string; label: string } | undefined',
               description: 'The controlled value of the select.',
             },
             {
               name: 'onValueChange',
-              type: '(value: string) => void',
+              type: '(option: { value: string; label: string } | undefined) => void',
               description: 'Event handler called when the value changes.',
             },
             {
-              name: 'open',
-              type: 'boolean',
-              description: 'The controlled open state of the select.',
+              name: 'onOpenChange',
+              type: '(open: boolean) => void',
+              description: 'Reports when the menu opens or closes.',
             },
           ]}
         />

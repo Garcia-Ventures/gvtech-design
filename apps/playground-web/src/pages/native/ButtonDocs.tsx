@@ -1,5 +1,6 @@
 import { buttonSizeValues, buttonVariantValues } from '@gv-tech/ui-core';
 
+import { ComponentGuide } from '@/components/docs/ComponentGuide';
 import { ComponentShowcase } from '@/components/docs/ComponentShowcase';
 import { PropsTable } from '@/components/docs/PropsTable';
 import { buttonSizeLabel, buttonSizeType, buttonVariantType, isIconButtonSize } from '@/lib/button-contract-docs';
@@ -15,6 +16,16 @@ const sizeExample = buttonSizeValues
 export function ButtonDocs() {
   return (
     <>
+      <ComponentGuide
+        platform="native"
+        imports="Button"
+        usage={
+          'Use onPress for activation. Set disabled to prevent repeated presses while saving. Busy state alone keeps the action available.'
+        }
+        accessibility={
+          'Give icon buttons an accessibilityLabel describing the action. Verify the touch target on a device.'
+        }
+      />
       <ComponentShowcase
         title="Variants"
         description="Buttons come in 6 different variants on Native."

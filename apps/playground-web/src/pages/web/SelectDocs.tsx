@@ -9,33 +9,40 @@ import {
   SelectValue,
 } from '@gv-tech/ui-web';
 
+import { ComponentGuide } from '@/components/docs/ComponentGuide';
 import { ComponentShowcase } from '@/components/docs/ComponentShowcase';
 import { PropsTable } from '@/components/docs/PropsTable';
 
 export function SelectDocs() {
   return (
     <>
+      <ComponentGuide
+        platform="web"
+        imports="Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue"
+        usage={'Pass a string to value and update it in onValueChange. Reserve the empty string for the placeholder.'}
+        accessibility={'Name the trigger with a label or aria-label. Test arrow keys, Enter and Escape.'}
+      />
       <ComponentShowcase
         title="Default"
         description="A default select component."
         code={`<Select>
-  <SelectTrigger className="w-[180px]">
+  <SelectTrigger aria-label="Fruit" className="w-[180px]">
     <SelectValue placeholder="Select a fruit" />
   </SelectTrigger>
   <SelectContent>
     <SelectGroup>
       <SelectLabel>Fruits</SelectLabel>
-      <SelectItem value="apple" label="Apple">Apple</SelectItem>
-      <SelectItem value="banana" label="Banana">Banana</SelectItem>
-      <SelectItem value="blueberry" label="Blueberry">Blueberry</SelectItem>
-      <SelectItem value="grapes" label="Grapes">Grapes</SelectItem>
-      <SelectItem value="pineapple" label="Pineapple">Pineapple</SelectItem>
+      <SelectItem value="apple">Apple</SelectItem>
+      <SelectItem value="banana">Banana</SelectItem>
+      <SelectItem value="blueberry">Blueberry</SelectItem>
+      <SelectItem value="grapes">Grapes</SelectItem>
+      <SelectItem value="pineapple">Pineapple</SelectItem>
     </SelectGroup>
   </SelectContent>
 </Select>`}
       >
         <Select>
-          <SelectTrigger className="w-[180px]">
+          <SelectTrigger aria-label="Fruit" className="w-[180px]">
             <SelectValue placeholder="Select a fruit" />
           </SelectTrigger>
           <SelectContent>

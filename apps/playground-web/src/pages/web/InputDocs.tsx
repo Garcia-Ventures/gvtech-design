@@ -1,5 +1,6 @@
 import { Button, Input, Label } from '@gv-tech/ui-web';
 
+import { ComponentGuide } from '@/components/docs/ComponentGuide';
 import { ComponentShowcase } from '@/components/docs/ComponentShowcase';
 import { PropsTable } from '@/components/docs/PropsTable';
 /*   @typescript-eslint/ban-ts-comment, @typescript-eslint/no-unused-vars */
@@ -9,10 +10,19 @@ const isNative = false as boolean;
 export function InputDocs() {
   return (
     <>
+      <ComponentGuide
+        platform="web"
+        imports="Button, Input, Label"
+        usage={
+          'Read event.currentTarget.value in onChange. A controlled input needs a string value and an update handler.'
+        }
+        accessibility={'Match Label htmlFor to the input id. Use aria-describedby for help or error text.'}
+      />
       <ComponentShowcase
         title="Default"
         description="A default input field."
-        code={`<Input type="email" placeholder="Email" />`}
+        code={`<Label htmlFor="email">Email</Label>
+<Input id="email" type="email" placeholder="Email" />`}
       >
         <div className="grid w-full max-w-sm items-center gap-1.5">
           <Label htmlFor="email">Email</Label>
@@ -39,7 +49,8 @@ export function InputDocs() {
       <ComponentShowcase
         title="Disabled"
         description="A disabled input field."
-        code={`<Input disabled type="email" placeholder="Email" />`}
+        code={`<Label htmlFor="email-disabled">Email</Label>
+<Input id="email-disabled" disabled type="email" placeholder="Email" />`}
       >
         <div className="grid w-full max-w-sm items-center gap-1.5">
           <Label htmlFor="email-disabled">Email</Label>
@@ -51,12 +62,12 @@ export function InputDocs() {
         title="With Button"
         description="An input field with a button."
         code={`<div className="flex w-full max-w-sm items-center space-x-2">
-  <Input type="email" placeholder="Email" />
+  <Input aria-label="Email" type="email" placeholder="Email" />
   <Button type="submit">Subscribe</Button>
 </div>`}
       >
         <div className="flex w-full max-w-sm items-center space-x-2">
-          <Input type="email" placeholder="Email" />
+          <Input aria-label="Email" type="email" placeholder="Email" />
           <Button type="submit">Subscribe</Button>
         </div>
       </ComponentShowcase>

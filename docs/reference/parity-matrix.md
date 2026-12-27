@@ -18,7 +18,7 @@
 | Input OTP     | ✅  |   ⏳   | Planned. Not exported. Use `Input` for a one-time code               |
 | Label         | ✅  |   ✅   | `nativeID` + `onPress`, not `htmlFor`                                |
 | Radio Group   | ✅  |   ✅   | `@rn-primitives/radio-group`                                         |
-| Select        | ✅  |   ✅   | Complex native impl; fully typed                                     |
+| Select        | ✅  |   ✅   | Web string, native option object or undefined                        |
 | Native Select | ✅  |   ⏳   | Planned. Not exported. Use `Select`                                  |
 | Slider        | ✅  |   ✅   | `@rn-primitives/slider`. Applies the first value in the array        |
 | Switch        | ✅  |   ✅   | `@rn-primitives/switch`                                              |

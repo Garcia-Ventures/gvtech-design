@@ -1,35 +1,29 @@
+import { ComponentGuide } from '@/components/docs/ComponentGuide';
 import { ComponentShowcase } from '@/components/docs/ComponentShowcase';
 import { PropsTable } from '@/components/docs/PropsTable';
+
+import inputExampleCode from './examples/InputExample.tsx?raw';
+import readOnlyInputCode from './examples/ReadOnlyInput.tsx?raw';
 
 export function InputDocs() {
   return (
     <>
-      <ComponentShowcase
-        title="Default"
-        description="A default text input for Native."
-        code={`import { Input } from "@gv-tech/design-system";
-
-export function InputExample() {
-  const [value, setValue] = React.useState("");
-
-  return (
-    <Input 
-      placeholder="Email" 
-      value={value} 
-      onChangeText={setValue} 
-    />
-  );
-}`}
+      <ComponentGuide
+        platform="native"
+        imports="Input"
+        usage={
+          'onChangeText receives the string directly. Use editable={false} to prevent edits. The wrapper forwards disabled without converting it to editable.'
+        }
+        accessibility={
+          'Keep a visible label and give the field an accessibilityLabel. A placeholder disappears while typing.'
+        }
       />
+      <ComponentShowcase title="Default" description="A default text input for Native." code={inputExampleCode} />
 
       <ComponentShowcase
-        title="Disabled"
-        description="A disabled input field."
-        code={`import { Input } from "@gv-tech/design-system";
-
-export function InputDisabled() {
-  return <Input disabled placeholder="Disabled input" />;
-}`}
+        title="Read only"
+        description="Display an existing value without accepting edits."
+        code={readOnlyInputCode}
       />
 
       <div className="space-y-4">
@@ -55,9 +49,9 @@ export function InputDisabled() {
               description: 'The placeholder text.',
             },
             {
-              name: 'disabled',
+              name: 'editable',
               type: 'boolean',
-              description: 'Whether the input is disabled.',
+              description: 'Set to false to prevent editing.',
             },
             {
               name: 'className',

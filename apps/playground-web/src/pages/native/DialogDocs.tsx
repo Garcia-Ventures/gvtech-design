@@ -1,57 +1,27 @@
+import { ComponentGuide } from '@/components/docs/ComponentGuide';
 import { ComponentShowcase } from '@/components/docs/ComponentShowcase';
 import { PropsTable } from '@/components/docs/PropsTable';
+
+import deliveryInfoCode from './examples/DeliveryInfo.tsx?raw';
 
 export function DialogDocs() {
   return (
     <>
+      <ComponentGuide
+        platform="native"
+        imports="Button, Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle, DialogTrigger"
+        usage={
+          'Give each asChild trigger or close control one pressable child. Use open and onOpenChange for a controlled dialog.'
+        }
+        accessibility={
+          'Include a title and description. On device, check that focus stays inside the dialog and returns to the trigger after dismissal.'
+        }
+        overlay
+      />
       <ComponentShowcase
-        title="Default"
-        description="A basic dialog with a trigger and content for Native."
-        code={`import { 
-  Dialog, 
-  DialogTrigger, 
-  DialogContent, 
-  DialogHeader, 
-  DialogTitle, 
-  DialogDescription, 
-  DialogFooter,
-  Button,
-  Text,
-  Input,
-  Label
-} from "@gv-tech/design-system";
-import { View } from "react-native";
-
-export function DialogExample() {
-  return (
-    <Dialog>
-      <DialogTrigger asChild>
-        <Button variant="outline">
-          <Text>Edit Profile</Text>
-        </Button>
-      </DialogTrigger>
-      <DialogContent>
-        <DialogHeader>
-          <DialogTitle>Edit profile</DialogTitle>
-          <DialogDescription>
-            Make changes to your profile here. Click save when you're done.
-          </DialogDescription>
-        </DialogHeader>
-        <View className="space-y-4 py-4">
-          <View className="flex flex-row items-center space-x-4">
-            <Label nativeID="name" className="text-right w-20">Name</Label>
-            <Input nativeID="name" defaultValue="Pedro Duarte" className="flex-1" />
-          </View>
-        </View>
-        <DialogFooter>
-          <Button onPress={() => console.log("saved")}>
-            <Text className="text-white">Save changes</Text>
-          </Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
-  );
-}`}
+        title="Dismiss a dialog"
+        description="Use the same Button component for opening and closing."
+        code={deliveryInfoCode}
       />
 
       <div className="space-y-4">

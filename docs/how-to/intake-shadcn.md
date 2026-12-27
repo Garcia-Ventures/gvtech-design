@@ -33,6 +33,12 @@ That script is `shadcn add --all --overwrite --yes` inside `packages/ui-web`. Pr
 5. Add playground pages when the component is new. Register them in `apps/playground-web/src/routes/doc-routes.tsx` and `src/config/docs.ts`. `bun run generate:component <Name>` scaffolds the contract, both implementations, and the pages when you want a stub first. Skip files the scaffold would overwrite if the shadcn file is already the one you want.
 6. When the upstream file warns on a slot callback parameter (`className`, `props`, or the same shape), add that file to the `eslint/no-shadow` override in `oxlint.config.mts` and to the preserve reference. Leave the parameter name as upstream wrote it.
 
+## Document both platform tabs
+
+Follow the [first four component guides](../reference/component-guides.md). Use `ComponentGuide` for installation, public imports, usage and accessibility. Mark native overlays that require the root portal host. Then show a working example and a prop table with the actual platform value and event types. For unsupported native controls, document the substitute instead of showing an unavailable import.
+
+Keep standalone native examples in `apps/playground-web/src/pages/native/examples/`. Import the TSX file with `?raw` for display so the playground typecheck covers the same code. Run `bunx tsc -p apps/playground-web/tsconfig.app.json --noEmit`. Link the contract and tests and state which interactions need manual checks.
+
 ## Gate
 
 ```bash

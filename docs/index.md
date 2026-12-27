@@ -32,7 +32,7 @@
 2. [Set up React Native](./how-to/setup-react-native.md) — Metro, Babel, `native.css`, `ThemeProvider`.
 3. [Build native UI](./how-to/build-native-ui.md) — contracts, accessibility, and what the Vitest shim does not prove.
 4. [Use Tokens](./how-to/use-tokens-tailwind-v4.md) — web `theme.css` import, dark mode.
-5. [Component Status](./reference/component-registry.md) + [Parity Matrix](./reference/parity-matrix.md).
+5. [Button, Input, Select and Dialog](./reference/component-guides.md) · [Component Status](./reference/component-registry.md) + [Parity Matrix](./reference/parity-matrix.md).
 6. [Divergence Registry](./reference/divergence-registry.md) — `onClick` vs `onPress`, `Dialog` vs modal, etc.
 7. [Enhancement program](./explanation/enhancement-program.md) — known gaps and the order we will close them.
 8. [React and React Native developer experience plan](./explanation/developer-experience-plan.md) — installation audit, parity checks and recurring shadcn review.

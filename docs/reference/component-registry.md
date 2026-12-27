@@ -2,6 +2,8 @@
 
 > **Last verified:** 2026-12-26 with `bun run check:parity`. Regenerate the shadcn JSON with `bun run build:registry`, then update the marks below. Group notes: [Parity Matrix](./parity-matrix.md).
 
+See [Button, Input, Select and Dialog](./component-guides.md) for platform usage and test coverage.
+
 Run `bun run check:contracts` after building ui-core and design-tokens to verify generated assignments and platform types. Test marks below cover colocated tests only.
 
 This document serves as the single source of truth for the implementation status of all components within the GV Tech Design System.
