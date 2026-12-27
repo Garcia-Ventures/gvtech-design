@@ -72,7 +72,6 @@ const platforms = (['web', 'native'] as const).map((platform) => {
   return { platform, dir, modules, checks };
 });
 // Existing exceptions are reported. New omissions require explicit review.
-const unchecked = new Set(['web/combobox', 'native/combobox', 'web/sonner', 'web/support-fab', 'native/support-fab']);
 const hosts = new Set(['theme-provider', 'toaster']);
 const routes = read('apps/playground-web/src/routes/doc-routes.tsx');
 const primary: Record<string, string> = {
@@ -92,8 +91,7 @@ for (const id of [...inventory].toSorted()) {
     errors.push(`${id}: invalid or inconsistent web/native status in registry and matrix`);
   const contract = id === 'radio-group' ? 'radio' : id;
   if (!contracts.includes(contract) || !core.has(contract)) {
-    if (id === 'support-fab') report('Missing shared contract', id);
-    else errors.push(`${id}: missing contract file or ui-core export`);
+    errors.push(`${id}: missing contract file or ui-core export`);
   }
   const route = routes
     .split(/\bpath:\s*['"]/)
@@ -115,7 +113,7 @@ for (const id of [...inventory].toSorted()) {
     if (!name) errors.push(`${key}: missing public component export (${expected})`);
     else if (!checks.has(name)) {
       report(`${platform} missing primary contract check`, id);
-      if (!unchecked.has(key)) errors.push(`${key}: regenerate contract tests and verify ${name}`);
+      errors.push(`${key}: regenerate contract tests and verify ${name}`);
     }
     if (!tested) report(`${platform} missing colocated test`, id);
     if (!route?.includes(platform + ':')) {

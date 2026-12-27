@@ -102,21 +102,22 @@ jobs:
             ${{ runner.os }}-nx-24-${{ hashFiles('bun.lock') }}-
             ${{ runner.os }}-nx-24-
 
-      - name: Audit React and React Native parity
-        run: bun run check:parity
-
       - name: Build Library
         run: bun run build
 
-      - name: Check registry manifests and render Button Group
+      - name: Verify generated contracts and React and React Native parity
         run: |
           bun --filter @gv-tech/ui-core build
+          bun --filter @gv-tech/design-tokens build
+          bun run check:contracts
+
+      - name: Check registry manifests and render Button Group
+        run: |
           bun run check:registry
           git diff --exit-code -- packages/ui-web/registry.json packages/ui-native/registry.json
 
       - name: Test packed libraries with automatic and playground peers
         run: |
-          bun --filter @gv-tech/design-tokens build
           bun --filter @gv-tech/ui-web build
           bun --filter @gv-tech/ui-native build
           bun run check:consumer

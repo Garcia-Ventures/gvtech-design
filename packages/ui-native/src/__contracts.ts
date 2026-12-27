@@ -42,6 +42,7 @@ import type {
   CollapsibleBaseProps,
   CollapsibleContentBaseProps,
   CollapsibleTriggerBaseProps,
+  ComboboxBaseProps,
   ComboboxChipBaseProps,
   ComboboxChipsBaseProps,
   ComboboxChipsInputBaseProps,
@@ -198,6 +199,7 @@ import type {
   SkeletonBaseProps,
   SliderBaseProps,
   SpinnerBaseProps,
+  SupportFabBaseProps,
   SwitchBaseProps,
   TableBaseProps,
   TableBodyBaseProps,
@@ -276,6 +278,7 @@ import type {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
+  Combobox,
   ComboboxChip,
   ComboboxChips,
   ComboboxChipsInput,
@@ -432,6 +435,7 @@ import type {
   Skeleton,
   Slider,
   Spinner,
+  SupportFab,
   Switch,
   Table,
   TableBody,
@@ -762,6 +766,14 @@ export const _test_ItemHeader: ItemHeaderBaseProps = {} as React.ComponentProps<
 export const _test_ItemMedia: ItemMediaBaseProps = {} as React.ComponentProps<typeof ItemMedia>;
 export const _test_ItemSeparator: ItemSeparatorBaseProps = {} as React.ComponentProps<typeof ItemSeparator>;
 export const _test_ItemTitle: ItemTitleBaseProps = {} as React.ComponentProps<typeof ItemTitle>;
+export const _test_SupportFab: SupportFabBaseProps = {} as Pick<
+  React.ComponentProps<typeof SupportFab>,
+  keyof SupportFabBaseProps
+>;
+export const _test_Combobox: ComboboxBaseProps = {} as Pick<
+  React.ComponentProps<typeof Combobox>,
+  keyof ComboboxBaseProps
+>;
 export const _test_ComboboxChip: ComboboxChipBaseProps = {} as React.ComponentProps<typeof ComboboxChip>;
 export const _test_ComboboxChips: ComboboxChipsBaseProps = {} as React.ComponentProps<typeof ComboboxChips>;
 export const _test_ComboboxChipsInput: ComboboxChipsInputBaseProps = {} as React.ComponentProps<

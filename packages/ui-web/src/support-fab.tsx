@@ -1,5 +1,6 @@
 'use client';
 
+import type { SupportFabBaseProps } from '@gv-tech/ui-core';
 import { Coffee, ExternalLink } from 'lucide-react';
 import * as React from 'react';
 
@@ -82,18 +83,9 @@ const useIsMobile = () => {
   return isMobile;
 };
 
-export interface SupportFabProps extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'onChange'> {
-  supportUrl?: string;
-  creatorId: string;
-  title?: string;
-  description?: string;
+export interface SupportFabProps
+  extends SupportFabBaseProps, Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'onChange'> {
   iframeTitle?: string;
-  open?: boolean;
-  defaultOpen?: boolean;
-  onOpenChange?: (open: boolean) => void;
-  positionClassName?: string;
-  buttonClassName?: string;
-  panelClassName?: string;
 }
 
 export function SupportFab({

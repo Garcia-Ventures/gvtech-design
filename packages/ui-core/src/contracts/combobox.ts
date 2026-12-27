@@ -1,3 +1,9 @@
+// Native selects strings. Web single selection also permits clearing and supplies event details.
+export interface ComboboxBaseProps<Value = string, Details extends unknown[] = []> {
+  value?: Value;
+  onValueChange?: (value: Value, ...details: Details) => void;
+}
+
 export interface ComboboxValueBaseProps {
   className?: string;
 }

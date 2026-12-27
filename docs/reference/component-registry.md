@@ -2,6 +2,8 @@
 
 > **Last verified:** 2026-12-26 with `bun run check:parity`. Regenerate the shadcn JSON with `bun run build:registry`, then update the marks below. Group notes: [Parity Matrix](./parity-matrix.md).
 
+Run `bun run check:contracts` after building ui-core and design-tokens to verify generated assignments and platform types. Test marks below cover colocated tests only.
+
 This document serves as the single source of truth for the implementation status of all components within the GV Tech Design System.
 
 > **Legend:** ✅ Exported implementation | ⏳ Planned, not exported | 🚫 Web-only, not exported | 🟢 Matching `<component>.test.tsx` file (native uses the react-native-web shim) | — No test file. `—` is not a pass. A green mark is not a device pass.

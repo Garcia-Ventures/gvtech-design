@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 
@@ -25,7 +26,13 @@ function extractExports(filePath: string): string[] {
   while ((match = regex.exec(content)) !== null) {
     const exportedItems = match[1]
       .split(',')
-      .map((s) => s.trim().split(/\s+as\s+/)[0])
+      .map(
+        (s) =>
+          s
+            .trim()
+            .split(/\s+as\s+/)
+            .at(-1) ?? '',
+      )
       .filter(Boolean);
     exportedItems.forEach((item) => exports.add(item));
   }
@@ -43,16 +50,22 @@ function generateTestFile(platform: 'web' | 'native', platformExports: string[])
   const tests: string[] = [];
 
   basePropsList.forEach((basePropName) => {
-    const componentName = basePropName.replace('BaseProps', '');
+    const componentName = basePropName === 'SonnerBaseProps' ? 'SonnerToaster' : basePropName.replace('BaseProps', '');
 
     if (platformExports.includes(componentName) && componentName !== 'FormControl') {
       imports.push(componentName);
       imports.push(basePropName);
 
-      // Pure TS assignment check
-      tests.push(
-        `export const _test_${componentName}: ${basePropName} = {} as React.ComponentProps<typeof ${componentName}>;`,
-      );
+      const webCombo = platform === 'web' && componentName === 'Combobox';
+      const contract = webCombo
+        ? "ComboboxBaseProps<string | null, [import('@base-ui/react').Combobox.Root.ChangeEventDetails]>"
+        : basePropName;
+      const props = `React.ComponentProps<typeof ${componentName}${webCombo ? '<string>' : ''}>`;
+      // Pick requires optional contract keys to exist too.
+      const actual = ['Combobox', 'SonnerToaster', 'SupportFab'].includes(componentName)
+        ? `Pick<${props}, keyof ${contract}>`
+        : props;
+      tests.push(`export const _test_${componentName}: ${contract} = {} as ${actual};`);
     }
   });
 
@@ -84,21 +97,25 @@ ${tests.join('\n')}
   return content;
 }
 
-const webTestContent = generateTestFile('web', webExports);
-fs.writeFileSync(webTestPath, webTestContent);
-console.log(`✅ Generated ${path.relative(rootDir, webTestPath)}`);
-
-const nativeTestContent = generateTestFile('native', nativeExports);
-fs.writeFileSync(nativeTestPath, nativeTestContent);
-console.log(`✅ Generated ${path.relative(rootDir, nativeTestPath)}`);
-
-// Format the generated files
-try {
-  const { execSync } = require('node:child_process');
-  execSync(`bunx oxfmt --write ${webTestPath} ${nativeTestPath}`, { stdio: 'ignore' });
-  console.log('✅ Formatted contract test files.');
-} catch {
-  // Ignore errors if oxfmt fails
+const checkOnly = process.argv.includes('--check');
+for (const [platform, exportsList, file] of [
+  ['web', webExports, webTestPath],
+  ['native', nativeExports, nativeTestPath],
+] as const) {
+  const formatted = execFileSync('bunx', ['oxfmt', '--stdin-filepath', file], {
+    input: generateTestFile(platform, exportsList),
+    encoding: 'utf8',
+  });
+  const relative = path.relative(rootDir, file);
+  if (checkOnly) {
+    if (!fs.existsSync(file) || fs.readFileSync(file, 'utf8') !== formatted) {
+      console.error(`${relative} is stale. Run bun run generate:contract-tests.`);
+      process.exitCode = 1;
+    }
+  } else {
+    fs.writeFileSync(file, formatted);
+    console.log(`Generated ${relative}`);
+  }
 }
 
 // Cleanup old/conflicting files if they exist
@@ -110,7 +127,7 @@ const filesToDelete = [
 ];
 
 filesToDelete.forEach((f) => {
-  if (fs.existsSync(f)) {
+  if (!checkOnly && fs.existsSync(f)) {
     fs.unlinkSync(f);
   }
 });

@@ -41,7 +41,9 @@ bun run check:parity
 bun run validate
 ```
 
-The parity audit checks component families against public barrel exports, shared contract files, the registry and the matrix. It flags new gaps in primary component assignments in `__contracts.ts` and playground route tabs. Review reported exceptions before adding one. ThemeProvider and Toaster are hosts without dedicated tabs. SupportFab lacks a shared contract. Combobox and Sonner also lack matching primary assignments.
+The parity audit checks component families against public barrel exports, shared contract files, the registry and the matrix. It flags new gaps in primary component assignments in `__contracts.ts` and playground route tabs. Review reported exceptions before adding one. ThemeProvider and Toaster are hosts without dedicated tabs. Combobox, SupportFab and Sonner checks require every shared prop key, including optional keys. Web Sonner uses the public alias `SonnerToaster`.
+
+CI builds ui-core and design-tokens before running `bun run check:contracts`. This compares both assignment files with freshly generated output in memory, runs the parity audit and typechecks both packages. If assignments are stale, run `bun run generate:contract-tests` and review the diff.
 
 Missing colocated tests are reported. A stale test mark fails CI. The audit checks file presence and declarations only. Run the tests separately and review behavior on each platform.
 

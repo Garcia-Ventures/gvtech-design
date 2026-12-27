@@ -412,8 +412,12 @@ export type {
   ItemVariant,
 } from './contracts/item';
 
+// Support FAB
+export type { SupportFabBaseProps } from './contracts/support-fab';
+
 // Combobox
 export type {
+  ComboboxBaseProps,
   ComboboxChipBaseProps,
   ComboboxChipsBaseProps,
   ComboboxChipsInputBaseProps,

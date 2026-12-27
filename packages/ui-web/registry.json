@@ -678,7 +678,7 @@
     {
       "name": "support-fab",
       "type": "registry:ui",
-      "dependencies": ["lucide-react"],
+      "dependencies": ["@gv-tech/ui-core", "lucide-react"],
       "registryDependencies": ["button", "dialog", "drawer"],
       "files": [
         {

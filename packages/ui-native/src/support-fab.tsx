@@ -1,5 +1,6 @@
 'use client';
 
+import type { SupportFabBaseProps } from '@gv-tech/ui-core';
 import { Coffee, ExternalLink } from 'lucide-react-native';
 import * as React from 'react';
 import { Linking, View } from 'react-native';
@@ -44,18 +45,8 @@ const buildPageUrl = (supportUrl: string, creatorId: string) => {
   return `${base}/${creator}`;
 };
 
-export interface SupportFabProps extends Omit<React.ComponentPropsWithoutRef<typeof Button>, 'onPress'> {
-  supportUrl?: string;
-  creatorId: string;
-  title?: string;
-  description?: string;
-  open?: boolean;
-  defaultOpen?: boolean;
-  onOpenChange?: (open: boolean) => void;
-  positionClassName?: string;
-  buttonClassName?: string;
-  panelClassName?: string;
-}
+export interface SupportFabProps
+  extends SupportFabBaseProps, Omit<React.ComponentPropsWithoutRef<typeof Button>, 'onPress'> {}
 
 export function SupportFab({
   supportUrl = DEFAULT_SUPPORT_URL,

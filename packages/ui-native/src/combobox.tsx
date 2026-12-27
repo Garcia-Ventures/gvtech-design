@@ -1,4 +1,5 @@
 import type {
+  ComboboxBaseProps,
   ComboboxChipBaseProps,
   ComboboxChipsBaseProps,
   ComboboxChipsInputBaseProps,
@@ -42,10 +43,7 @@ function useCombobox() {
   return context;
 }
 
-export interface ComboboxProps extends React.ComponentProps<typeof View> {
-  value?: string;
-  onValueChange?: (value: string) => void;
-}
+export interface ComboboxProps extends React.ComponentProps<typeof View>, ComboboxBaseProps {}
 
 function Combobox({ className, value: controlledValue, onValueChange, ...props }: ComboboxProps) {
   const [open, setOpen] = React.useState(false);

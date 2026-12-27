@@ -10,7 +10,7 @@
 | Button        | ✅  |   ✅   | Pressable + all variants; `onPress` replaces `onClick`               |
 | Button Group  | ✅  |   ✅   | Orientation and separator match. Joined corner radii stay on the web |
 | Checkbox      | ✅  |   ✅   | `@rn-primitives/checkbox`; size/stroke differ                        |
-| Combobox      | ✅  |   ✅   | Modal + embedded search + FlatList                                   |
+| Combobox      | ✅  |   ✅   | Native selects strings. Web single selection can clear to null       |
 | Field         | ✅  |   ✅   | Field labels, descriptions and errors                                |
 | Form          | ✅  |   ✅   | react-hook-form; web-first pattern                                   |
 | Input         | ✅  |   ✅   | RN `TextInput`; `onChangeText`, not `onChange`                       |
@@ -100,7 +100,7 @@
 | Scroll To Top  | ✅  |   ✅   | Native exposes a ScrollToTopHandle                                              |
 | Separator      | ✅  |   ✅   | `@rn-primitives/separator`                                                      |
 | Sidebar        | ✅  |   ⏳   | Planned. Not exported. Use a fixed layout, or `Drawer` for an edge panel        |
-| Support FAB    | ✅  |   ✅   | SupportFab uses platform-specific button props                                  |
+| Support FAB    | ✅  |   ✅   | Shared SupportFabBaseProps with platform button props and web-only iframeTitle  |
 | Theme Provider | ✅  |   ✅   | ThemeProvider and useTheme                                                      |
 | Theme Toggle   | ✅  |   ✅   | Light, dark and system. Native icons use the foreground token                   |
 

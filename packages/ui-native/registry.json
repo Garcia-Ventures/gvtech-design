@@ -573,7 +573,7 @@
     {
       "name": "support-fab",
       "type": "registry:ui",
-      "dependencies": ["lucide-react-native"],
+      "dependencies": ["@gv-tech/ui-core", "lucide-react-native"],
       "registryDependencies": ["button", "dialog", "text"],
       "files": [
         {
