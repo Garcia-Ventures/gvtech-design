@@ -102,6 +102,9 @@ jobs:
             ${{ runner.os }}-nx-24-${{ hashFiles('bun.lock') }}-
             ${{ runner.os }}-nx-24-
 
+      - name: Audit React and React Native parity
+        run: bun run check:parity
+
       - name: Build Library
         run: bun run build
 

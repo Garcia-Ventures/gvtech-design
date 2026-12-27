@@ -46,6 +46,7 @@
     "check:consumer": "bun scripts/check-consumer.ts",
     "check:expo": "bun scripts/check-expo.ts",
     "check:next": "bun scripts/check-next.ts",
+    "check:parity": "bun scripts/check-parity.ts",
     "check:registry": "bun scripts/check-registry.ts",
     "clean": "rm -rf .nx .next .expo .turbo dist dist-site *.tsbuildinfo .eslintcache",
     "dev": "bun --filter playground-web dev",

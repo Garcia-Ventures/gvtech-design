@@ -37,8 +37,13 @@ That script is `shadcn add --all --overwrite --yes` inside `packages/ui-web`. Pr
 
 ```bash
 bun run generate:contract-tests
+bun run check:parity
 bun run validate
 ```
+
+The parity audit checks component families against public barrel exports, shared contract files, the registry and the matrix. It flags new gaps in primary component assignments in `__contracts.ts` and playground route tabs. Review reported exceptions before adding one. ThemeProvider and Toaster are hosts without dedicated tabs. SupportFab lacks a shared contract. Combobox and Sonner also lack matching primary assignments.
+
+Missing colocated tests are reported. A stale test mark fails CI. The audit checks file presence and declarations only. Run the tests separately and review behavior on each platform.
 
 When the public component set changed, also run `bun run build:registry` and update [Component Registry](../reference/component-registry.md), the parity matrix, and the divergence registry together. The registry how-to is [Update the component registry](./update-registry.md).
 

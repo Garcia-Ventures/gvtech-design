@@ -1,6 +1,6 @@
 # Reference: Platform Parity Matrix
 
-> Facts only. Last verified: 2026-11-28 against `packages/ui-native/src` and `packages/ui-native/src/index.ts`.
+> Facts only. Last verified: 2026-12-26 with `bun run check:parity`.
 > Legend: ✅ Exported implementation | ⏳ Planned, contract stays in `ui-core`, not exported from `@gv-tech/ui-native` | 🚫 Web-only, not exported. Use the substitute in the notes.
 
 ## Forms
@@ -11,8 +11,10 @@
 | Button Group  | ✅  |   ✅   | Orientation and separator match. Joined corner radii stay on the web |
 | Checkbox      | ✅  |   ✅   | `@rn-primitives/checkbox`; size/stroke differ                        |
 | Combobox      | ✅  |   ✅   | Modal + embedded search + FlatList                                   |
+| Field         | ✅  |   ✅   | Field labels, descriptions and errors                                |
 | Form          | ✅  |   ✅   | react-hook-form; web-first pattern                                   |
 | Input         | ✅  |   ✅   | RN `TextInput`; `onChangeText`, not `onChange`                       |
+| Input Group   | ✅  |   ✅   | Groups an input or textarea with addons                              |
 | Input OTP     | ✅  |   ⏳   | Planned. Not exported. Use `Input` for a one-time code               |
 | Label         | ✅  |   ✅   | `nativeID` + `onPress`, not `htmlFor`                                |
 | Radio Group   | ✅  |   ✅   | `@rn-primitives/radio-group`                                         |
@@ -37,6 +39,9 @@
 | Carousel    | ✅  |   ✅   | Paging via `ScrollView`                                                  |
 | Chart       | ✅  |   🚫   | Web-only. Recharts measures the DOM. No native port until a product asks |
 | Collapsible | ✅  |   ✅   | `@rn-primitives/collapsible`                                             |
+| Empty State | ✅  |   ✅   | Use the Empty component family                                           |
+| Item        | ✅  |   ✅   | Compound item with media and content                                     |
+| Kbd         | ✅  |   ✅   | Visual key labels                                                        |
 | Skeleton    | ✅  |   ✅   | Reanimated pulse vs CSS animation                                        |
 | Table       | ✅  |   ✅   | View/Text rows; no HTML table                                            |
 | Text        | ✅  |   ✅   | Shared `variant` scale                                                   |
@@ -52,23 +57,26 @@
 | Progress     | ✅  |   ✅   | View-based bar                                  |
 | Sheet        | ✅  |   ✅   | SlideInRight/Left; `side` supported             |
 | Sonner       | ✅  |   🚫   | Web-only. Not exported. Use `Toast` on native   |
+| Spinner      | ✅  |   ✅   | Loading indicator                               |
 | Toast        | ✅  |   ✅   | 5s default, configurable duration               |
+| Toaster      | ✅  |   ✅   | Host for Toast notifications                    |
 | Tooltip      | ✅  |   ✅   | `@rn-primitives/tooltip` + FadeIn/Out           |
 
 ## Navigation
 
-| Component       | Web | Native | Notes                                                                 |
-| :-------------- | :-: | :----: | :-------------------------------------------------------------------- |
-| Breadcrumb      | ✅  |   ✅   | View/Text links                                                       |
-| Command         | ✅  |   🚫   | Web-only. Not exported. Use `Search` on native                        |
-| Context Menu    | ✅  |   ✅   | `@rn-primitives/context-menu`                                         |
-| Drawer          | ✅  |   ✅   | `@rn-primitives/dialog` + SlideInDown                                 |
-| Dropdown Menu   | ✅  |   ✅   | `@rn-primitives/dropdown-menu`. `left` and `right` render as `bottom` |
-| Menubar         | ✅  |   ✅   | `@rn-primitives/menubar`                                              |
-| Navigation Menu | ✅  |   ✅   | `@rn-primitives/navigation-menu`                                      |
-| Pagination      | ✅  |   ✅   | Button-based controls                                                 |
-| Search          | ✅  |   ✅   | Command palette pattern                                               |
-| Tabs            | ✅  |   ✅   | `@rn-primitives/tabs` + TextClassContext                              |
+| Component         | Web | Native | Notes                                                                 |
+| :---------------- | :-: | :----: | :-------------------------------------------------------------------- |
+| Breadcrumb        | ✅  |   ✅   | View/Text links                                                       |
+| Command           | ✅  |   🚫   | Web-only. Not exported. Use `Search` on native                        |
+| Context Menu      | ✅  |   ✅   | `@rn-primitives/context-menu`                                         |
+| Drawer            | ✅  |   ✅   | `@rn-primitives/dialog` + SlideInDown                                 |
+| Dropdown Menu     | ✅  |   ✅   | `@rn-primitives/dropdown-menu`. `left` and `right` render as `bottom` |
+| Menubar           | ✅  |   ✅   | `@rn-primitives/menubar`                                              |
+| Navigation Menu   | ✅  |   ✅   | `@rn-primitives/navigation-menu`                                      |
+| Pagination        | ✅  |   ✅   | Button-based controls                                                 |
+| Search            | ✅  |   ✅   | Command palette pattern                                               |
+| Table Of Contents | ✅  |   ✅   | Supports an explicit activeId                                         |
+| Tabs              | ✅  |   ✅   | `@rn-primitives/tabs` + TextClassContext                              |
 
 ## Messaging (web-first, landed 2026-09-17)
 
@@ -83,13 +91,17 @@
 
 ## Layout / Utilities
 
-| Component    | Web | Native | Notes                                                                           |
-| :----------- | :-: | :----: | :------------------------------------------------------------------------------ |
-| Aspect Ratio | ✅  |   ✅   | `@rn-primitives/aspect-ratio`                                                   |
-| Resizable    | ✅  |   🚫   | Web-only. Not exported. Use a fixed layout on native                            |
-| Scroll Area  | ✅  |   ✅   | Exported `ScrollView` wrapper. Platform indicators. `ScrollBar` renders nothing |
-| Separator    | ✅  |   ✅   | `@rn-primitives/separator`                                                      |
-| Sidebar      | ✅  |   ⏳   | Planned. Not exported. Use a fixed layout, or `Drawer` for an edge panel        |
-| Theme Toggle | ✅  |   ✅   | Light, dark and system. Native icons use the foreground token                   |
+| Component      | Web | Native | Notes                                                                           |
+| :------------- | :-: | :----: | :------------------------------------------------------------------------------ |
+| Aspect Ratio   | ✅  |   ✅   | `@rn-primitives/aspect-ratio`                                                   |
+| Direction      | ✅  |   ✅   | DirectionProvider and useDirection                                              |
+| Resizable      | ✅  |   🚫   | Web-only. Not exported. Use a fixed layout on native                            |
+| Scroll Area    | ✅  |   ✅   | Exported `ScrollView` wrapper. Platform indicators. `ScrollBar` renders nothing |
+| Scroll To Top  | ✅  |   ✅   | Native exposes a ScrollToTopHandle                                              |
+| Separator      | ✅  |   ✅   | `@rn-primitives/separator`                                                      |
+| Sidebar        | ✅  |   ⏳   | Planned. Not exported. Use a fixed layout, or `Drawer` for an edge panel        |
+| Support FAB    | ✅  |   ✅   | SupportFab uses platform-specific button props                                  |
+| Theme Provider | ✅  |   ✅   | ThemeProvider and useTheme                                                      |
+| Theme Toggle   | ✅  |   ✅   | Light, dark and system. Native icons use the foreground token                   |
 
 See also: [Component Registry](./component-registry.md) (per-component test status), [Divergence Registry](./divergence-registry.md) (intent behind differences).

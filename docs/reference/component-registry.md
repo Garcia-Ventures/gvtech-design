@@ -1,10 +1,10 @@
 # Component Registry
 
-> **Last verified:** 2026-11-28 against `packages/ui-native/src/index.ts` and `packages/ui-native/src/*.test.tsx`. Regenerate the shadcn JSON with `bun run build:registry`, then update the marks below. Group notes: [Parity Matrix](./parity-matrix.md).
+> **Last verified:** 2026-12-26 with `bun run check:parity`. Regenerate the shadcn JSON with `bun run build:registry`, then update the marks below. Group notes: [Parity Matrix](./parity-matrix.md).
 
 This document serves as the single source of truth for the implementation status of all components within the GV Tech Design System.
 
-> **Legend:** ✅ Exported implementation | ⏳ Planned, not exported | 🚫 Web-only, not exported | 🟢 Vitest file on the react-native-web shim | — No test file. `—` is not a pass. A green mark is not a device pass.
+> **Legend:** ✅ Exported implementation | ⏳ Planned, not exported | 🚫 Web-only, not exported | 🟢 Matching `<component>.test.tsx` file (native uses the react-native-web shim) | — No test file. `—` is not a pass. A green mark is not a device pass.
 
 | Component             | Web Implementation | Native Implementation | Web Tests | Native Tests |
 | :-------------------- | :----------------: | :-------------------: | :-------: | :----------: |
@@ -15,38 +15,38 @@ This document serves as the single source of truth for the implementation status
 | **Attachment**        |         ✅         |          ⏳           |    🟢     |      —       |
 | **Avatar**            |         ✅         |          ✅           |    🟢     |      🟢      |
 | **Badge**             |         ✅         |          ✅           |    🟢     |      🟢      |
-| **Breadcrumb**        |         ✅         |          ✅           |    🟢     |      🟢      |
+| **Breadcrumb**        |         ✅         |          ✅           |     —     |      🟢      |
 | **Bubble**            |         ✅         |          ⏳           |    🟢     |      —       |
 | **Button**            |         ✅         |          ✅           |    🟢     |      🟢      |
-| **Button Group**      |         ✅         |          ✅           |    🟢     |      🟢      |
+| **Button Group**      |         ✅         |          ✅           |     —     |      🟢      |
 | **Calendar**          |         ✅         |          ✅           |    🟢     |      🟢      |
 | **Card**              |         ✅         |          ✅           |    🟢     |      🟢      |
 | **Carousel**          |         ✅         |          ✅           |    🟢     |      🟢      |
 | **Chart**             |         ✅         |          🚫           |    🟢     |      —       |
 | **Checkbox**          |         ✅         |          ✅           |    🟢     |      🟢      |
 | **Collapsible**       |         ✅         |          ✅           |    🟢     |      🟢      |
-| **Combobox**          |         ✅         |          ✅           |    🟢     |      🟢      |
+| **Combobox**          |         ✅         |          ✅           |     —     |      🟢      |
 | **Command**           |         ✅         |          🚫           |    🟢     |      —       |
 | **Context Menu**      |         ✅         |          ✅           |    🟢     |      🟢      |
 | **Dialog**            |         ✅         |          ✅           |    🟢     |      🟢      |
-| **Direction**         |         ✅         |          ✅           |    🟢     |      🟢      |
+| **Direction**         |         ✅         |          ✅           |     —     |      🟢      |
 | **Drawer**            |         ✅         |          ✅           |    🟢     |      🟢      |
 | **Dropdown Menu**     |         ✅         |          ✅           |    🟢     |      🟢      |
-| **Empty State**       |         ✅         |          ✅           |    🟢     |      🟢      |
-| **Field**             |         ✅         |          ✅           |    🟢     |      🟢      |
+| **Empty State**       |         ✅         |          ✅           |     —     |      🟢      |
+| **Field**             |         ✅         |          ✅           |     —     |      🟢      |
 | **Form**              |         ✅         |          ✅           |    🟢     |      🟢      |
 | **Hover Card**        |         ✅         |          ✅           |    🟢     |      🟢      |
 | **Input**             |         ✅         |          ✅           |    🟢     |      🟢      |
-| **Input Group**       |         ✅         |          ✅           |    🟢     |      🟢      |
-| **Input OTP**         |         ✅         |          ⏳           |    🟢     |      —       |
-| **Item**              |         ✅         |          ✅           |    🟢     |      🟢      |
-| **Kbd**               |         ✅         |          ✅           |    🟢     |      🟢      |
+| **Input Group**       |         ✅         |          ✅           |     —     |      🟢      |
+| **Input OTP**         |         ✅         |          ⏳           |     —     |      —       |
+| **Item**              |         ✅         |          ✅           |     —     |      🟢      |
+| **Kbd**               |         ✅         |          ✅           |     —     |      🟢      |
 | **Label**             |         ✅         |          ✅           |    🟢     |      🟢      |
 | **Marker**            |         ✅         |          ⏳           |    🟢     |      —       |
 | **Message**           |         ✅         |          ⏳           |    🟢     |      —       |
 | **Message Scroller**  |         ✅         |          ⏳           |    🟢     |      —       |
 | **Menubar**           |         ✅         |          ✅           |    🟢     |      🟢      |
-| **Native Select**     |         ✅         |          ⏳           |    🟢     |      —       |
+| **Native Select**     |         ✅         |          ⏳           |     —     |      —       |
 | **Navigation Menu**   |         ✅         |          ✅           |    🟢     |      🟢      |
 | **Pagination**        |         ✅         |          ✅           |    🟢     |      🟢      |
 | **Popover**           |         ✅         |          ✅           |    🟢     |      🟢      |
@@ -60,11 +60,11 @@ This document serves as the single source of truth for the implementation status
 | **Select**            |         ✅         |          ✅           |    🟢     |      🟢      |
 | **Separator**         |         ✅         |          ✅           |    🟢     |      🟢      |
 | **Sheet**             |         ✅         |          ✅           |    🟢     |      🟢      |
-| **Sidebar**           |         ✅         |          ⏳           |    🟢     |      —       |
+| **Sidebar**           |         ✅         |          ⏳           |     —     |      —       |
 | **Skeleton**          |         ✅         |          ✅           |    🟢     |      🟢      |
 | **Slider**            |         ✅         |          ✅           |    🟢     |      🟢      |
 | **Sonner**            |         ✅         |          🚫           |    🟢     |      —       |
-| **Spinner**           |         ✅         |          ✅           |    🟢     |      🟢      |
+| **Spinner**           |         ✅         |          ✅           |     —     |      🟢      |
 | **Support FAB**       |         ✅         |          ✅           |    🟢     |      🟢      |
 | **Switch**            |         ✅         |          ✅           |    🟢     |      🟢      |
 | **Table**             |         ✅         |          ✅           |    🟢     |      🟢      |
@@ -72,11 +72,13 @@ This document serves as the single source of truth for the implementation status
 | **Tabs**              |         ✅         |          ✅           |    🟢     |      🟢      |
 | **Text**              |         ✅         |          ✅           |    🟢     |      🟢      |
 | **Textarea**          |         ✅         |          ✅           |    🟢     |      🟢      |
+| **Theme Provider**    |         ✅         |          ✅           |    🟢     |      —       |
 | **Theme Toggle**      |         ✅         |          ✅           |    🟢     |      🟢      |
 | **Toast**             |         ✅         |          ✅           |    🟢     |      🟢      |
+| **Toaster**           |         ✅         |          ✅           |     —     |      —       |
 | **Toggle**            |         ✅         |          ✅           |    🟢     |      🟢      |
 | **Toggle Group**      |         ✅         |          ✅           |    🟢     |      🟢      |
-| **Tooltip**           |         ✅         |          ✅           |    🟢     |      🟢      |
+| **Tooltip**           |         ✅         |          ✅           |     —     |      🟢      |
 
 ### Native Dialog
 
