@@ -18,9 +18,9 @@ Both platforms support `variant`, `size` and `disabled`. Use `onClick` on web an
 
 [Contract](../../packages/ui-core/src/contracts/input.ts) · [React examples](../../apps/playground-web/src/pages/web/InputDocs.tsx) · [Native example](../../apps/playground-web/src/pages/native/examples/InputExample.tsx)
 
-Use a string for controlled text. On web, read `event.currentTarget.value` in `onChange` and connect the label with `htmlFor` and `id`. On native, pass the setter to `onChangeText` and provide a visible label and `accessibilityLabel`. Use [editable={false}](../../apps/playground-web/src/pages/native/examples/ReadOnlyInput.tsx) to prevent editing. The native wrapper does not translate `disabled` into `editable`.
+Use a string for controlled text. On web, read `event.currentTarget.value` in `onChange` and connect the label with `htmlFor` and `id`. On native, pass the setter to `onChangeText` and provide a visible label and `accessibilityLabel`. Use [editable={false}](../../apps/playground-web/src/pages/native/examples/ReadOnlyInput.tsx) to prevent editing. Use `disabled` when the field is unavailable. On native it prevents editing even with `editable={true}` or `readOnly={false}` and sets the disabled accessibility state. A read-only field can still be available for reading and selection.
 
-[Web tests](../../packages/ui-web/src/input.test.tsx) cover typing, disabled state and refs. [Native tests](../../packages/ui-native/src/input.test.tsx) check text changes and read-only behavior through the shim.
+[Web tests](../../packages/ui-web/src/input.test.tsx) cover typing, disabled state and refs. [Native tests](../../packages/ui-native/src/input.test.tsx) check text changes, read-only behavior and disabling and re-enabling the field through the shim.
 
 ## Select
 

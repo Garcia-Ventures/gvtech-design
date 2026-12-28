@@ -58,3 +58,18 @@ it('retains edits across cancel and failure, and blocks duplicate saves', async 
   pending.resolve();
   expect(await screen.findByText('Changes saved.')).toBeVisible();
 });
+
+it('keeps the name error until the name contains non-whitespace text', async () => {
+  const user = userEvent.setup();
+  render(<WebSettings save={vi.fn<SaveSettings>()} />);
+  const name = screen.getByRole('textbox');
+  await user.click(screen.getByRole('button', { name: 'Review changes' }));
+  await user.click(screen.getByRole('combobox'));
+  await user.click(screen.getByRole('option', { name: 'Monthly' }));
+  await user.type(name, ' ');
+  expect(name).toHaveAttribute('aria-invalid', 'true');
+  expect(name).toHaveAccessibleDescription(/Enter a display name/);
+  await user.type(name, 'A');
+  expect(name).toHaveAttribute('aria-invalid', 'false');
+  expect(name).not.toHaveAccessibleDescription(/Enter a display name/);
+});

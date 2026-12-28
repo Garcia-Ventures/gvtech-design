@@ -46,6 +46,6 @@ Keep the frequency controlled when showing it in the confirmation. For a standal
 
 For manual native verification, record the device, OS and result for each check.
 
-- Submit a blank name. Check that the error is announced and the keyboard leaves the field visible.
+- Submit a blank name. Check that the error is announced and the keyboard leaves the field visible. Change only the frequency and confirm that the error stays visible until you enter a nonblank name.
 - Enter a name, choose Monthly and open the review. Dismiss it with Cancel or Android Back. Check that the draft remains and focus returns to the trigger.
 - Confirm once with large text and reduced motion enabled. Check that the controls remain reachable and that VoiceOver or TalkBack announces the result.

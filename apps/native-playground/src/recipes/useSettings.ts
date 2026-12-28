@@ -54,14 +54,16 @@ export default function useSettings(save: SaveSettings) {
     reviewing: status === 'review',
     summary: `${trimmed} will receive the ${schedule.label.toLowerCase()} digest.`,
     changeName(value: string) {
+      if (pending.current) return;
       setName(value);
-      setStatus('editing');
+      if (status !== 'invalid' || value.trim()) setStatus('editing');
     },
     changeSchedule(value: string | undefined) {
+      if (pending.current) return;
       const next = schedules.find((item) => item.value === value);
       if (next) {
         setSchedule(next);
-        setStatus('editing');
+        if (status !== 'invalid') setStatus('editing');
       }
     },
   };

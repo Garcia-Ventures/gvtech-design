@@ -13,7 +13,7 @@
 | Combobox      | ✅  |   ✅   | Native selects strings. Web single selection can clear to null       |
 | Field         | ✅  |   ✅   | Field labels, descriptions and errors                                |
 | Form          | ✅  |   ✅   | react-hook-form; web-first pattern                                   |
-| Input         | ✅  |   ✅   | RN `TextInput`; `onChangeText`, not `onChange`                       |
+| Input         | ✅  |   ✅   | `onChangeText` receives text. Both platforms honor `disabled`        |
 | Input Group   | ✅  |   ✅   | Groups an input or textarea with addons                              |
 | Input OTP     | ✅  |   ⏳   | Planned. Not exported. Use `Input` for a one-time code               |
 | Label         | ✅  |   ✅   | `nativeID` + `onPress`, not `htmlFor`                                |

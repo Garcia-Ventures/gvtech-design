@@ -15,13 +15,17 @@ import {
   Text,
 } from '@gv-tech/ui-native';
 import * as React from 'react';
-import { Keyboard, type TextInput, View } from 'react-native';
+import { AccessibilityInfo, Keyboard, Platform, type TextInput, View } from 'react-native';
 
 import useSettings, { type SaveSettings, schedules } from './useSettings';
 
 export default function NativeSettings({ save }: { save: SaveSettings }) {
   const form = useSettings(save);
   const input = React.useRef<TextInput>(null);
+  React.useEffect(() => {
+    if (Platform.OS === 'ios' && form.message) AccessibilityInfo.announceForAccessibility(form.message);
+  }, [form.message]);
+
   function review(open: boolean) {
     form.review(open);
     if (open && !form.name.trim()) input.current?.focus();
@@ -34,7 +38,7 @@ export default function NativeSettings({ save }: { save: SaveSettings }) {
       <Input
         ref={input}
         accessibilityLabel="Display name"
-        accessibilityHint="Shown in the digest greeting."
+        accessibilityHint={form.invalid ? form.message : 'Shown in the digest greeting.'}
         value={form.name}
         editable={!form.saving}
         onChangeText={form.changeName}
@@ -42,7 +46,7 @@ export default function NativeSettings({ save }: { save: SaveSettings }) {
       />
       <Text variant="caption">Shown in the digest greeting.</Text>
       {form.invalid && (
-        <Text accessibilityRole="alert" className="text-destructive">
+        <Text accessibilityRole="alert" accessibilityLiveRegion="assertive" className="text-destructive">
           {form.message}
         </Text>
       )}

@@ -12,7 +12,7 @@ export function InputDocs() {
         platform="native"
         imports="Input"
         usage={
-          'onChangeText receives the string directly. Use editable={false} to prevent edits. The wrapper forwards disabled without converting it to editable.'
+          'onChangeText receives the string directly. Use editable={false} to prevent edits. Use disabled to block editing and mark the field unavailable to assistive technology.'
         }
         accessibility={
           'Keep a visible label and give the field an accessibilityLabel. A placeholder disappears while typing.'
@@ -47,6 +47,11 @@ export function InputDocs() {
               name: 'placeholder',
               type: 'string',
               description: 'The placeholder text.',
+            },
+            {
+              name: 'disabled',
+              type: 'boolean',
+              description: 'Prevents editing even when editable is true or readOnly is false.',
             },
             {
               name: 'editable',

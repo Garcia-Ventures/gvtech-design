@@ -2,7 +2,7 @@
 
 > **Last verified:** 2026-12-26 with `bun run check:parity`. Regenerate the shadcn JSON with `bun run build:registry`, then update the marks below. Group notes: [Parity Matrix](./parity-matrix.md).
 
-See [Button, Input, Select and Dialog](./component-guides.md) for platform usage and test coverage.
+See [Button, Input, Select and Dialog](./component-guides.md) for platform usage and test coverage, including [disabled and read-only inputs](./component-guides.md#input).
 
 Run `bun run check:contracts` after building ui-core and design-tokens to verify generated assignments and platform types. Test marks below cover colocated tests only.
 
