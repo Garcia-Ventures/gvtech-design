@@ -1,3 +1,7 @@
+## 2.32.0 (2026-12-28)
+
+No changes for this project
+
 ## 2.31.2 (2026-12-25)
 
 No changes for this project

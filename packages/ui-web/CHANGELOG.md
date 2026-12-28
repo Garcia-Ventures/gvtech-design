@@ -1,3 +1,14 @@
+## 2.32.0 (2026-12-28)
+
+### 🚀 Features
+
+- **contracts:** enforce shared component contracts across React and React Native ([a991af3](https://github.com/Garcia-Ventures/gvtech-design/commit/a991af3))
+- add registry validation scripts and CI checks for component manifests ([35940a2](https://github.com/Garcia-Ventures/gvtech-design/commit/35940a2))
+
+### ❤️ Thank You
+
+- Eric N. Garcia @eng618
+
 ## 2.31.2 (2026-12-25)
 
 No changes for this project

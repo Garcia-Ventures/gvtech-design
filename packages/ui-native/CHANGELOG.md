@@ -1,3 +1,20 @@
+## 2.32.0 (2026-12-28)
+
+### 🚀 Features
+
+- **contracts:** enforce shared component contracts across React and React Native ([a991af3](https://github.com/Garcia-Ventures/gvtech-design/commit/a991af3))
+- add registry validation scripts and CI checks for component manifests ([35940a2](https://github.com/Garcia-Ventures/gvtech-design/commit/35940a2))
+
+### 🩹 Fixes
+
+- **a11y:** align disabled input behavior and form feedback across platforms ([b82a458](https://github.com/Garcia-Ventures/gvtech-design/commit/b82a458))
+- **ui-native:** restore dialog triggers and improve overlay accessibility ([188cf36](https://github.com/Garcia-Ventures/gvtech-design/commit/188cf36))
+- **ui-native:** resolve peer dependency conflicts and validate packed consumers ([ea37438](https://github.com/Garcia-Ventures/gvtech-design/commit/ea37438))
+
+### ❤️ Thank You
+
+- Eric N. Garcia @eng618
+
 ## 2.31.2 (2026-12-25)
 
 ### 🚀 Features
