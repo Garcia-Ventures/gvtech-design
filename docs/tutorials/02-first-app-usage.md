@@ -2,7 +2,7 @@
 
 > Learning-oriented. Pick one install path, then render a Button on that platform's tokens.
 
-`@gv-tech/ui-web`, `@gv-tech/ui-native`, `@gv-tech/design-tokens`, and `@gv-tech/ui-core` release together. Install them from the same release. The package floor is `^2.29.4`.
+`@gv-tech/ui-web`, `@gv-tech/ui-native`, `@gv-tech/design-tokens`, and `@gv-tech/ui-core` release together. Install them from the same release.
 
 ## Pick a path
 
@@ -20,6 +20,8 @@ Follow one row. The meta package is the web bundle. It is not a shortcut around 
 ```bash
 bun add @gv-tech/ui-web @gv-tech/design-tokens next-themes
 ```
+
+This assumes Tailwind v4 is configured. In a new Next.js app, run `bun add -d tailwindcss@4 @tailwindcss/postcss@4 postcss` and use the [PostCSS config](../../scripts/fixtures/next/postcss.config.mjs) at the app root.
 
 In the global stylesheet, import tokens before Tailwind. Dark mode is in [Use Tokens](../how-to/use-tokens-tailwind-v4.md).
 
@@ -40,35 +42,28 @@ export function App() {
 }
 ```
 
+For Next.js App Router, try the [root layout](../../scripts/fixtures/next/app/layout.jsx) and [client page](../../scripts/fixtures/next/app/page.jsx). Both buttons should be styled. Switch theme should update the page background.
+
 `@gv-tech/design-system` exports the same web components. Use it when one package is worth the wider install. Use the same imports and change the scan path to `../node_modules/@gv-tech/design-system/dist/**/*.mjs`.
 
 ## Web — own the source
 
 ```bash
-npx shadcn@latest add "https://github.com/Garcia-Ventures/gvtech-design/tree/main/packages/ui-web"
+bun add @gv-tech/design-tokens
+bunx shadcn@latest add "https://design.gventureshq.com/registry/button.json"
 ```
 
-That copies component source into the app. Keep the `theme.css` import above. Registry JSON is built by `bun run build:registry`.
+In a configured shadcn app this copies Button. Import it from your local UI directory. Keep the `theme.css` import above. Registry JSON is built by `bun run build:registry`.
 
-The matching `packages/ui-native` URL copies source only. It does not configure Metro, Babel, NativeWind, or tokens. The supported native install is the published package and the setup how-to.
+The native registry provides source only. It does not configure Metro, Babel, NativeWind, or tokens. The supported native install is the published package and the setup how-to.
 
 ## Native — published build
 
-```bash
-bun add @gv-tech/ui-native @gv-tech/design-tokens nativewind@5.0.0-rc.1 react-native-css@3.1.0-rc.1
-```
+Follow [Set up React Native](../how-to/setup-react-native.md) for the complete Expo installation, dependency pins, CSS, Metro and Babel. Use the [example app](../../scripts/fixtures/expo/src/App.tsx) with its [dialog](../../scripts/fixtures/expo/src/DialogExample.tsx). Put both files beside `src/global.css`.
 
-Finish Metro, Babel, `native.css`, and `ThemeProvider` in [Set up React Native](../how-to/setup-react-native.md). A Button import on its own does not paint the forest primary.
+Press **Switch theme** and check that both the label and colors change. Press **Open dialog**, then **Done**. Native buttons use `onPress`.
 
-```tsx
-import { Button, Text } from '@gv-tech/ui-native';
-
-<Button onPress={() => {}}>
-  <Text>Tap me</Text>
-</Button>;
-```
-
-`onPress`, not `onClick`. The rest of the platform map is in the [Divergence Registry](../reference/divergence-registry.md).
+If either check fails, [match the symptom to a setup step](../how-to/troubleshoot-common.md).
 
 ## Check support before you build
 

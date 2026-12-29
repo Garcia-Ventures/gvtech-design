@@ -5,6 +5,17 @@ import type { ReactNode } from 'react';
 import { CodeBlock } from '@/components/docs/CodeBlock';
 import { usePackageManager, type PackageManager } from '@/hooks/usePackageManager';
 
+import babelConfig from '../../../../../scripts/fixtures/expo/babel.config.js?raw';
+// oxlint-disable-next-line import/default -- Vite exports the raw entry file as a string.
+import entry from '../../../../../scripts/fixtures/expo/index.js?raw';
+import metroConfig from '../../../../../scripts/fixtures/expo/metro.config.js?raw';
+import types from '../../../../../scripts/fixtures/expo/nativewind-env.d.ts?raw';
+import postcss from '../../../../../scripts/fixtures/expo/postcss.config.mjs?raw';
+import appSample from '../../../../../scripts/fixtures/expo/src/App.tsx?raw';
+import dialogSample from '../../../../../scripts/fixtures/expo/src/DialogExample.tsx?raw';
+
+import globalCss from '../../../../../scripts/fixtures/expo/src/global.css?raw';
+
 const installCommands: Record<PackageManager, string> = {
   npm: `npm install @gv-tech/ui-native @gv-tech/design-tokens nativewind@5.0.0-rc.1 react-native-css@3.1.0-rc.1 tailwindcss@4 @tailwindcss/postcss@4 postcss
 npx expo install expo-system-ui react-native-reanimated react-native-svg react-native-worklets lucide-react-native`,
@@ -17,49 +28,6 @@ yarn expo install expo-system-ui react-native-reanimated react-native-svg react-
   'yarn-classic': `yarn add @gv-tech/ui-native @gv-tech/design-tokens nativewind@5.0.0-rc.1 react-native-css@3.1.0-rc.1 tailwindcss@4 @tailwindcss/postcss@4 postcss
 yarn expo install expo-system-ui react-native-reanimated react-native-svg react-native-worklets lucide-react-native`,
 };
-
-const globalCss = `@import 'tailwindcss/theme.css' layer(theme);
-@import 'tailwindcss/preflight.css' layer(base);
-@import 'tailwindcss/utilities.css';
-@import 'nativewind/theme';
-@import '@gv-tech/design-tokens/native.css';
-
-@source './**/*.{js,jsx,ts,tsx}';
-@source '../node_modules/@gv-tech/ui-native/src/**/*.{js,jsx,ts,tsx}';`;
-
-const metroConfig = `const { getDefaultConfig } = require('expo/metro-config');
-const { withNativeWind } = require('nativewind/metro');
-const { inlineVariables } = require('@gv-tech/design-tokens/native-preset');
-
-const config = getDefaultConfig(__dirname);
-
-module.exports = withNativeWind(config, {
-  input: './src/global.css',
-  inlineVariables,
-});`;
-
-const babelConfig = `module.exports = function (api) {
-  api.cache(true);
-  return {
-    presets: ['babel-preset-expo'],
-    plugins: ['react-native-worklets/plugin'],
-  };
-};`;
-
-const appSample = `import './global.css';
-import { Button, PortalHost, ThemeProvider } from '@gv-tech/ui-native';
-import { View } from 'react-native';
-
-export default function App() {
-  return (
-    <ThemeProvider value="system">
-      <View className="bg-background flex-1 items-center justify-center p-6">
-        <Button onPress={() => {}}>Continue</Button>
-      </View>
-      <PortalHost />
-    </ThemeProvider>
-  );
-}`;
 
 export function NativeInstallationDocs() {
   const { packageManager, setPackageManager } = usePackageManager();
@@ -84,7 +52,7 @@ export function NativeInstallationDocs() {
               'Pass inlineVariables into Metro',
               'Add the worklets Babel plugin',
               'Add nativewind-env.d.ts',
-              'Wrap the tree in ThemeProvider',
+              'Mount ThemeProvider and PortalHost',
             ].map((item) => (
               <div key={item} className="flex items-center gap-2">
                 <CheckCircle2 className="h-4 w-4 text-green-500" />
@@ -143,7 +111,7 @@ export function NativeInstallationDocs() {
         <p className="text-muted-foreground text-sm">
           Create <code>postcss.config.mjs</code> at the app root so Tailwind compiles the utilities.
         </p>
-        <CodeBlock language="javascript" code={`export default { plugins: { '@tailwindcss/postcss': {} } };`} />
+        <CodeBlock language="javascript" code={postcss} />
         <p>
           Save these imports in <code>src/global.css</code>.
         </p>
@@ -158,7 +126,7 @@ export function NativeInstallationDocs() {
       </section>
 
       <section className="space-y-4">
-        <Step n="3" title="Metro">
+        <Step n="3" title="Metro (metro.config.js)">
           <code className="bg-muted rounded px-1">inlineVariables.exclude</code> lists every color token. Without it,
           NativeWind bakes the light color into <code className="bg-muted rounded px-1">bg-primary</code> and the dark
           media query never applies. Set <code className="bg-muted rounded px-1">userInterfaceStyle</code> to{' '}
@@ -169,16 +137,12 @@ export function NativeInstallationDocs() {
       </section>
 
       <section className="space-y-4">
-        <Step n="4" title="Babel and TypeScript">
+        <Step n="4" title="Babel (babel.config.js) and TypeScript">
           The worklets plugin stays last. A new Expo SDK 58 app does not need{' '}
           <code className="bg-muted rounded px-1">@babel/plugin-proposal-export-namespace-from</code>.
         </Step>
         <CodeBlock language="javascript" code={babelConfig} />
-        <CodeBlock
-          language="typescript"
-          code={`/// <reference types="nativewind/types" />
-/// <reference types="expo/types" />`}
-        />
+        <CodeBlock language="typescript" code={types} />
         <p className="text-muted-foreground text-sm">
           Save that file as <code className="bg-muted rounded px-1">nativewind-env.d.ts</code> and include it from{' '}
           <code className="bg-muted rounded px-1">tsconfig.json</code>.
@@ -193,7 +157,34 @@ export function NativeInstallationDocs() {
           use <code className="bg-muted rounded px-1">flex-1</code>. Button wraps a plain label in Text and applies its
           foreground color. Press handlers are <code className="bg-muted rounded px-1">onPress</code>.
         </Step>
+        <p>
+          Save both files under <code>src</code>. The button switches the theme explicitly. Use{' '}
+          <code>value="system"</code> to follow device settings.
+        </p>
+        <h4 className="font-medium">src/DialogExample.tsx</h4>
+        <CodeBlock language="tsx" code={dialogSample} />
+        <h4 className="font-medium">src/App.tsx</h4>
         <CodeBlock language="tsx" code={appSample} />
+        <p>
+          For a plain Expo app with <code>main</code> set to <code>index.js</code>, register the root below. With Expo
+          Router, keep the router entry and put the provider, CSS import and host in the root layout around your routes.
+        </p>
+        <CodeBlock language="javascript" code={entry} />
+        <Step n="6" title="Verify the setup">
+          Press Switch theme. The label and colors should change together. Open the dialog and press Done to return to
+          the screen.
+        </Step>
+        <ul className="list-disc space-y-2 pl-5 text-sm">
+          <li>Missing styles? Check the path from src/global.css to the installed ui-native/src folder.</li>
+          <li>
+            Label changes but colors stay light? Check inlineVariables in metro.config.js and restart Metro after
+            editing the config.
+          </li>
+          <li>
+            Dialog stays hidden? Check that PortalHost is inside ThemeProvider after the screen content and imported
+            from the same ui-native package.
+          </li>
+        </ul>
         <Alert>
           <AlertCircle className="h-4 w-4" />
           <AlertTitle>Copying source is not the install</AlertTitle>

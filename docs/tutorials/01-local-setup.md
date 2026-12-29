@@ -30,23 +30,15 @@ You should see the component docs site with Web + Native tabs (routes in `apps/p
 ```bash
 bun run native
 # → nx run native-playground:start (Expo + CNG, no /ios,/android dirs)
-
-# On-device variants:
-bun run native:android
-bun run native:clear # --android --clear cache
 ```
+
+For Metro alone, use the command above. Both `native:android` and `native:clear` request an Android target.
 
 Scan the QR code with Expo Go / dev build. See [Expo ADR](../explanation/adrs/expo-playground.md).
 
 ## 4. Verify your setup
 
-```bash
-bun run validate --help # full pipeline: sync-tokens → build:registry → contract-tests → lint → typecheck → test → build
-bun run test            # vitest --passWithNoTests (watch locally)
-bun run lint
-```
-
-If `validate` passes through "Sync Tokens" and "Build Registry", you are ready.
+From the repository root, run `bun run check:parity` and `bun run build:site`. Expect zero parity errors and a successful production build. See [troubleshooting](../how-to/troubleshoot-common.md) for failures and [validation](../how-to/run-tests-lint-contracts.md) for the full contributor checks.
 
 ## Next
 

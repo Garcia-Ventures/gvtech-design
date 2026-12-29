@@ -5,13 +5,13 @@
 
 ## How to navigate
 
-| I want to…                       | Go to                                                  | Diataxis quadrant                    |
-| :------------------------------- | :----------------------------------------------------- | :----------------------------------- |
-| Learn by doing, step-by-step     | [Tutorials](./tutorials/01-local-setup.md)             | Tutorials — learning-oriented        |
-| Solve a specific task            | [How-to Guides](./how-to/cut-release.md)               | How-to — task-oriented               |
-| Look up an API or status         | [Reference](./reference/component-registry.md)         | Reference — information-oriented     |
-| Understand why we do it this way | [Explanation](./explanation/architecture-overview.md)  | Explanation — understanding-oriented |
-| Pull a shadcn component safely   | [Intake a shadcn component](./how-to/intake-shadcn.md) | How-to — task-oriented               |
+| I want to…                       | Go to                                                                   | Diataxis quadrant                    |
+| :------------------------------- | :---------------------------------------------------------------------- | :----------------------------------- |
+| Learn by doing, step-by-step     | [Tutorials](./tutorials/01-local-setup.md)                              | Tutorials — learning-oriented        |
+| Solve a specific task            | [Troubleshoot installation and builds](./how-to/troubleshoot-common.md) | How-to — task-oriented               |
+| Look up an API or status         | [Reference](./reference/component-registry.md)                          | Reference — information-oriented     |
+| Understand why we do it this way | [Explanation](./explanation/architecture-overview.md)                   | Explanation — understanding-oriented |
+| Pull a shadcn component safely   | [Intake a shadcn component](./how-to/intake-shadcn.md)                  | How-to — task-oriented               |
 
 ## Entry points by role
 

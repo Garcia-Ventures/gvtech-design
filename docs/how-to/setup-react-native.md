@@ -2,7 +2,7 @@
 
 Task: install `@gv-tech/ui-native` in an Expo app so a Button paints with GV semantic tokens in light and dark.
 
-Tested with Expo SDK 58, NativeWind `5.0.0-rc.1`, and `react-native-css` `3.1.0-rc.1`, the same set `apps/native-playground` uses. `@gv-tech/ui-native` and `@gv-tech/design-tokens` release together. Install both from that release. The package floor is `^2.29.4`.
+Tested with Expo SDK 58, NativeWind `5.0.0-rc.1`, and `react-native-css` `3.1.0-rc.1`, the same set `apps/native-playground` uses. `@gv-tech/ui-native` and `@gv-tech/design-tokens` release together. Install both from that release.
 
 The supported install is the npm package. Copying `packages/ui-native` with the shadcn CLI does not configure Metro, Babel, NativeWind, or tokens.
 
@@ -61,7 +61,7 @@ Do not import `@gv-tech/design-tokens/theme.css` here. That file is the web shee
 
 `@source` must see the package source. Metro loads the `react-native` export, which is `packages/ui-native/src/index.ts`, not `dist`. The playground points the second `@source` at `../../../packages/ui-native/src` because it consumes the workspace package. Tailwind v4 does not load a `content` array in `tailwind.config.js` unless the CSS file has `@config`, and `nativewind/preset` is not an export of NativeWind v5.
 
-Import the CSS from the app entry. The playground does this in `apps/native-playground/src/app/App.tsx`:
+Import the CSS relative to the entry. The workspace playground uses `../global.css` from `src/app/App.tsx`. For `src/App.tsx`, use the following import.
 
 ```tsx
 import './global.css';
@@ -118,6 +118,7 @@ Include it from `tsconfig.json`. The Expo reference declares CSS side-effect imp
 Wrap the tree in `ThemeProvider`. It sets `Appearance`, which switches the dark media query. Screen roots use `flex-1`. Button wraps bare labels in native Text and applies its foreground token. Press handlers are `onPress`.
 
 ```tsx
+import './global.css';
 import { Button, PortalHost, ThemeProvider } from '@gv-tech/ui-native';
 import { View } from 'react-native';
 
@@ -132,6 +133,8 @@ export default function App() {
   );
 }
 ```
+
+For plain Expo with `main` set to `index.js`, [register the root](../../scripts/fixtures/expo/index.js). With Expo Router, keep the router entry and place the CSS import, provider and host in the root layout.
 
 Mount one `PortalHost` inside the root `ThemeProvider`, after the screen content. Import it from the same release of `@gv-tech/ui-native` as Dialog. Without the host the trigger can change state while the dialog stays invisible. Older releases without this export require `PortalHost` from the same instance of `@rn-primitives/portal` used by the dialog.
 

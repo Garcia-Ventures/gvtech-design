@@ -4,6 +4,8 @@ import { CodeBlock } from '@/components/docs/CodeBlock';
 import { usePackageManager, type PackageManager } from '@/hooks/usePackageManager';
 
 import layout from '../../../../../scripts/fixtures/next/app/layout.jsx?raw';
+import page from '../../../../../scripts/fixtures/next/app/page.jsx?raw';
+import postcss from '../../../../../scripts/fixtures/next/postcss.config.mjs?raw';
 
 import globals from '../../../../../scripts/fixtures/next/app/globals.css?raw';
 
@@ -16,7 +18,8 @@ export function WebInstallationDocs() {
         <div className="space-y-2">
           <h2 className="text-2xl font-semibold tracking-tight">Installation</h2>
           <p className="text-muted-foreground">
-            Install the web-optimized package and design tokens for React and Tailwind CSS.
+            Start in a React app with Tailwind CSS configured. Install the web components and tokens from the same
+            release.
           </p>
         </div>
         <Tabs value={packageManager} onValueChange={(v) => setPackageManager(v as PackageManager)}>
@@ -43,20 +46,6 @@ export function WebInstallationDocs() {
             <CodeBlock code="yarn add @gv-tech/ui-web @gv-tech/design-tokens next-themes" language="bash" />
           </TabsContent>
         </Tabs>
-      </section>
-
-      <section className="space-y-4">
-        <div className="space-y-2">
-          <h2 className="text-2xl font-semibold tracking-tight">Adding Components via Shadcn CLI</h2>
-          <p className="text-muted-foreground">
-            If you don't want to install the entire library and prefer to own the source code, you can use the shadcn
-            CLI to pull individual components directly from our GitHub registry.
-          </p>
-        </div>
-        <CodeBlock
-          code='npx shadcn@latest add "https://github.com/Garcia-Ventures/gvtech-design/tree/main/packages/ui-web"'
-          language="bash"
-        />
       </section>
 
       <section className="space-y-4">
@@ -110,9 +99,42 @@ module.exports = {
       <section className="space-y-4">
         <h2 className="text-2xl font-semibold tracking-tight">Next.js App Router</h2>
         <p className="text-muted-foreground">
-          Import the stylesheet and wrap your pages in <code>ThemeProvider</code> in <code>app/layout.jsx</code>.
+          For a new Tailwind v4 setup, install the PostCSS dependencies and create <code>postcss.config.mjs</code> at
+          the project root. If you already have PostCSS, merge the plugin into your configuration.
+        </p>
+        <CodeBlock language="bash" code="bun add -d tailwindcss@4 @tailwindcss/postcss@4 postcss" />
+        <CodeBlock language="javascript" code={postcss} />
+        <p>
+          Save the CSS above in <code>app/globals.css</code>. In <code>app/layout.jsx</code>, import it and wrap your
+          pages in <code>ThemeProvider</code>.
         </p>
         <CodeBlock code={layout} language="jsx" />
+        <p>
+          Try this in <code>app/page.jsx</code> or a temporary route. Both buttons should be styled. Switch theme should
+          change the background and foreground together.
+        </p>
+        <CodeBlock code={page} language="jsx" />
+        <h3 className="text-xl font-semibold">Troubleshooting</h3>
+        <ul className="list-disc space-y-2 pl-5 text-sm">
+          <li>Plain buttons? Check that the global stylesheet loads and its @source path reaches ui-web/dist.</li>
+          <li>Theme stays light? Check the class attribute on ThemeProvider and the dark variant in globals.css.</li>
+          <li>Event handler error? Keep the client directive at the top of the interactive page.</li>
+        </ul>
+      </section>
+
+      <section className="space-y-4">
+        <div className="space-y-2">
+          <h2 className="text-2xl font-semibold tracking-tight">Adding Components via Shadcn CLI</h2>
+          <p className="text-muted-foreground">
+            If you don't want to install the entire library and prefer to own the source code, you can use the shadcn
+            CLI in a configured shadcn app. Install @gv-tech/design-tokens and keep the theme.css import. The example
+            copies Button into your project. Import it from your local UI directory.
+          </p>
+        </div>
+        <CodeBlock
+          code='bunx shadcn@latest add "https://design.gventureshq.com/registry/button.json"'
+          language="bash"
+        />
       </section>
     </div>
   );

@@ -79,12 +79,13 @@ Native needs Metro, Babel, NativeWind v5, and `ThemeProvider` before a Button pa
 To own the web source instead of the npm build:
 
 ```bash
-npx shadcn@latest add "https://github.com/Garcia-Ventures/gvtech-design/tree/main/packages/ui-web"
+bun add @gv-tech/design-tokens
+bunx shadcn@latest add "https://design.gventureshq.com/registry/button.json"
 ```
 
-That command copies web components. It does not set up React Native. The supported native install is `@gv-tech/ui-native` plus the how-to above.
+In a configured shadcn app, this copies Button. Import it from your local UI directory and keep the token stylesheet. It does not set up React Native. The supported native install is `@gv-tech/ui-native` plus the how-to above.
 
-The first-use walkthrough is [Use in Your App](docs/tutorials/02-first-app-usage.md).
+[Use in Your App](docs/tutorials/02-first-app-usage.md) · [Troubleshoot installation and builds](docs/how-to/troubleshoot-common.md)
 
 ## Development
 
