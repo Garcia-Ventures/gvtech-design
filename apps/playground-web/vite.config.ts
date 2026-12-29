@@ -15,36 +15,36 @@ export default defineConfig({
     alias: [
       {
         find: /^react-native$/,
-        replacement: resolve(__dirname, 'src/lib/react-native-shim.js'),
+        replacement: resolve(import.meta.dirname, 'src/lib/react-native-shim.js'),
       },
       {
         find: /^react-native\/(.*)$/,
-        replacement: resolve(__dirname, 'src/lib/react-native-shim.js'),
+        replacement: resolve(import.meta.dirname, 'src/lib/react-native-shim.js'),
       },
       {
         find: /^lucide-react-native$/,
-        replacement: resolve(__dirname, 'src/lib/lucide-react-native-shim.ts'),
+        replacement: resolve(import.meta.dirname, 'src/lib/lucide-react-native-shim.ts'),
       },
       {
         find: /^@react-native-community\/datetimepicker$/,
-        replacement: resolve(__dirname, 'src/lib/react-native-shim.js'),
+        replacement: resolve(import.meta.dirname, 'src/lib/react-native-shim.js'),
       },
       // shadcn emits `@/./<sibling>` + `@/hooks/*` imports inside packages/ui-web/src
       // (see its components.json aliases). These must resolve to ui-web, and are
       // listed before the generic `@` rule because first match wins.
       {
         find: /^@\/\.\//,
-        replacement: `${resolve(__dirname, '../../packages/ui-web/src')}/`,
+        replacement: `${resolve(import.meta.dirname, '../../packages/ui-web/src')}/`,
       },
       {
         find: /^@\/hooks\/use-mobile/,
-        replacement: resolve(__dirname, '../../packages/ui-web/src/hooks/use-mobile.ts'),
+        replacement: resolve(import.meta.dirname, '../../packages/ui-web/src/hooks/use-mobile.ts'),
       },
-      { find: '@', replacement: resolve(__dirname, './src') },
-      { find: '@gv-tech/design-tokens', replacement: resolve(__dirname, '../../packages/design-tokens/src') },
-      { find: '@gv-tech/ui-core', replacement: resolve(__dirname, '../../packages/ui-core/src') },
-      { find: '@gv-tech/ui-web', replacement: resolve(__dirname, '../../packages/ui-web/src') },
-      { find: '@gv-tech/ui-native', replacement: resolve(__dirname, '../../packages/ui-native/src') },
+      { find: '@', replacement: resolve(import.meta.dirname, './src') },
+      { find: '@gv-tech/design-tokens', replacement: resolve(import.meta.dirname, '../../packages/design-tokens/src') },
+      { find: '@gv-tech/ui-core', replacement: resolve(import.meta.dirname, '../../packages/ui-core/src') },
+      { find: '@gv-tech/ui-web', replacement: resolve(import.meta.dirname, '../../packages/ui-web/src') },
+      { find: '@gv-tech/ui-native', replacement: resolve(import.meta.dirname, '../../packages/ui-native/src') },
     ],
     extensions: ['.web.tsx', '.tsx', '.ts', '.js'],
   },
