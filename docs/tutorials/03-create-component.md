@@ -9,7 +9,11 @@ bun run generate:component Stat --category "Data Display"
 # script: scripts/generate-component.ts
 ```
 
-This creates (skips existing):
+For a web-only component, use `bun run generate:component Stat --web-only` instead. This keeps the contract and web example, registers only the web tab and skips the native implementation, exports and example. Record the native decision in the parity matrix and divergence registry. A later native implementation needs its own review.
+
+Use a category heading from `apps/playground-web/src/config/docs.ts`. If both the route and navigation entry already exist, the generator leaves the component untouched. If only one exists, resolve the partial registration before trying again.
+
+The default command creates the following files and preserves existing edits.
 
 - `packages/ui-core/src/contracts/stat.ts` — `StatBaseProps`
 - `packages/ui-web/src/stat.tsx` — Radix/Tailwind impl

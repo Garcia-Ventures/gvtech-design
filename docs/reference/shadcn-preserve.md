@@ -23,7 +23,7 @@ These are ours. If the diff deletes one, restore it.
 - `table-of-contents.tsx`
 - `search.tsx`
 - `text.tsx`
-- `direction.tsx`
+- `direction.tsx` (the upstream catalog also lists `direction`. Keep the local implementation pending explicit review)
 - `theme-provider.tsx`
 - `theme-toggle.tsx`
 

@@ -5,6 +5,7 @@ import { parseArgs } from 'node:util';
 const { positionals, values } = parseArgs({
   args: process.argv.slice(2),
   options: {
+    'web-only': { type: 'boolean', default: false },
     category: {
       type: 'string',
       short: 'c',
@@ -14,13 +15,14 @@ const { positionals, values } = parseArgs({
   allowPositionals: true,
 });
 
-if (positionals.length < 1) {
-  console.error('Usage: bun run scripts/generate-component.ts <component-name> [--category <category>]');
+if (positionals.length !== 1 || !/^[A-Za-z][A-Za-z0-9]*(?:[-_ ][A-Za-z0-9]+)*$/.test(positionals[0])) {
+  console.error('Usage: bun run scripts/generate-component.ts <component-name> [--category <category>] [--web-only]');
   process.exit(1);
 }
 
 const rawName = positionals[0];
-const category = values.category as string;
+const category = values.category;
+const includeNative = !values['web-only'];
 
 function toKebabCase(str: string) {
   return str
@@ -50,6 +52,25 @@ const nativeImplPath = path.join(root, `packages/ui-native/src/${kebabName}.tsx`
 const webDocPath = path.join(root, `apps/playground-web/src/pages/web/${pascalName}Docs.tsx`);
 const nativeDocPath = path.join(root, `apps/playground-web/src/pages/native/${pascalName}Docs.tsx`);
 
+const docConfigPath = path.join(root, 'apps/playground-web/src/config/docs.ts');
+let docConfigContent = fs.readFileSync(docConfigPath, 'utf-8');
+
+const docRoutesPath = path.join(root, 'apps/playground-web/src/routes/doc-routes.tsx');
+let docRoutesContent = fs.readFileSync(docRoutesPath, 'utf-8');
+
+const hasRoute = docRoutesContent.includes(`path: '${kebabName}'`);
+const hasNav = docConfigContent.includes(`href: '${kebabName}'`);
+if (hasRoute && hasNav) {
+  console.log('Already registered. Existing files and platform support are unchanged.');
+  process.exit(0);
+}
+if (hasRoute || hasNav) throw new Error('Incomplete registration. Review routes and navigation before scaffolding.');
+const escapedCategory = category.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const categoryRegex = new RegExp(`^    title: '${escapedCategory}',\\s*icon: \\w+,\\s*items: \\[`, 'm');
+if (!categoryRegex.test(docConfigContent)) {
+  throw new Error(`Unknown docs category "${category}". Check apps/playground-web/src/config/docs.ts.`);
+}
+
 // Helper to ensure directory exists
 function ensureDir(filePath: string) {
   const dir = path.dirname(filePath);
@@ -77,7 +98,7 @@ export interface ${pascalName}BaseProps {
 if (!fs.existsSync(webImplPath)) {
   ensureDir(webImplPath);
   const webTemplate = `import * as React from 'react';
-import { cn } from './lib/utils';
+import { cn } from 'cn';
 import type { ${pascalName}BaseProps } from '@gv-tech/ui-core';
 
 export interface ${pascalName}Props extends ${pascalName}BaseProps, React.ComponentPropsWithoutRef<'div'> {}
@@ -103,10 +124,11 @@ export { ${pascalName} };
 }
 
 // 3. Generate Native Implementation
-if (!fs.existsSync(nativeImplPath)) {
+if (includeNative && !fs.existsSync(nativeImplPath)) {
   ensureDir(nativeImplPath);
   const nativeTemplate = `import * as React from 'react';
 import { View } from 'react-native';
+import { wrapTextChildren } from './lib/render-native';
 import { cn } from './lib/utils';
 import type { ${pascalName}BaseProps } from '@gv-tech/ui-core';
 
@@ -122,7 +144,7 @@ const ${pascalName} = React.forwardRef<View, ${pascalName}Props>(
         className={cn('', className)}
         {...props}
       >
-        {children}
+        {wrapTextChildren(children)}
       </View>
     );
   }
@@ -174,11 +196,11 @@ export function ${pascalName}Docs() {
 }
 
 // 5. Generate Native Docs
-if (!fs.existsSync(nativeDocPath)) {
+if (includeNative && !fs.existsSync(nativeDocPath)) {
   ensureDir(nativeDocPath);
   const nativeDocTemplate = `import { ComponentShowcase } from '@/components/docs/ComponentShowcase';
 import { PropsTable } from '@/components/docs/PropsTable';
-// @ts-nocheck
+
 
 export function ${pascalName}Docs() {
   return (
@@ -186,7 +208,7 @@ export function ${pascalName}Docs() {
       <ComponentShowcase
         title="Default"
         description="The default ${pascalName} component on Native."
-        code={\`<${pascalName}>Content</${pascalName}>\`}
+        code={\`import { ${pascalName} } from '@gv-tech/ui-native';\n\n<${pascalName}>Content</${pascalName}>\`}
       />
 
       <div className="space-y-4">
@@ -231,11 +253,13 @@ appendExport(
   pascalName,
 );
 
-appendExport(
-  path.join(root, 'packages/ui-native/src/index.ts'),
-  `export { ${pascalName} } from './${kebabName}';`,
-  pascalName,
-);
+if (includeNative) {
+  appendExport(
+    path.join(root, 'packages/ui-native/src/index.ts'),
+    `export { ${pascalName} } from './${kebabName}';`,
+    pascalName,
+  );
+}
 
 // Update docs index files
 appendExport(
@@ -244,47 +268,34 @@ appendExport(
   pascalName,
 );
 
-appendExport(
-  path.join(root, 'apps/playground-web/src/pages/native/index.ts'),
-  `export { ${pascalName}Docs as Native${pascalName}Docs } from './${pascalName}Docs';`,
-  pascalName,
-);
+if (includeNative) {
+  appendExport(
+    path.join(root, 'apps/playground-web/src/pages/native/index.ts'),
+    `export { ${pascalName}Docs as Native${pascalName}Docs } from './${pascalName}Docs';`,
+    pascalName,
+  );
+}
 
 // 7. Update playground config and routes
-const docRoutesPath = path.join(root, 'apps/playground-web/src/routes/doc-routes.tsx');
-let docRoutesContent = fs.readFileSync(docRoutesPath, 'utf-8');
 
-if (!docRoutesContent.includes(`path: '${kebabName}'`)) {
-  const routeLine = `  {
+const routeLine = `  {
     path: '${kebabName}',
     title: '${pascalName}',
     description: 'A ${pascalName} component.',
-    web: web('Web${pascalName}Docs'),
-    native: native('Native${pascalName}Docs'),
+    web: web('Web${pascalName}Docs'),${includeNative ? `\n    native: native('Native${pascalName}Docs'),` : ''}
   },`;
 
-  docRoutesContent = docRoutesContent.replace('];', `${routeLine}\n];`);
-  fs.writeFileSync(docRoutesPath, docRoutesContent);
-  console.log(`  - Registered in ${path.relative(root, docRoutesPath)}`);
-}
+docRoutesContent = docRoutesContent.replace('];', `${routeLine}\n];`);
+fs.writeFileSync(docRoutesPath, docRoutesContent);
+console.log(`  - Registered in ${path.relative(root, docRoutesPath)}`);
 
-const docConfigPath = path.join(root, 'apps/playground-web/src/config/docs.ts');
-let docConfigContent = fs.readFileSync(docConfigPath, 'utf-8');
-
-if (!docConfigContent.includes(`href: '${kebabName}'`)) {
-  const categoryRegex = new RegExp(`title: '${category}',[\\s\\S]*?items: \\[`);
-  if (categoryRegex.test(docConfigContent)) {
-    const itemLine = `      {
+const itemLine = `      {
         title: '${pascalName}',
         href: '${kebabName}',
-        platforms: ['web', 'native'],
+        platforms: ${includeNative ? "['web', 'native']" : "['web']"},
       },`;
-    docConfigContent = docConfigContent.replace(categoryRegex, (match) => `${match}\n${itemLine}`);
-    fs.writeFileSync(docConfigPath, docConfigContent);
-    console.log(`  - Registered in ${path.relative(root, docConfigPath)} (${category})`);
-  } else {
-    console.warn(`  ⚠️ Could not find category "${category}" in docs.ts. Skipping config registration.`);
-  }
-}
+docConfigContent = docConfigContent.replace(categoryRegex, (match) => `${match}\n${itemLine}`);
+fs.writeFileSync(docConfigPath, docConfigContent);
+console.log(`  - Registered in ${path.relative(root, docConfigPath)} (${category})`);
 
 console.log(`\n✅ Component ${pascalName} generated and registered successfully!`);

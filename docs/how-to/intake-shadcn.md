@@ -6,12 +6,23 @@ The reason for each restore rule is in [Shadcn intake](../explanation/shadcn-int
 
 Work on a branch. Read the diff before committing. A clean `validate` run does not replace that read: the CLI can remove a contract import and still leave a file that typechecks against a wider props type.
 
+## Preview one item
+
+Start with the [first review and source samples](../reference/shadcn-reviews/2026-12-30/README.md). Read the style and aliases from `packages/ui-web/components.json`. In a disposable checkout, change to `packages/ui-web` and preview the item with the reviewed CLI version.
+
+```bash
+bunx --bun shadcn@4.24.1 add code-block --dry-run --overwrite --yes
+bunx --bun shadcn@4.24.1 add button --dry-run --overwrite --yes --diff
+```
+
+Check every transitive overwrite before accepting a new component. Keep both previews and the actual intake on the same CLI version. For a new web-only family, scaffold with `bun run generate:component <Name> --web-only` from the repository root before applying upstream source. Restore the contract and add the documented native substitute.
+
 ## Choose the command
 
 Refresh one component that is already vendored, or add one by its registry name. From `packages/ui-web`:
 
 ```bash
-bunx shadcn@latest add <name> --overwrite --yes
+bunx --bun shadcn@4.24.1 add <name> --overwrite --yes
 ```
 
 Refresh every vendored component. From the repo root:
