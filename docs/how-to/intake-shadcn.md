@@ -6,6 +6,28 @@ The reason for each restore rule is in [Shadcn intake](../explanation/shadcn-int
 
 Work on a branch. Read the diff before committing. A clean `validate` run does not replace that read: the CLI can remove a contract import and still leave a file that typechecks against a wider props type.
 
+## Compare upstream
+
+Run the read-only report from the repository root. It requests the public catalog and selected registry items. It never installs dependencies, writes components or advances the review baseline.
+
+```bash
+bun run shadcn:review
+bun run shadcn:review --item direction --item select --json
+bun run shadcn:review --offline /path/to/capture
+```
+
+The default comparison uses the [December review](../reference/shadcn-reviews/2026-12-30/review.json). Use `--baseline path/to/review.json` for a different reviewed snapshot with the same registry and style. Offline mode reads the raw catalog from `index.json` and raw style items from `<name>.json` in the capture directory. Include prior samples, additions and each requested item. It makes no network requests.
+
+| Result                  | Action                                                                                                                     |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| Added or removed        | Check for renames, equivalents and local ownership. A removal never authorizes deleting a GV component.                    |
+| Changed                 | Compare file hashes and dependency lists in the JSON report. Review the affected web components and native counterparts.   |
+| Unchanged               | The sampled paths, source hashes and declared dependencies match. GV customizations still need protection.                 |
+| Unreviewed or unsampled | An unreviewed item lacks a prior source sample. Unsampled names have only a catalog comparison. Request one with `--item`. |
+| Unknown                 | Retry the failed lookup. An unavailable or malformed catalog produces no removal list. Incomplete reports exit nonzero.    |
+
+Local dependents follow the generated web manifest. Native counterparts come from public value exports. A missing native export can be intentional, so check the [parity matrix](../reference/parity-matrix.md). The dependency walk stops at helpers outside the UI catalog. Use the CLI preview below to inspect those files and their packages. Run reviews manually until two rounds have succeeded.
+
 ## Preview one item
 
 Start with the [first review and source samples](../reference/shadcn-reviews/2026-12-30/README.md). Read the style and aliases from `packages/ui-web/components.json`. In a disposable checkout, change to `packages/ui-web` and preview the item with the reviewed CLI version.

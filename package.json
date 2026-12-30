@@ -62,6 +62,7 @@
     "native:clear": "bunx nx run native-playground:start --android --clear",
     "prepare": "husky",
     "shadcn:info": "cd packages/ui-web && bunx shadcn@latest info",
+    "shadcn:review": "bun scripts/check-shadcn.ts",
     "shadcn:update": "cd packages/ui-web && bunx shadcn@latest add --all --overwrite --yes",
     "start": "vite",
     "sync-tokens": "tsx scripts/sync-tokens.ts",
