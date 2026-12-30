@@ -10,6 +10,12 @@ First manual round for [radix-nova](../../../how-to/intake-shadcn.md). The [revi
 | [Code Block](https://ui.shadcn.com/r/styles/radix-nova/code-block.json) | Dry run adds code-block.tsx, hooks/use-highlighted-code.ts and lib/highlighter.tsx, overwrites Button and lists cn and shiki. The playground already has a [private copy control](../../../../apps/playground-web/src/components/docs/CodeBlock.tsx). | Defer until highlighting cost and demand for a public API are reviewed. Native needs a selectable text and clipboard strategy. |
 | [Trace](https://ui.shadcn.com/r/styles/radix-nova/trace.json)           | Declares cn and Collapsible. Both packages already export Collapsible. Only the registry source was inspected.                                                                                                                                        | Defer pending a use case beyond Collapsible. Check native expanded state and accessible names before sharing an API.           |
 
+## Expanded capture from the same round
+
+The [candidate](./candidate.json) contains the 63 retrievable source items under the [upstream license](./LICENSE.md). All three previously sampled sources matched. The other 60 are initial observations. Form returned metadata without files and Toast returned HTTP 404 for radix-nova. Both names remain in the catalog and should be retried. Neither result establishes removal.
+
+The Code Block preview includes Button. The local dependency graphs identify 17 web and 7 native consumers of that primitive. Review these consumers if Button changes. This capture does not approve any upstream update or count as the second manual round.
+
 ## Next review · 2027-01-13
 
 1. Revisit both candidates. Compare the catalog with the saved names and compare sampled sources by digest. Treat failed lookups as unknown. A previously unsampled component needs an initial review.

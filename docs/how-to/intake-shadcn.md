@@ -28,6 +28,38 @@ The default comparison uses the [December review](../reference/shadcn-reviews/20
 
 Local dependents follow the generated web manifest. Native counterparts come from public value exports. A missing native export can be intentional, so check the [parity matrix](../reference/parity-matrix.md). The dependency walk stops at helpers outside the UI catalog. Use the CLI preview below to inspect those files and their packages. Run reviews manually until two rounds have succeeded.
 
+## Expand the comparison
+
+Use `--all` to inspect every UI item in the catalog. The normal command keeps requests limited to prior samples, previously unknown items, new names and explicit selections. The [expanded candidate](../reference/shadcn-reviews/2026-12-30/candidate.json) preserves 63 sources for a second manual review. The original three-source review remains the default.
+
+```bash
+bun run shadcn:review --all --json
+bun run shadcn:review --baseline docs/reference/shadcn-reviews/2026-12-30/candidate.json --check --json
+```
+
+For changed items, use `localDependents` for the component itself and `dependencyImpact` for the wider set of web consumers if shared primitives are overwritten. `nativeDependents` follows the native manifest from the matched exports. `upstreamDependents` describes the upstream registry. These are review lists. They do not imply every consumer will change. Check `removedImpact` before deciding what to do about a missing upstream name.
+
+### Save a candidate
+
+Redirect `--snapshot` to a fresh file. Shell redirection truncates an existing destination before the command starts. Keep the reviewed baseline separate.
+
+```bash
+candidate=$(mktemp)
+bun run shadcn:review --all --snapshot > "$candidate"
+```
+
+The candidate includes raw registry items and per-file SHA-256 digests. Its date is the capture date. For offline input, record the actual retrieval date before sharing. Retain the upstream license alongside redistributed sources. A failed lookup for a previously sampled item stops snapshot output. A new unknown can produce an incomplete candidate with a nonzero exit. Review the unknown list and the catalog diff before accepting any snapshot.
+
+### Interpret exit codes
+
+| Exit | Meaning                                                                                                                  |
+| ---- | ------------------------------------------------------------------------------------------------------------------------ |
+| 0    | All requested lookups succeeded. With `--check`, no sampled changes, unreviewed items or catalog differences were found. |
+| 1    | Incomplete lookup or invalid input. Resolve this before relying on the comparison.                                       |
+| 2    | With `--check`, a complete comparison found changes that need review.                                                    |
+
+Use `--check --json` for a monitor and `--snapshot` separately for a candidate. No scheduled job is enabled. Wait for the second manual round before scheduling.
+
 ## Preview one item
 
 Start with the [first review and source samples](../reference/shadcn-reviews/2026-12-30/README.md). Read the style and aliases from `packages/ui-web/components.json`. In a disposable checkout, change to `packages/ui-web` and preview the item with the reviewed CLI version.
